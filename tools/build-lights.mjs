@@ -78,6 +78,14 @@ const albumServices = {
 const serviceLinks = Object.entries(albumServices).map(([name, url]) =>
   `<a href="${esc(url)}">${esc(name)}</a>`
 ).join(" · ");
+function trackServices(track) {
+  return {"Spotify": track.spotify, "Apple Music": track.listen, "YouTube Music": track.youtube_music};
+}
+function trackLinks(track, separator) {
+  return Object.entries(trackServices(track)).map(([service, url]) =>
+    `<a href="${esc(url)}" aria-label="${esc(track.title)} on ${service}">${service}</a>`
+  ).join(separator);
+}
 const album = {
   "@type": "MusicAlbum",
   "@id": base + "album/#release",
@@ -113,9 +121,10 @@ write(
 );
 for (const t of rooms) {
   const p = "../../";
+  const track = catalog.tracks.find((entry) => entry.recording_id === t.recording_id);
   const content = `<main id="main"><section class="hero room-hero"><img class="scene" src="${p}assets/${t.slug}.webp" alt="" fetchpriority="high"><div class="shade"></div><div class="frame hero-inside"><div class="hero-copy"><p class="kicker">Ureal <span class="middle">/</span> Track ${String(t.album_track).padStart(2, "0")} of 09</p><p class="recipient">I left a light on for you.</p><p class="received-note" id="received-note" dir="auto" hidden></p><h1>${t.title}<span>.</span></h1><p class="sub">${t.dedication}</p>${player(t, "Play the preview")}</div></div></section>
  <section class="frame transfer"><div><p class="kicker">Pass it on</p><h2>Send this light.</h2><p class="room-note">${t.room_note}</p></div><div class="sending" data-slug="${t.slug}" data-share-url="${esc(t.share_url)}" data-title="${esc(t.title)}"><div class="note-editor" hidden><label for="dedication">Add a personal note</label><textarea id="dedication" maxlength="160" rows="2" dir="auto" placeholder="I thought of you when…"></textarea></div><div class="actions"><button class="pill native-share" hidden>${icon("share")}Share</button><button class="pill copy" hidden>${icon("link")}Copy link</button><a class="outline whatsapp" href="https://wa.me/?text=${encodeURIComponent(t.share_url)}">WhatsApp ↗</a><a class="outline story-download" download href="${p}assets/${t.slug}-story.png">${icon("save")}Story card</a></div><output class="status" aria-live="polite"></output><a class="fallback" href="${esc(t.share_url)}">Dedication link</a></div></section>
- <section class="frame platforms"><div><span class="kicker">Full recording</span><p>${t.title} <span class="middle">/</span> ${time(t.duration_seconds)}</p></div><div class="services"><a href="${t.spotify}">Spotify</a><a href="${esc(t.apple_music)}">Apple Music</a></div></section><div class="frame return"><a href="${p}talk/?track=${t.album_track}">Talk to Ureal about ${esc(t.title)} ↗</a> · <a href="${p}#lights">Choose a different light</a></div></main>`;
+ <section class="frame platforms"><div><span class="kicker">Full recording</span><p>${t.title} <span class="middle">/</span> ${time(t.duration_seconds)}</p></div><div class="services">${trackLinks(track, "")}</div></section><div class="frame return"><a href="${p}talk/?track=${t.album_track}">Talk to Ureal about ${esc(t.title)} ↗</a> · <a href="${p}#lights">Choose a different light</a></div></main>`;
   write(
     "r/" + t.slug + "/index.html",
     layout({
@@ -130,7 +139,7 @@ for (const t of rooms) {
         "@context": "https://schema.org",
         "@type": "MusicRecording",
         "@id": t.room + "#recording",
-        isrcCode: catalog.tracks.find((track) => track.recording_id === t.recording_id).isrc,
+        isrcCode: track.isrc,
         name: t.title,
         byArtist: artist,
         inAlbum: album,
@@ -141,7 +150,7 @@ for (const t of rooms) {
           (t.duration_seconds % 60) +
           "S",
         url: t.room,
-        sameAs: [t.spotify, t.apple_music],
+        sameAs: Object.values(trackServices(track)),
       },
     }),
   );
@@ -184,11 +193,11 @@ const recordings = catalog.tracks.map((track) => {
     isrcCode: track.isrc,
     byArtist: artist,
     url,
-    sameAs: room ? [room.apple_music, room.spotify] : [track.listen],
+    sameAs: Object.values(trackServices(track)),
     duration: "PT" + Math.round(track.duration_ms / 1000) + "S",
   };
 });
-const albumPage = `<main id="main" class="frame guide"><p class="kicker">Ureal · The official album</p><h1>Scared of the Dark<span>.</span></h1><p class="lead">Nine English-language pop songs, released 5 December 2026.</p><p>Listen in album order or choose a dedication room for someone still awake, someone who needs courage or someone ready to move.</p><h2 id="listen">Listen to the album</h2><p>${serviceLinks}</p><h2>Tracklist</h2><ol>${catalog.tracks.map((t,i) => `<li><a href="${esc(recordings[i].url)}">${esc(t.title)}</a> · ${time(Math.round(t.duration_ms / 1000))} · <a href="../talk/?track=${t.position}" aria-label="Discuss ${esc(t.title)} with Ureal">Discuss ↗</a></li>`).join("")}</ol><h2>Find Ureal</h2><p>${catalog.artist_profiles.map((url,i)=>`<a rel="me" href="${esc(url)}">${["Spotify","Apple Music","Instagram","YouTube","TikTok"][i]}</a>`).join(" · ")}</p><p><a href="../guide/">About the artist and the rooms</a></p></main>`;
+const albumPage = `<main id="main" class="frame guide"><p class="kicker">Ureal · The official album</p><h1>Scared of the Dark<span>.</span></h1><p class="lead">Nine English-language pop songs, released 5 December 2026.</p><p>Listen in album order or choose a dedication room for someone still awake, someone who needs courage or someone ready to move.</p><h2 id="listen">Listen to the album</h2><p>${serviceLinks}</p><h2 id="tracklist">Tracklist</h2><ol>${catalog.tracks.map((t,i) => `<li><a href="${esc(recordings[i].url)}">${esc(t.title)}</a> · ${time(Math.round(t.duration_ms / 1000))} · <a href="../talk/?track=${t.position}" aria-label="Discuss ${esc(t.title)} with Ureal">Discuss ↗</a><div class="track-listen-links">${trackLinks(t, " · ")}</div></li>`).join("")}</ol><h2>Find Ureal</h2><p>${catalog.artist_profiles.map((url,i)=>`<a rel="me" href="${esc(url)}">${["Spotify","Apple Music","Instagram","YouTube","TikTok"][i]}</a>`).join(" · ")}</p><p><a href="../guide/">About the artist and the rooms</a></p></main>`;
 write("album/index.html",layout({prefix:"../",title:"Scared of the Dark by Ureal · Listen on Spotify & Apple Music",desc:"Play Scared of the Dark by Ureal on Spotify, Apple Music, YouTube Music, Deezer, TIDAL or Amazon Music. Browse all nine songs on the December 2026 album.",url:catalog.catalog_url,card:titleTrack.slug,content:albumPage,structured:{"@context":"https://schema.org",...album,track:{"@type":"ItemList",numberOfItems:recordings.length,itemListElement:recordings.map((item,i)=>({"@type":"ListItem",position:i+1,item}))}}}));
 write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: "+base+"sitemap.xml\n");
 write("llms.txt", [
