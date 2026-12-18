@@ -1,0 +1,119 @@
+/* Light follows the stage. The video keeps its original framing. */
+.hero { --light-x:73%; --light-y:48%; }
+.artist-hero .album-lettering {font-size:clamp(5rem,9.7vw,10rem);line-height:.94;letter-spacing:-.055em}
+.album-lettering b,.album-lettering em {display:block}
+.album-lettering b {font-family:var(--studio-display);font-weight:600}
+.album-lettering em {font:italic .95em/.96 Georgia,serif;letter-spacing:-.079em;color:#f7d8c8}
+.artist-hero .hero-copy>.kicker::before {content:"";display:inline-block;width:2.5em;height:2px;vertical-align:middle;margin-right:.7em;background:linear-gradient(90deg,#762124,#ffab82);box-shadow:0 0 13px #f1442e80}
+.artist-hero::after,.room-hero::after {content:"";position:absolute;pointer-events:none;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent 2%,#7f362d 30%,#ef9b77 52%,#731c1a 76%,transparent);opacity:.85;z-index:1}
+.artist-hero .dance-stage {overflow:hidden}
+.dance-film,.record-stage {touch-action:pan-y pinch-zoom;cursor:grab}
+.dance-film.is-dragging,.record-stage.is-dragging {cursor:grabbing}
+.film-transport {position:absolute;z-index:2;right:clamp(14px,2.8vw,44px);bottom:clamp(14px,2.7vw,39px);display:flex;align-items:center;gap:12px;color:#ffefe4}
+.film-transport .dance-toggle {position:static;min-height:42px;margin:0;white-space:nowrap}
+.film-scrub {display:flex;align-items:center;gap:9px;min-height:42px;border:1px solid #f2d9c455;background:#171215dd;border-radius:2rem;padding:0 13px;font-size:.77rem}
+.film-scrub input {appearance:none;background:transparent;border:0;padding:0;cursor:ew-resize;width:clamp(60px,7vw,112px);height:32px;accent-color:#ff9c83}
+.film-scrub input::-webkit-slider-runnable-track {height:2px;background:linear-gradient(90deg,#ffab91 var(--elapsed,0%),#796960 var(--elapsed,0%))}
+.film-scrub input::-moz-range-track {height:2px;background:#796960}
+.film-scrub input::-moz-range-progress {height:2px;background:#ffab91}
+.film-scrub input::-webkit-slider-thumb {appearance:none;border:0;width:10px;height:10px;margin-top:-4px;background:#ffdbc5;border-radius:100%}
+.film-scrub input::-moz-range-thumb {width:10px;height:10px;border:0;border-radius:100%;background:#ffdbc5}
+
+.rooms {position:relative}
+.record-collection.with-deck {display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,82px)}
+.record-deck {min-width:0}
+.record-stage {position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.22;background:radial-gradient(ellipse at 55% 39%,#692924 0,#35191b 48%,#1b1417 84%);border:1px solid #79453866;user-select:none;-webkit-user-select:none}
+.record-stage::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(124deg,#ffc4a00f,transparent 39%,transparent 75%,#06040933);border:7px solid #180e1215}
+.record-object {position:absolute;inset:0;perspective:900px}
+.record-jacket {position:absolute;isolation:isolate;left:8%;width:62%;top:50%;aspect-ratio:1;translate:var(--pull,0px) -50%;rotate:-5deg;overflow:hidden;border:1px solid #eed3bc61;background:#271a18;box-shadow:3px 9px 12px #09040673,10px 21px 26px #0a050980;transition:translate .24s ease}
+.record-stage.is-dragging .record-jacket {transition:none}
+.jacket-photo {display:block;width:100%;height:100%;object-fit:cover;object-position:center 47%;pointer-events:none}
+.record-jacket::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#ffd7ad32 0,transparent 1%,#120b0b44 1.5%,transparent 3%),linear-gradient(0deg,#10090cef 0%,#130b0b55 22%,transparent 55%)}
+.jacket-mark {position:absolute;z-index:1;left:6%;top:5%;width:36%;height:auto;filter:drop-shadow(0 1px 3px #19080c);pointer-events:none}
+.jacket-caption {position:absolute;z-index:1;bottom:7%;left:6%;right:4%;color:#fff1e3;line-height:1}
+.jacket-number,.deck-directions span {font:600 .7rem/1.25 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.jacket-number {color:#ffc2a7;font-size:clamp(.53rem,.73vw,.8rem)}
+.jacket-caption strong {display:block;margin-top:5px;font:600 clamp(1.4rem,3.25vw,3.6rem)/.95 var(--studio-display);letter-spacing:-.02em}
+.vinyl {position:absolute;top:50%;right:5.5%;width:68%;aspect-ratio:1;translate:0 -50%;rotate:var(--spin,0deg);border-radius:50%;border:1px solid #ca7565;box-shadow:3px 13px 18px #09040688,inset 0 0 0 2px #310c14,inset 0 0 0 4px #ba635d;overflow:hidden;background:repeating-radial-gradient(circle,transparent 0px 1px,#ffae911f 1.45px,#2e020d80 2px,transparent 2.7px),conic-gradient(from 24deg,#782329,#2b0917 43deg,#c44e41 73deg,#ffaa80 87deg,#84242b 103deg,#2e0a1a 146deg,#8e3335 186deg,#340d17 224deg,#d9755d 261deg,#81272c 280deg,#320a16 328deg,#782329);transition:rotate .55s cubic-bezier(.22,.77,.16,1)}
+.vinyl i {position:absolute;inset:34%;border:1px solid #d0a58677;border-radius:50%;background:radial-gradient(circle,#211119 0 5%,#ebc7a6 6% 7%,transparent 8%),repeating-radial-gradient(circle,#ffd2aa00 0 3px,#b86e6344 4px),linear-gradient(120deg,#c34232,#842626);box-shadow:0 0 0 6px #461622}
+.deck-controls,.deck-directions {display:flex;align-items:center}
+.deck-controls {justify-content:space-between;gap:12px;border-bottom:1px solid #53403c;padding:12px 0}
+.deck-directions {gap:7px}
+.deck-directions span {color:#d1ada0;font-size:.66rem;margin-left:4px;letter-spacing:.085em}
+.deck-directions button {width:42px;height:42px;border:1px solid #71564e;border-radius:50%;background:#201718;color:#f8d8c4;font-size:1.2rem}
+.deck-directions button:hover {border-color:#f5a488;background:#442824}
+.deck-open {font-size:.89rem;color:#ffd0af;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.with-deck .room-list {display:flex;flex-direction:column;gap:0;border-top:1px solid #63443e}
+.with-deck .room-card {display:block;padding:12px 10px;border-bottom:1px solid #453833;position:relative}
+.with-deck .room-card::before {content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#ff9a75;transform:scaleY(0);transition:transform .22s}
+.with-deck .room-card.on-sleeve {background:linear-gradient(90deg,#482324a6,transparent)}
+.with-deck .room-card.on-sleeve::before,.with-deck .room-card:focus-visible::before {transform:scaleY(1)}
+.with-deck .thumb {display:none}
+.with-deck .room-type {display:grid;grid-template-columns:1fr auto;grid-template-areas:"name time" "dedication time";align-items:center;gap:2px 8px;padding:0 0 0 7px}
+.with-deck .room-type h3 {grid-area:name;font:600 clamp(1.3rem,2.15vw,2.25rem)/1 var(--studio-display);letter-spacing:-.01em;margin:0}
+.with-deck .room-type .kicker {grid-area:time;color:#c5a898;font:normal .68rem/1.4 Arial,sans-serif;letter-spacing:.055em}
+.with-deck .dedication {grid-area:dedication;font-size:.77rem;color:#d1bfb2}
+.with-deck .room-card:hover h3{text-decoration:none;color:#ffd1b5}
+
+.recording-ribbon {margin:1.15rem 0 .8rem}
+.recording-ribbon label {display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:#e4cbbb}
+.recording-ribbon [data-cursor-time]{color:#ffb391;font-variant-numeric:tabular-nums}
+.ribbon-track {position:relative;height:60px;margin-top:5px;border-bottom:1px solid #453533}
+.ribbon-track svg {position:absolute;inset:6px 0;width:100%;height:48px;stroke:#82635c;stroke-width:.62;fill:none}
+.ribbon-track use {stroke:#ffac84;clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+.ribbon-track i {position:absolute;top:2px;bottom:2px;left:var(--at);width:2px;transform:translateX(-50%);background:#ffe0be;box-shadow:0 0 8px #ff905980;pointer-events:none}
+.ribbon-track input {position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.ribbon-track:focus-within {outline:2px solid #ffbb9d;outline-offset:4px}
+
+@media(prefers-reduced-motion:no-preference){
+  .hero.in-motion .hero-copy {transform:translateY(var(--type-y,0px))}
+  .room-hero.in-motion .scene {transform:translate3d(var(--depth-x,0px),var(--depth-y,0px),0) scale(1.1)}
+  .hero.in-motion .shade {background-image:radial-gradient(ellipse at var(--light-x,73%) var(--light-y,48%),#ff825616 0,transparent 35%),linear-gradient(90deg,#100c0df4 5%,#100c0da8 27%,transparent 69%),linear-gradient(0deg,#100c0db0,transparent 35%)}
+  .artist-hero .album-lettering b {animation:type-in .73s cubic-bezier(.16,.78,.25,1) both}
+  .artist-hero .album-lettering em {animation:type-in .88s .08s cubic-bezier(.16,.78,.25,1) both}
+  @keyframes type-in {from{opacity:.85;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  :is(.pill,.outline,.full-play,.deck-directions button){transition:transform .18s,background .18s,border-color .18s}
+  :is(.pill,.outline,.full-play,.deck-directions button):active {transform:scale(.96)}
+  .bubble {animation:bubble-in .32s ease-out}
+  @keyframes bubble-in {from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+  @media(hover:hover){
+    .film-card img,.join-tasks a,.talk-promo strong{transition:transform .5s cubic-bezier(.2,.75,.25,1)}
+    .film-card:is(:hover,:focus-visible) img{transform:scale(1.045)}
+    .join-tasks a:hover,.talk-promo a:hover strong{transform:translateX(4px)}
+  }
+}
+@media(max-width:740px){
+  .artist-hero .album-lettering {font-size:clamp(4.35rem,14.5vw,7rem)}
+  .film-transport {bottom:8px;right:10px;gap:6px}.film-transport .dance-toggle,.film-scrub{min-height:36px;font-size:.68rem}.film-scrub{padding:0 8px;gap:6px}
+  .record-collection.with-deck {grid-template-columns:1fr;gap:22px}
+  .record-stage {aspect-ratio:1.45}
+  .record-jacket {width:56%;left:13%}.vinyl{width:60%;right:9%}
+  .jacket-caption strong {font-size:clamp(1.5rem,7vw,3.6rem)}
+  .with-deck .room-card {padding:12px 5px}
+  .with-deck .room-type h3 {font-size:1.62rem}
+  .room-hero.in-motion .shade {background-image:linear-gradient(0deg,#101211 0%,#101211c0 27%,#0b0c0d21 65%,transparent 82%)}
+  .hero.in-motion .hero-copy {transform:none}
+}
+@media(forced-colors:active){.ribbon-track input{opacity:1}.ribbon-track svg,.ribbon-track i{display:none}}
+
+@media(prefers-reduced-motion:no-preference){
+  .room-hero .scene {animation:open-sleeve .62s cubic-bezier(.16,.75,.2,1)}
+  @keyframes open-sleeve {
+    from {clip-path:inset(5% 19% 5% 19% round 2px);opacity:.82}
+    to {clip-path:inset(-10%);opacity:1}
+  }
+  .record-stage{perspective:950px}
+  .record-object{transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));transition:transform .16s ease-out}
+  .record-jacket::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(118deg,transparent calc(var(--glint,25%) - 13%),#ffe8d20e var(--glint,25%),transparent calc(var(--glint,25%) + 13%))}
+  .hero.in-motion::after{background:linear-gradient(90deg,transparent,#80382c calc(var(--light-x,70%) - 20%),#ffbc86 var(--light-x,70%),#873e35 calc(var(--light-x,70%) + 12%),transparent)}
+  @media(min-width:741px){.artist-hero.in-motion .dance-film{object-position:calc(58% + var(--depth-x,0px)) 50%}}
+}
+
+/* Give the dance controls their own dark strip below the dancers' feet. */
+.artist-hero .dance-stage{padding-bottom:49px}
+.film-transport{bottom:4px;right:clamp(14px,2vw,32px);gap:8px}
+@media(max-width:740px){
+  .artist-hero .dance-stage{display:flex;flex-direction:column;aspect-ratio:auto;padding:0;max-height:none}
+  .artist-hero .dance-film{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+  .film-transport{position:static;justify-content:flex-end;padding:5px var(--side) 0}
+}

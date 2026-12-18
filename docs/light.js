@@ -80,20 +80,6 @@ if (modal && typeof modal.showModal === "function") {
   modal.addEventListener("close", () => iframe.removeAttribute("src"));
 }
 
-const momentForm = document.querySelector(".moment-form");
-if (momentForm) {
-  momentForm.hidden = false;
-  momentForm.addEventListener("submit", event => {
-    event.preventDefault();
-    const input = momentForm.querySelector("input");
-    const match = /^(\d{1,3}):([0-5]\d)(?:\.(\d{1,3}))?$/.exec(input.value.trim());
-    const at = match ? (Number(match[1])*60+Number(match[2]))*1000 + Number((match[3] || "").padEnd(3,"0")) : NaN;
-    if (!Number.isFinite(at) || at >= Number(momentForm.dataset.duration)) {
-      momentForm.querySelector("output").textContent = "Enter a time within the recording, for example 0:15.";
-      input.focus();
-      return;
-    }
-    const key = String(Math.floor(at/5000)*5000).padStart(6,"0");
-    location.assign(new URL(key+".json",momentForm.dataset.index));
-  });
+if (document.querySelector(".moment-form")) {
+  import("./timeline.js");
 }
