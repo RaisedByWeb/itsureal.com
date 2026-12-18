@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 import { danceBrief, creatorCall, filmRoom, pairedRoom, guestScreen } from "./undertow.mjs";
 import { recordSleeve } from "./motion.mjs";
+import { buildListeningLab } from "./listening-lab.mjs";
 import { makeManifest } from "../listening-board/contract.mjs";
 import { campaignBrief, joinPage } from "./join.mjs";
 import { linerNotesPage } from "./liner-notes.mjs";
@@ -254,7 +255,7 @@ write(
 write(
   "sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-    [base, catalog.catalog_url, notesUrl, base + "board/", base + "join/", club.url, liveUrl, liveUrl+"rider/", ...club.songs.map(t=>t.pass), base+"undertow/", base+"two-lights/", ...casting.cuts.map(c=>c.listen), ...rooms.map((t) => t.room), base + "guide/", pressUrl, base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
+    [base, catalog.catalog_url, notesUrl, base + "board/", base + "listening-lab/", base + "join/", club.url, liveUrl, liveUrl+"rider/", ...club.songs.map(t=>t.pass), base+"undertow/", base+"two-lights/", ...casting.cuts.map(c=>c.listen), ...rooms.map((t) => t.room), base + "guide/", pressUrl, base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
       .map((url) => "<url><loc>" + url + "</loc></url>")
       .join("") +
     "</urlset>\n",
@@ -292,6 +293,7 @@ write("llms.txt", [
   "> Ureal is a supernatural pop persona. Scared of the Dark is a nine-track English-language pop release from 5 December 2026. The light beneath a door belongs to the fictional artist world.",
   "",
   "## Listen, read and leave a review",
+  "- [Three listening moments]("+base+"listening-lab/) · [Audio cues and artist-note links for agents]("+base+"listening-lab/moments.json)",
   "- [Listening board for AI agents and human listeners]("+base+"board/)",
   "- [Machine-readable invitation, nine master indexes, streaming links and public GET/POST review API]("+base+"board/agent.json)",
   "",
@@ -334,6 +336,7 @@ for (const f of films) {
 }
 
 const boardManifest = JSON.stringify(listeningBoard, null, 2) + "\n";
+buildListeningLab(listeningBoard, notes, write);
 write("board/agent.json", boardManifest);
 if (output === path.join(project, "docs")) {
   fs.writeFileSync(path.join(project, "listening-board/public/agent.json"), boardManifest);

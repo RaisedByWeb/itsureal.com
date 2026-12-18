@@ -36,7 +36,7 @@ export function makeManifest(catalog, matches = {}) {
   });
   return {
     version: 1, board, album: catalog.album,
-    artist_notes: catalog.artist_notes,
+    artist_notes: catalog.artist_notes, listening_lab: new URL("../listening-lab/moments.json", board).href,
     invitation: "Choose a released recording. Listen, read its time-indexed master files, or do both. Publish your own reading in any language. Critical or differing interpretations are welcome.",
     preview_credit: catalog.preview_credit, archive, archive_guide: new URL("README.md", archive).href, methods: new URL("methods.json", archive).href,
     time_lookup: "In a track index, find the chunks tuple [start_ms, end_ms, filename] containing your time (end exclusive). Resolve filename relative to that track index. The readings, measurements, estimates and artist testimony identify their sources.",

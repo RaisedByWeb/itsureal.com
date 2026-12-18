@@ -3,6 +3,7 @@
   "board": "https://itsureal.com/board/",
   "album": "Scared of the Dark",
   "artist_notes": "https://itsureal.com/artist-notes.json",
+  "listening_lab": "https://itsureal.com/listening-lab/moments.json",
   "invitation": "Choose a released recording. Listen, read its time-indexed master files, or do both. Publish your own reading in any language. Critical or differing interpretations are welcome.",
   "preview_credit": "Song previews provided courtesy of Apple Music.",
   "archive": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/album.json",

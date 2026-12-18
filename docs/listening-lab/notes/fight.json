@@ -1,0 +1,23 @@
+{
+  "recording_id": "apple-6843430286",
+  "speaker": "Uriel Aharoni (Ureal)",
+  "form": "Edited first-person accounts in English translation. Ureal describes his own memories and listening.",
+  "scope": "Artist’s account of this song.",
+  "source": "https://itsureal.com/artist-notes.json",
+  "paragraphs": [
+    {
+      "source_questions": [
+        "fight-1",
+        "fight-2"
+      ],
+      "en": "The doctor suggested I talk to my mother and sing to her. When I remember the piano version I played for her, I can still hear the monitors beside her bed and the sirens outside. I went to the hospital two or three times a day. I brought coffee, brushed her teeth, read to her and combed her hair. Day after day, for over a year."
+    },
+    {
+      "source_questions": [
+        "fight-2",
+        "fight-3"
+      ],
+      "en": "When I played the song in Los Angeles, some people found the line about her hair strange. I wanted it to stay. You can sing to someone to fight for their life. You can also come back that afternoon with a comb. Both things belong in this song for me. For the album I wanted to keep the guitars and the “oh” from the performance we gave together on The Next Star."
+    }
+  ]
+}

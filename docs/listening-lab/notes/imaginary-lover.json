@@ -1,0 +1,22 @@
+{
+  "recording_id": "apple-6843430280",
+  "speaker": "Uriel Aharoni (Ureal)",
+  "form": "Edited first-person accounts in English translation. Ureal describes his own memories and listening.",
+  "scope": "Artist’s account of this song.",
+  "source": "https://itsureal.com/artist-notes.json",
+  "paragraphs": [
+    {
+      "source_questions": [
+        "lover-1",
+        "lover-2"
+      ],
+      "en": "I wrote a love song in a woman’s voice and played it for my closest friend, the one I made music with. He asked who her lover was. I said he was imaginary. He asked who the singer was. I said it was me. Then it went quiet. The man I was singing to had been there with me the whole time."
+    },
+    {
+      "source_questions": [
+        "lover-3"
+      ],
+      "en": "Today I have the love I wanted then, with someone entirely different. Hearing the song, I can still remember how happy even the fantasy made me. I’m glad it fell apart, too. It left room for me to meet the person who actually loves me."
+    }
+  ]
+}
