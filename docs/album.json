@@ -22,7 +22,7 @@
       "album_track": 1,
       "duration_seconds": 208,
       "dedication": "For someone you keep finding in a crowd.",
-      "room_note": "Two strangers, one beat. Send this to the person you always find on the dance floor.",
+      "room_note": "Send this to someone who knows what it cost you to be yourself.",
       "apple_music": "https://music.apple.com/us/album/same-ol-strangers/6843430278?i=6843430279",
       "spotify": "https://open.spotify.com/track/6x5K4iirP57iN9S50HGCGs",
       "youtube": "https://www.youtube.com/watch?v=5RKn8Z79Gok",
@@ -56,7 +56,7 @@
       "album_track": 3,
       "duration_seconds": 202,
       "dedication": "For someone finding their way back.",
-      "room_note": "A shirt fills with morning light. Maybe today is the day you put it on again.",
+      "room_note": "For the morning when you have to find your own footing again.",
       "apple_music": "https://music.apple.com/us/album/resurrected/6843430278?i=6843430282",
       "spotify": "https://open.spotify.com/track/0kQVLMvFjfZatz9q9JS2SP",
       "youtube": "https://www.youtube.com/watch?v=ki-NRt3Lie4",
@@ -107,7 +107,7 @@
       "album_track": 6,
       "duration_seconds": 182,
       "dedication": "For the friend who makes an entrance.",
-      "room_note": "Save them the last bow.",
+      "room_note": "Send it to the person who still came close when you were angry.",
       "apple_music": "https://music.apple.com/us/album/drama-queen/6843430278?i=6843430285",
       "spotify": "https://open.spotify.com/track/5GLmWG3cjBEqKQQW0Tsv1c",
       "youtube": "https://www.youtube.com/watch?v=5pM72U4C_ME",
@@ -124,7 +124,7 @@
       "album_track": 7,
       "duration_seconds": 208,
       "dedication": "For someone who needs courage.",
-      "room_note": "A light to stay beside you through the hard part.",
+      "room_note": "For the person whose hair you would comb, day after day.",
       "apple_music": "https://music.apple.com/us/album/fight/6843430278?i=6843430286",
       "spotify": "https://open.spotify.com/track/1abPXWJ3vxjpblnjD7mFmu",
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8e/99/4c/8e994ceb-66b7-0ee3-1948-573216d33365/mzaf_15480402558631063073.plus.aac.p.m4a",
@@ -141,7 +141,7 @@
       "album_track": 8,
       "duration_seconds": 173,
       "dedication": "For someone ready to move.",
-      "room_note": "A light for the moment just before you go.",
+      "room_note": "For someone who remembers exactly where they were when the phone rang.",
       "apple_music": "https://music.apple.com/us/album/accelerate/6843430278?i=6843430287",
       "spotify": "https://open.spotify.com/track/6Ti46siD5lMQ9CWEW9jGKZ",
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7b/1f/1b/7b1f1b9d-ff04-869f-1074-2f6caa68b37b/mzaf_3600933333927505984.plus.aac.p.m4a",
@@ -198,7 +198,8 @@
         "example_ms": 52000,
         "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430279/050000.json"
       },
-      "youtube_music": "https://music.youtube.com/watch?v=5RKn8Z79Gok"
+      "youtube_music": "https://music.youtube.com/watch?v=5RKn8Z79Gok",
+      "artist_story": "https://itsureal.com/album/notes/#same-ol-strangers"
     },
     {
       "position": 2,
@@ -218,7 +219,8 @@
         "example_ms": 29000,
         "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/025000.json"
       },
-      "youtube_music": "https://music.youtube.com/watch?v=Xv2wfiJ3K-0"
+      "youtube_music": "https://music.youtube.com/watch?v=Xv2wfiJ3K-0",
+      "artist_story": "https://itsureal.com/album/notes/#imaginary-lover"
     },
     {
       "position": 3,
@@ -238,7 +240,8 @@
         "example_ms": 29000,
         "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430282/025000.json"
       },
-      "youtube_music": "https://music.youtube.com/watch?v=ki-NRt3Lie4"
+      "youtube_music": "https://music.youtube.com/watch?v=ki-NRt3Lie4",
+      "artist_story": "https://itsureal.com/album/notes/#resurrected"
     },
     {
       "position": 4,
@@ -258,7 +261,8 @@
         "example_ms": 46000,
         "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430283/045000.json"
       },
-      "youtube_music": "https://music.youtube.com/watch?v=1Dnb4PAnTY8"
+      "youtube_music": "https://music.youtube.com/watch?v=1Dnb4PAnTY8",
+      "artist_story": "https://itsureal.com/album/notes/#open-up"
     },
     {
       "position": 5,
@@ -278,7 +282,8 @@
         "example_ms": 46000,
         "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430284/045000.json"
       },
-      "youtube_music": "https://music.youtube.com/watch?v=9u5Jtyv6490"
+      "youtube_music": "https://music.youtube.com/watch?v=9u5Jtyv6490",
+      "artist_story": "https://itsureal.com/album/notes/#crazy-for-you"
     },
     {
       "position": 6,
@@ -298,7 +303,8 @@
         "example_ms": 8000,
         "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430285/005000.json"
       },
-      "youtube_music": "https://music.youtube.com/watch?v=5pM72U4C_ME"
+      "youtube_music": "https://music.youtube.com/watch?v=5pM72U4C_ME",
+      "artist_story": "https://itsureal.com/album/notes/#drama-queen"
     },
     {
       "position": 7,
@@ -318,7 +324,8 @@
         "example_ms": 64000,
         "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430286/060000.json"
       },
-      "youtube_music": "https://music.youtube.com/watch?v=m2p5VaUj3xo"
+      "youtube_music": "https://music.youtube.com/watch?v=m2p5VaUj3xo",
+      "artist_story": "https://itsureal.com/album/notes/#fight"
     },
     {
       "position": 8,
@@ -338,7 +345,8 @@
         "example_ms": 43000,
         "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430287/040000.json"
       },
-      "youtube_music": "https://music.youtube.com/watch?v=hVEYt_cQilg"
+      "youtube_music": "https://music.youtube.com/watch?v=hVEYt_cQilg",
+      "artist_story": "https://itsureal.com/album/notes/#accelerate"
     },
     {
       "position": 9,
@@ -358,7 +366,8 @@
         "example_ms": 89000,
         "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430288/085000.json"
       },
-      "youtube_music": "https://music.youtube.com/watch?v=YTKjVv0bt5Q"
+      "youtube_music": "https://music.youtube.com/watch?v=YTKjVv0bt5Q",
+      "artist_story": "https://itsureal.com/album/notes/#scared-of-the-dark"
     }
   ],
   "sources": [
@@ -375,5 +384,6 @@
   "listening_board": {
     "url": "https://itsureal.com/board/",
     "agent_manifest": "https://itsureal.com/board/agent.json"
-  }
+  },
+  "artist_notes": "https://itsureal.com/artist-notes.json"
 }

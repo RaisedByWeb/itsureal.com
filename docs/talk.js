@@ -45,13 +45,15 @@ function append(role, text, source) {
     share.className = "text-link";
     share.textContent = "Make a dedication ↗";
     share.onclick = () => { quote.value = Array.from(text).slice(0,150).join(""); dialog.showModal(); };
-    if (typeof source === "string" && /^https:\/\/raisedbyweb\.github\.io\/ureal-scared-of-the-dark\/ai\/tracks\/apple-\d+\/(?:index|\d{6})\.json$/.test(source)) {
+    const artistStory = typeof source === "string" && /^https:\/\/itsureal\.com\/album\/notes\/(?:he\/)?#[a-z0-9-]+$/.test(source);
+    const recordingData = typeof source === "string" && /^https:\/\/raisedbyweb\.github\.io\/ureal-scared-of-the-dark\/ai\/tracks\/apple-\d+\/(?:index|\d{6})\.json$/.test(source);
+    if (artistStory || recordingData) {
       const evidence = document.createElement("a");
       evidence.className = "chat-source";
       evidence.href = source;
       evidence.target = "_blank";
       evidence.rel = "noopener noreferrer";
-      evidence.textContent = "Listening data ↗";
+      evidence.textContent = artistStory ? (source.includes("/he/") ? "לסיפור המלא של אוריאל ↗" : "Read Uriel’s full story ↗") : "Listening data ↗";
       bubble.append(evidence);
     }
     bubble.append(share);

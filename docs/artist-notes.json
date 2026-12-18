@@ -1,0 +1,281 @@
+{
+  "album": "Scared of the Dark",
+  "artist": "Ureal",
+  "source": {
+    "interview_date": "2026-12-18",
+    "speaker": "Uriel Aharoni (Ureal)",
+    "interview_language": "he",
+    "evidence_type": "artist_stated",
+    "form": "Edited first-person liner notes based on a Hebrew interview. English is an editorial translation. The artist describes his memories and his own listening. Listeners may hear the songs differently."
+  },
+  "album_notes": [
+    {
+      "source_questions": [
+        "album-1",
+        "listeners-4"
+      ],
+      "he": "בפעם הראשונה שהתיישבתי ליד פסנתר, לא ידעתי לנגן. שמעתי מוזיקה בראש, והידיים שלי מצאו דרך להוציא אותה החוצה. הייתי בטוח שככה זה אצל כולם. רק כשהתחלתי לנגן לאנשים ראיתי שמשהו קורה גם להם.",
+      "en": "The first time I sat at a piano, I had never learned to play. I could hear music in my head, and my hands found a way to get it out. I thought that happened to everybody. Then I started playing for people and saw that something was happening to them, too."
+    },
+    {
+      "source_questions": [
+        "album-1",
+        "listeners-4"
+      ],
+      "he": "את תשעת השירים האלה כתבתי בין גיל תשע־עשרה לעשרים ושבע. לקח לי שנים לבחור אותם מתוך כל השירים של אז ולשמוע מה קורה כשמנגנים אותם ברצף. את השנים האלה חייתי כאוריאל. ב־2026 נתתי לעצמי שם של אמן, Ureal. עכשיו אני יכול לחזור אל הבחור שישב ליד הפסנתר ולשמוע גם את מה שהוא עוד לא ידע לספר.",
+      "en": "I wrote these nine songs between the ages of nineteen and twenty-seven. Years later I picked them out of everything I had written back then and listened to them in a row. I lived those years as Uriel. In 2026 I gave myself an artist’s name, Ureal. Now I can go back to the boy at the piano and hear some of the things he didn’t yet know how to tell me."
+    },
+    {
+      "source_questions": [
+        "album-2",
+        "album-3",
+        "album-4",
+        "accelerate-1"
+      ],
+      "he": "יש מנגינה שמתנגנת לי בראש מאז שאני זוכר את עצמי. גם כשהיה לי קשה לקום, היא הייתה שם. לפעמים, דווקא באמצע מנגינה עצובה מאוד, הייתי מתחיל לשיר לה־לה־לה, והיה נכנס בי מין קרנבל ברזילאי. לזה אני קורא בשני השירים האחרונים the sound of life. היו ימים שפחדתי שבוקר אחד אתעורר והיא תיגמר. עד היום היא ממשיכה.",
+      "en": "There’s been a tune playing in my head for as long as I can remember. It was there on the days I could barely get up. Sometimes, right in the middle of a very sad melody, I’d start singing la-la-la and a whole Brazilian carnival would get going inside me. That’s what I call the sound of life in the last two songs. I used to worry I’d wake up one morning and it would be gone. It’s playing still."
+    }
+  ],
+  "tracks": [
+    {
+      "recording_id": "apple-6843430279",
+      "slug": "same-ol-strangers",
+      "title": "Same Ol’ Strangers",
+      "paragraphs": [
+        {
+          "source_questions": [
+            "strangers-1",
+            "strangers-2"
+          ],
+          "he": "החבר הכי טוב שלי קרא לי ״אחי״. הייתי מאוהב בו. סבתא שלי, שהייתה האדם הכי קרוב אליי, דמיינה את היום שבו אתחתן עם אישה. אהבתי את שניהם. ליד כל אחד מהם היה חלק ממני שלא ידעתי איך להראות. בכל פעם שאני שר I’m alone, אני עומד במרחק קצת אחר מהאנשים האלה ומעצמי.",
+          "en": "My best friend called me his brother. I was in love with him. My grandmother, the person I felt closest to, pictured the day I’d marry a woman. I loved them both. With each of them there was a part of myself I didn’t know how to show. Every time I sing “I’m alone”, I’m a little closer to or further from those people, and from myself."
+        },
+        {
+          "source_questions": [
+            "strangers-1",
+            "strangers-3"
+          ],
+          "he": "המילים האחרונות של סבתא שאני זוכר הן ״הכל אותו דבר״. אחר כך כבר לא יכולתי להמשיך באותה הצגה. יצאתי מהארון. היו רגעים של בדידות, אבל גיליתי כמה פחות לבד אני מרגיש כשאני יכול לומר למישהו מי אני. רציתי שכבר בשיר הראשון תשמעו אותי ככה.",
+          "en": "The last words I remember from my grandmother are “Everything’s the same.” After that I couldn’t keep up the act. I came out. There were lonely moments, but I discovered how much less alone I felt once I could tell somebody who I was. I wanted you to meet me that way in the very first song."
+        }
+      ]
+    },
+    {
+      "recording_id": "apple-6843430280",
+      "slug": "imaginary-lover",
+      "title": "Imaginary Lover",
+      "paragraphs": [
+        {
+          "source_questions": [
+            "lover-1",
+            "lover-2"
+          ],
+          "he": "כתבתי שיר אהבה בקול של אישה והשמעתי אותו לחבר הכי קרוב שלי, זה שעשיתי איתו מוזיקה. הוא שאל מי המאהב שלה. אמרתי שהוא דמיוני. הוא שאל מי הזמרת. אמרתי שזה אני. אחר כך הייתה שתיקה. האיש ששרתי אליו היה שם איתי כל הזמן.",
+          "en": "I wrote a love song in a woman’s voice and played it for my closest friend, the one I made music with. He asked who her lover was. I said he was imaginary. He asked who the singer was. I said it was me. Then it went quiet. The man I was singing to had been there with me the whole time."
+        },
+        {
+          "source_questions": [
+            "lover-3"
+          ],
+          "he": "היום יש לי את האהבה שרציתי אז, עם מישהו שונה ממנו לגמרי. כשאני שומע את השיר אני עוד זוכר כמה שמחה הייתה אפילו בפנטזיה. אני גם שמח שהיא התפרקה. ככה היה לי מקום להכיר את מי שבאמת אוהב אותי.",
+          "en": "Today I have the love I wanted then, with someone entirely different. Hearing the song, I can still remember how happy even the fantasy made me. I’m glad it fell apart, too. It left room for me to meet the person who actually loves me."
+        }
+      ]
+    },
+    {
+      "recording_id": "apple-6843430282",
+      "slug": "resurrected",
+      "title": "Resurrected",
+      "paragraphs": [
+        {
+          "source_questions": [
+            "resurrected-1",
+            "resurrected-2"
+          ],
+          "he": "אני חוזר בשיר אל הבוקר שאחרי מפגש של שליטה וכניעה, בתוך קשר שחוויתי כרעיל. בחדר היה ברור מי נותן את ההוראות. כשחזרנו לחיים שבחוץ, יחסי הכוחות התהפכו. במילה maybe אני עוד שואל את עצמי כמה מהכוח שראיתי בו היה שם באמת וכמה הבאתי איתי.",
+          "en": "This song takes me back to the morning after a scene of dominance and submission, in a relationship I experienced as toxic. In the room it was clear who gave the orders. Outside, the balance of power reversed. On the word “maybe” I’m still asking how much of the power I saw in him was there, and how much I brought into the room myself."
+        },
+        {
+          "source_questions": [
+            "resurrected-1",
+            "resurrected-3"
+          ],
+          "he": "לקום לתחייה היה בשבילי לפקוח עיניים ולחזור ליום רגיל, קצת יותר שבור ועם קצת יותר כוח. אם הייתי מלמד מישהו את הכניסה לשיר, הייתי מתחיל בבטן ובירכיים. משם באה לי הספירה המשונה שלי, שתיים, ארבע, שש, שתיים, שתיים.",
+          "en": "Resurrection meant opening my eyes and going back to an ordinary day, a little more broken and with a little more strength. If I were teaching someone the entrance, I’d start with where I feel it, in my belly and hips. That’s where my odd little count comes from. Two, four, six, two, two."
+        }
+      ]
+    },
+    {
+      "recording_id": "apple-6843430283",
+      "slug": "open-up",
+      "title": "Open Up",
+      "paragraphs": [
+        {
+          "source_questions": [
+            "studio-1",
+            "open-up-1",
+            "listeners-2"
+          ],
+          "he": "כתבתי את Open Up לאחותי, כשיר שאישה שרה לגבר. לפזמון הייתה אז הרמוניה אחרת. אחר כך הכרתי את ג׳בון. הוא אהב אותי ואני לא יכולתי להחזיר לו את אותה אהבה. אחרי שאיבדתי אותו החלטתי לשיר בעצמי. שמרתי באוזן את המבטא שלו ואת הדרך שלו לומר דברים. כשאנשים שומעים את השיר ורוצים לרקוד, אני עדיין שומע בו מישהו שחסר לי.",
+          "en": "I wrote “Open Up” for my sister, as a song a woman would sing to a man. Even the harmony of the chorus was different then. Later I met a man who loved me in a way I couldn’t return. After I lost him, I decided to sing it myself, keeping his accent and his way of saying things in my ear. People hear this song and want to dance. I can still hear someone I miss."
+        },
+        {
+          "source_questions": [
+            "open-up-1",
+            "open-up-2",
+            "open-up-3"
+          ],
+          "he": "בכל פעם שאני חוזר על run אני חושב כמה דומות יכולות להרגיש התקדמות ובריחה. לפעמים צריך לעצור מספיק זמן כדי לשמוע מה אדם אחר מציע לך. בשבילי זו ההזמנה ב־Open Up.",
+          "en": "Each time I repeat “run”, I think how alike moving forward and running away can feel. Sometimes you have to stop long enough to hear what another person is offering you. That’s the invitation in “Open Up” for me."
+        }
+      ]
+    },
+    {
+      "recording_id": "apple-6843430284",
+      "slug": "crazy-for-you",
+      "title": "Crazy for You",
+      "paragraphs": [
+        {
+          "source_questions": [
+            "crazy-1",
+            "crazy-2",
+            "crazy-3"
+          ],
+          "he": "חשבתי שאוכל להיפרד ממנו, לפחות לזמן מה. ברגע שאמרתי להתראות הרגשתי כמה מהחיים שלי כבר בניתי סביב האהבה שדמיינתי. לקראת סוף השיר נשארת לי המילה pieces. אני חוזר עליה והחתיכות נעשות כל כך קטנות שקשה לזהות בהן אותי.",
+          "en": "I thought I could say goodbye to him, at least for a while. The moment I did, I felt how much of my life I had built around the love I imagined. Toward the end of the song I’m left with the word “pieces”. Each time I repeat it, the pieces get smaller, until I can hardly recognize myself in them."
+        },
+        {
+          "source_questions": [
+            "crazy-3"
+          ],
+          "he": "אם מישהו ישיר לי פעם את השיר בשקט, עם כלי אחד בלבד, אחכה לשאלה Where am I without you? שם הייתי רוצה לשמוע אותו מחפש את התשובה.",
+          "en": "If someone ever sings it quietly for me, with just one instrument, I’ll be waiting for “Where am I without you?” That’s where I’d want to hear them searching for the answer."
+        }
+      ]
+    },
+    {
+      "recording_id": "apple-6843430285",
+      "slug": "drama-queen",
+      "title": "Drama Queen",
+      "paragraphs": [
+        {
+          "source_questions": [
+            "drama-1",
+            "drama-2"
+          ],
+          "he": "אחרי קונצרט של בן הדוד שלי, הכנר נתן בראודה, הוא שאל אם גם אני התרגשתי. הוא סיפר שבכה. אני ישבתי בקהל וחיכיתי להרגיש משהו. כשלא ידעתי להסביר לו את זה במילים, ניגשתי לפסנתר וניגנתי את Drama Queen, כמעט כמו מוצרט. כעסתי על עצמי שלא הצלחתי להרגיש קרוב אליו דווקא שם. רק כשנתתי לכעס לצאת ראיתי כמה חמלה יש באנשים שסביבי.",
+          "en": "After a concert my cousin, a violinist, asked whether I’d been moved too. He told me he had cried. I had sat in the audience waiting to feel something. When I couldn’t find the words to explain, I went to the piano and played “Drama Queen”, almost like Mozart. I was angry with myself for feeling so far from him just then. When I finally let the anger out, I saw how much tenderness there was in the people around me."
+        },
+        {
+          "source_questions": [
+            "drama-1",
+            "drama-3",
+            "studio-4"
+          ],
+          "he": "ערן דדון ואני, שעבדנו יחד כ־E&U, סימפלנו עם ליאור ברוש חתיכה קטנה מהנגינה ההיא. בגרסת האלבום אהבתי הצעה של כלי AI להרמוניה בסוף כל תיבה שנייה. משהו נשאר תלוי שם. בפסנתר הייתי בטוח כל כך בכעס שלי. עכשיו אני מחכה לסוף התיבה, ושומע שאלה.",
+          "en": "Eran Dadon and I worked together as E&U. With Lior Brosh we sampled a small piece of that music. On the album I liked a change an AI tool suggested to the harmony at the end of every other bar. It leaves something hanging. At the piano I’d been so sure of my anger. Now I wait for the end of the bar and hear a question."
+        }
+      ]
+    },
+    {
+      "recording_id": "apple-6843430286",
+      "slug": "fight",
+      "title": "Fight",
+      "paragraphs": [
+        {
+          "source_questions": [
+            "fight-1",
+            "fight-2"
+          ],
+          "he": "הרופא הציע שאדבר אל אמא ואשיר לה. כשאני נזכר בגרסת הפסנתר שהשמעתי לה, אני עוד שומע את הצפצופים ליד המיטה ואת האזעקות בחוץ. הייתי בא לבית החולים פעמיים או שלוש ביום. הבאתי קפה, צחצחתי לה שיניים, הקראתי לה וסירקתי לה את השיער. ככה, יום אחרי יום, יותר משנה.",
+          "en": "The doctor suggested I talk to my mother and sing to her. When I remember the piano version I played for her, I can still hear the monitors beside her bed and the sirens outside. I went to the hospital two or three times a day. I brought coffee, brushed her teeth, read to her and combed her hair. Day after day, for over a year."
+        },
+        {
+          "source_questions": [
+            "fight-2",
+            "fight-3"
+          ],
+          "he": "כשהשמעתי את השיר בלוס אנג׳לס היו מי שהשורה על השיער נשמעה להם משונה. התעקשתי להשאיר אותה. אפשר לשיר למישהו שיילחם על חייו. אפשר גם להגיע שוב אחר הצהריים עם מסרק. בשבילי שני הדברים האלה שייכים לאותו שיר. אל האלבום רציתי להביא גם את הגיטרות ואת ה״הו״ מהביצוע שלנו יחד בכוכב הבא.",
+          "en": "When I played the song in Los Angeles, some people found the line about her hair strange. I wanted it to stay. You can sing to someone to fight for their life. You can also come back that afternoon with a comb. Both things belong in this song for me. For the album I wanted to keep the guitars and the “oh” from the performance we gave together on The Next Star."
+        }
+      ]
+    },
+    {
+      "recording_id": "apple-6843430287",
+      "slug": "accelerate",
+      "title": "Accelerate",
+      "paragraphs": [
+        {
+          "source_questions": [
+            "accelerate-1",
+            "accelerate-2"
+          ],
+          "he": "ליאור ברוש ואני היינו באולפן. הגברנו עוד ועוד, ופתאום המוזיקה שאני שומע מאז הילדות נשמעה בחדר בעוצמה שלא הכרתי. אמרתי לליאור שזה הרגע המאושר בחיי. אז צלצל הטלפון. חברה של אמא עמדה כבר שעה מחוץ לבית שלה, ואמא לא ענתה. כשאני חוזר לשיר, אני עוד יכול להיות באותו חדר רגע לפני שידעתי.",
+          "en": "Lior Brosh and I were in the studio. We kept turning it up, and suddenly the music I’d heard in my head since childhood was right there in the room, louder than I’d ever known it. I told Lior it was the happiest moment of my life. Then the phone rang. A friend of my mother’s had been waiting outside her home for an hour. My mother wasn’t answering. When I go back to the song, I can still be in that room for the moment before I knew."
+        },
+        {
+          "source_questions": [
+            "accelerate-2",
+            "accelerate-3"
+          ],
+          "he": "אני כתבתי את המילים ואת הלחן. את גרסת E&U הפקתי עם ערן דדון וליאור ברוש. את גרסת הכוכב הבא ואת הסינגל הפקתי בעצמי. למאסטר של האלבום לקחתי, באישורו של ליאור, ערוץ אחד מהדרופ שבנינו יחד. נשאר בו משהו מהשמחה של שנינו כשהצליל שהיה אצלי בראש עבר סוף־סוף בינינו.",
+          "en": "I wrote the words and music. Eran Dadon, Lior Brosh and I produced the E&U version together. I produced The Next Star version and the single myself. For the album, with Lior’s permission, I kept one channel from the drop we built together. It still holds some of the joy of hearing a sound that had lived in my head finally pass between us."
+        }
+      ]
+    },
+    {
+      "recording_id": "apple-6843430288",
+      "slug": "scared-of-the-dark",
+      "title": "Scared of the Dark",
+      "paragraphs": [
+        {
+          "source_questions": [
+            "dark-1",
+            "dark-2",
+            "dark-3"
+          ],
+          "he": "בפעם הראשונה שאני שר על הצלקות אני בוכה על מה שיישאר איתי לכל החיים. בפעם השנייה אני מתחיל לזהות בהן גם את מי שהצליח לעבור את זה. האור הראשון נכנס כבר כשאני מעז לומר בקול שאני מפחד מהחושך. אחר כך אני לוקח אוויר ומנסה לשיר לה־לה־לה. תמיד יש רגע קטן לפני כן שבו אני עוד לא יודע אם אצליח.",
+          "en": "The first time I sing about the scars, I’m crying over what I’ll carry for life. The second time, I start to recognize the person who made it through. The first bit of light comes in as soon as I dare to say out loud that I’m afraid of the dark. Then I take a breath and try to sing la-la-la. There’s always a little moment beforehand when I still don’t know if I can.",
+          "additional_source": {
+            "url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/album.json",
+            "annotation_id": "ureal-scars-01"
+          }
+        },
+        {
+          "source_questions": [
+            "studio-2",
+            "listeners-1"
+          ],
+          "he": "בגרסה מוקדמת היו תופי בטוקדה וכלי מיתר ברזילאיים. אהבתי אותה ואני עדיין חוזר אליה. בגרסת הקלאב התגעגעתי לרגש של התופים ההם, ובגרסה הברזילאית התגעגעתי לבעיטה של הקיק. באלבום השארתי לעצמי מקום לשניהם. רציתי להיות מסוגל לרקוד ועדיין לזכור מה גרם לי להתחיל לשיר.",
+          "en": "An early version had batucada drums and Brazilian strings. I loved it and still play it sometimes. In the club version I missed the feeling those drums gave me. In the Brazilian version I missed the kick. On the album I made room for both. I wanted to be able to dance and still remember what had made me start singing."
+        }
+      ]
+    }
+  ],
+  "mastering": {
+    "source_questions": [
+      "studio-5"
+    ],
+    "he": "כששמעתי את המאסטרים, הדבר שהרגשתי הכי מהר היה שהגבוהים נפתחו. אני אוהב את הברק הזה בקצה של הצליל, ואת זה שהוא עדיין מרגיש רך.",
+    "en": "Listening back to the masters, the first thing I felt was the high end opening up. I like that shine at the edge of the sound, and how soft it still feels."
+  },
+  "listening_notes": [
+    {
+      "source_questions": [
+        "listeners-1",
+        "listeners-2",
+        "listeners-3"
+      ],
+      "he": "אחרי שבוע קשה הייתי משמיע לחבר את Fight. בערב שקט בבית, כשמחר עוד לפנינו, הייתי שם את Open Up. ואם קרה לו משהו שהוא יודע שעוד יזכור שנים, הייתי יושב איתו עד סוף Scared of the Dark. פעם זה היה השיר הראשון שהעזתי להשמיע. היום אני אוהב לשמוע מה קורה לו אחרי Open Up.",
+      "en": "After a hard week I’d play a friend “Fight”. For a quiet evening at home, with tomorrow still ahead of us, I’d put on “Open Up”. And if something had happened that I knew they’d remember for years, I’d sit with them through the end of “Scared of the Dark”. It was once the first song I dared to play anyone. These days I especially like hearing it after “Open Up”."
+    },
+    {
+      "source_questions": [
+        "listeners-5",
+        "album-4"
+      ],
+      "he": "אם באתם לשירים האלה עם אוזניות, או עם קובץ פתוח על המסך, יש דבר אחד שמעניין אותי. איפה בתוך שיר שלי נזכרתם פתאום במשהו משלכם? אולי תשמעו שמחה במקום שעצוב לי. הייתי רוצה לשמוע איך זה נשמע מהמקום שלכם.",
+      "en": "Whether you came to these songs with headphones or with a file open on your screen, there’s something I’d love to know. Where in a song of mine did you suddenly remember something of your own? Maybe you hear joy in a place that still makes me sad. I’d like to hear what it sounds like from where you are."
+    }
+  ]
+}

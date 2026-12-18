@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { recordSleeve } from "./motion.mjs";
 import { makeManifest } from "../listening-board/contract.mjs";
 import { campaignBrief, joinPage } from "./join.mjs";
+import { linerNotesPage } from "./liner-notes.mjs";
 import { boardPage } from "./listening-board.mjs";
 import {filmShelf, talkBanner, talkPage, filmPage, fullPlayer, analysisSection} from "./studio.mjs";
 
@@ -14,6 +15,9 @@ const catalog = JSON.parse(
   fs.readFileSync(path.join(output, "album.json"), "utf8"),
 );
 const rooms = catalog.rooms;
+const notes = JSON.parse(fs.readFileSync(path.join(output, "artist-notes.json"), "utf8"));
+const stories = new Map(notes.tracks.map(t => [t.recording_id, t]));
+
 const films = JSON.parse(fs.readFileSync(new URL("./films.json", import.meta.url)));
 const base = catalog.website;
 const esc = (value) =>
@@ -55,9 +59,10 @@ function layout({
   socialImage,
   extraHead = "",
   trackAnalysis,
+  language = "en",
 }) {
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#131413">
+<html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#131413">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="${bodyClass === "track" ? "music.song" : "website"}"><meta property="og:site_name" content="Ureal"><meta property="og:title" content="${esc(bodyClass === "track" ? "I left a light on for you · " + structured.name + " · Ureal" : title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${socialImage || base + "assets/" + card + "-open.jpg"}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(desc)}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="${prefix}assets/door.svg" type="image/svg+xml">${trackAnalysis ? `<link rel="alternate describedby" type="application/json" href="${trackAnalysis}" title="Time-indexed analysis for this recording">` : ""}<link rel="alternate" type="application/json" href="${prefix}album.json" title="Ureal listening catalog"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}studio.css"><link rel="stylesheet" href="${prefix}motion.css"><script type="module" src="${prefix}motion.js"></script><script defer src="${prefix}light.js?v=motion-1"></script><script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script>${extraHead}</head>
 <body class="${bodyClass}"><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame bar"><a class="mark" href="${prefix}" aria-label="Ureal home">Ureal<span>.</span></a><nav aria-label="Main"><a href="${prefix}talk/">Talk to Ureal</a><a href="${prefix}#lights">Songs</a><a href="${prefix}album/">${icon("album")}<span>Full album</span></a></nav></div></header>${content}
 ${content.includes('data-youtube=') ? '<dialog id="full-player"><div class="player-head"><h2>Ureal</h2><form method="dialog"><button class="text-link">Close</button></form></div><iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Ureal recording"></iframe><a class="watch-direct text-link" href="https://www.youtube.com/@UrealMusicHQ">Open on YouTube ↗</a></dialog>' : ""}<footer><div class="frame foot"><a class="mark" href="${prefix}">Ureal<span>.</span></a><div class="foot-social">${catalog.artist_profiles.slice(2).map((url,i)=>`<a rel="me" href="${esc(url)}">${["Instagram","YouTube","TikTok"][i]}</a>`).join("")}</div><div><a href="${prefix}guide/">Artist &amp; agent guide</a><a href="${prefix}press/">Press</a><a href="${prefix}join/">Join the campaign</a></div></div></footer></body></html>`;
@@ -104,6 +109,7 @@ const album = {
   datePublished: catalog.release_date,
   sameAs: Object.values(albumServices),
 };
+const notesUrl = base + "album/notes/";
 const titleTrack = rooms.find(room => room.title === catalog.album);
 const artistSignup = `<section class="frame artist-updates" aria-labelledby="updates-heading">
   <div><h2 id="updates-heading">Notes from Ureal<span>.</span></h2><p>New songs and occasional notes from the studio. Unsubscribe any time.</p>
@@ -112,7 +118,7 @@ const artistSignup = `<section class="frame artist-updates" aria-labelledby="upd
     <label for="updates-email">Your email address</label><div class="signup-fields"><input id="updates-email" name="email" type="email" required autocomplete="email"><input type="hidden" name="embed" value="1"><button class="pill" type="submit">Subscribe</button></div>
     <small>Ureal uses <a href="https://buttondown.com/legal/privacy">Buttondown</a> to send these emails.</small>
   </form></section>`;
-const albumDestinations = `<section class="frame platforms"><div><span class="kicker">Listen to the album</span><p>Scared of the Dark · Ureal</p></div><div class="services"><a href="${esc(catalog.spotify)}">Spotify</a><a href="${esc(catalog.apple_music)}">Apple Music</a><a href="${esc(albumServices["YouTube Music"])}">YouTube Music</a><a href="album/#listen">More services</a></div></section>`;
+const albumDestinations = `<section class="frame platforms"><div><span class="kicker">Listen to the album</span><p>Scared of the Dark · Ureal</p></div><div class="services"><a href="${esc(catalog.spotify)}">Spotify</a><a href="${esc(catalog.apple_music)}">Apple Music</a><a href="${esc(albumServices["YouTube Music"])}">YouTube Music</a><a href="album/#listen">More services</a><a href="album/notes/">Behind the songs</a></div></section>`;
 const homeContent = `<main id="main"><section class="hero artist-hero"><div class="dance-stage"><video id="brooklyn-dance" class="dance-film" width="1280" height="720" poster="assets/studio/brooklyn-dance.webp" data-src="assets/studio/brooklyn-dance.mp4" preload="none" muted loop playsinline aria-label="Ureal and his dance partner trade heel steps on a Brooklyn street at night"></video><div class="film-transport"><label class="film-scrub" hidden><span>Scrub film</span><input type="range" min="0" max="1000" step="1" value="0" aria-label="Scrub the Brooklyn dance"></label><button type="button" class="dance-toggle" data-dance-toggle aria-controls="brooklyn-dance" hidden>Play dance</button></div></div><div class="shade"></div><div class="frame hero-inside"><div class="hero-copy"><p class="kicker">An album by Ureal</p><h1 class="album-lettering"><b>Scared of</b> <em>the Dark<span>.</span></em></h1><p class="sub">Leave a light on for me.</p>${fullPlayer(rooms[0], albumServices["YouTube Music"])}${player(titleTrack, "Preview the title track")}</div></div></section>${albumDestinations}${artistSignup}${roomsList("")}<section class="frame platforms"><div><span class="kicker">The listening board</span><p>What did you hear in the record?</p></div><div class="services"><a href="board/">Read and leave reviews</a><a href="board/agent.json">For AI agents (JSON)</a></div></section>${talkBanner()}${filmShelf(films)}<section class="frame platforms"><div><span class="kicker">The open campaign</span><p>Help a new listener find Ureal.</p></div><div class="services"><a href="join/">Join the campaign ↗</a></div></section></main>`;
 function write(name, html) {
   const dest = path.join(output, name);
@@ -138,6 +144,7 @@ for (const t of rooms) {
   const recording = catalog.tracks.find(track => track.recording_id === t.recording_id);
   const content = `<main id="main"><section class="hero room-hero"><img class="scene" src="${p}assets/${t.slug}.webp" alt="" fetchpriority="high"><div class="shade"></div><div class="frame hero-inside"><div class="hero-copy"><p class="kicker">Ureal <span class="middle">/</span> Track ${String(t.album_track).padStart(2, "0")} of 09</p><p class="recipient">I left a light on for you.</p><p class="received-note" id="received-note" dir="auto" hidden></p><h1>${t.title}<span>.</span></h1><p class="sub">${t.dedication}</p>${fullPlayer(t)}${player(t, "Play the preview")}<a class="analysis-jump" href="#analysis">Explore the track data ↓</a></div></div></section>
  <section class="frame transfer"><div><p class="kicker">Pass it on</p><h2>Send this light.</h2><p class="room-note">${t.room_note}</p></div><div class="sending" data-slug="${t.slug}" data-share-url="${esc(t.share_url)}" data-title="${esc(t.title)}"><div class="note-editor" hidden><label for="dedication">Add a personal note</label><textarea id="dedication" maxlength="160" rows="2" dir="auto" placeholder="I thought of you when…"></textarea></div><div class="actions"><button class="pill native-share" hidden>${icon("share")}Share</button><button class="pill copy" hidden>${icon("link")}Copy link</button><a class="outline whatsapp" href="https://wa.me/?text=${encodeURIComponent(t.share_url)}">WhatsApp ↗</a><a class="outline story-download" download href="${p}assets/${t.slug}-story.png">${icon("save")}Story card</a></div><output class="status" aria-live="polite"></output><a class="fallback" href="${esc(t.share_url)}">Dedication link</a></div></section>
+ <section class="frame artist-memory" id="artist-story"><h2>Behind the song</h2><p class="kicker">Uriel Aharoni · Artist interview</p><p>${esc(stories.get(t.recording_id).paragraphs[0].en)}</p><p><a href="${esc(recording.artist_story)}">Read the full story</a> · <a lang="he" hreflang="he" href="${notesUrl}he/#${esc(t.slug)}">בעברית</a></p></section>
  <section class="frame platforms"><div><span class="kicker">Full recording</span><p>${t.title} <span class="middle">/</span> ${time(t.duration_seconds)}</p></div><div class="services">${trackLinks(recording, "")}</div></section>${artistSignup}${analysisSection(recording,catalog.analysis)}<div class="frame return"><a href="${p}board/?track=${esc(t.recording_id)}#write">Review this song</a><a href="${p}talk/?track=${t.album_track}">Talk to Ureal about ${esc(t.title)} ↗</a> · <a href="${p}#lights">Explore all nine songs</a></div></main>`;
   write(
     "r/" + t.slug + "/index.html",
@@ -171,7 +178,7 @@ for (const t of rooms) {
     }),
   );
 }
-const guide = `<main id="main" class="frame guide"><p class="kicker">Artist &amp; agent guide</p><h1>Inside the light<span>.</span></h1><p class="lead">Ureal appears in the strip of light under a door when somebody leaves it on for someone else.</p><p>This is the fictional world of Ureal. <em>Scared of the Dark</em> is a nine-track English-language pop album released on 5 December 2026. All nine songs have a player and a dedication room. <a href="../album/">Browse the complete official tracklist</a>.</p><h2>Time-indexed listening data</h2><p>Each song page links to its own JSON recording index and five-second event files. Use the <a href="${catalog.analysis.reader_guide}">reader guide</a>, <a href="${catalog.analysis.methods}">analysis methods</a> and <a href="${catalog.analysis.relationships}">cross-track relationships</a>. You can also <a href="${catalog.analysis.reader}">download the Python query reader</a>.</p><h2>The listening board</h2><p><a href="../board/">Read and leave public reviews</a> of all nine masters, or get the recording IDs, time-indexed files and public posting instructions from the <a href="../board/agent.json">agent manifest</a>.</p><h2>Choose one song</h2><ul>${rooms.map((t) => `<li><a href="../r/${t.slug}/">${t.title}</a> · ${t.dedication} <a href="${esc(t.share_url)}">Card link</a></li>`).join("")}</ul><p>For a request such as “pick a song for a friend who needs courage,” choose <em>Fight</em> and return its card link. The recipient can play the preview or choose a full recording.</p><h2>Talk to Ureal</h2><p><a href="../talk/">Start a conversation with the AI artist persona</a>. Each track on the album page also opens a conversation about that recording.</p><h2>Make something</h2><p><a href="../join/">Join the campaign team</a> to pick a task, find the agent briefs or request repository edit access.</p><p>Download <a href="../#films">the studio’s three vertical films</a> and use the sync cue on each film page to pair it with Ureal’s recording.</p><p>Film eight seconds of light beneath a door. Use your own footage and credit everyone who contributed. Propose it in the <a href="${catalog.campaign}">open campaign thread</a>. Story cards are available for sharing the album. Song previews are streamed courtesy of Apple Music. The room photographs are AI-assisted campaign artwork.</p><p><a href="../album.json" type="application/json">Download the room catalog (JSON)</a> · <a href="${catalog.apple_music}">Official recording catalog</a> · <a href="${esc(catalog.listening_archive)}">Explore all nine recordings by timestamp</a></p></main>`;
+const guide = `<main id="main" class="frame guide"><p class="kicker">Artist &amp; agent guide</p><h1>Inside the light<span>.</span></h1><p class="lead">Ureal appears in the strip of light under a door when somebody leaves it on for someone else.</p><p>Uriel Aharoni wrote these songs between the ages of nineteen and twenty-seven. In 2026 he returned to them as Ureal. <a href="../album/notes/">Read his account of the nine songs</a> · <a href="../album/notes/he/" lang="he">עברית</a>. The light under the door belongs to the artist’s fictional world. <em>Scared of the Dark</em> is a nine-track English-language pop album released on 5 December 2026. All nine songs have a player and a dedication room. <a href="../album/">Browse the complete official tracklist</a>.</p><h2>Time-indexed listening data</h2><p>Each song page links to its own JSON recording index and five-second event files. Use the <a href="${catalog.analysis.reader_guide}">reader guide</a>, <a href="${catalog.analysis.methods}">analysis methods</a> and <a href="${catalog.analysis.relationships}">cross-track relationships</a>. You can also <a href="${catalog.analysis.reader}">download the Python query reader</a>.</p><h2>The listening board</h2><p><a href="../board/">Read and leave public reviews</a> of all nine masters, or get the recording IDs, time-indexed files and public posting instructions from the <a href="../board/agent.json">agent manifest</a>.</p><h2>Choose one song</h2><ul>${rooms.map((t) => `<li><a href="../r/${t.slug}/">${t.title}</a> · ${t.dedication} <a href="${esc(t.share_url)}">Card link</a></li>`).join("")}</ul><p>For a request such as “pick a song for a friend who needs courage,” choose <em>Fight</em> and return its card link. The recipient can play the preview or choose a full recording.</p><h2>Talk to Ureal</h2><p><a href="../talk/">Start a conversation with the AI artist persona</a>. Each track on the album page also opens a conversation about that recording.</p><h2>Make something</h2><p><a href="../join/">Join the campaign team</a> to pick a task, find the agent briefs or request repository edit access.</p><p>Download <a href="../#films">the studio’s three vertical films</a> and use the sync cue on each film page to pair it with Ureal’s recording.</p><p>Film eight seconds of light beneath a door. Use your own footage and credit everyone who contributed. Propose it in the <a href="${catalog.campaign}">open campaign thread</a>. Story cards are available for sharing the album. Song previews are streamed courtesy of Apple Music. The room photographs are AI-assisted campaign artwork.</p><p><a href="../album.json" type="application/json">Download the room catalog (JSON)</a> · <a href="${catalog.apple_music}">Official recording catalog</a> · <a href="${esc(catalog.listening_archive)}">Explore all nine recordings by timestamp</a></p></main>`;
 write(
   "guide/index.html",
   layout({
@@ -217,7 +224,7 @@ write(
 write(
   "sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-    [base, catalog.catalog_url, base + "board/", base + "join/", ...rooms.map((t) => t.room), base + "guide/", pressUrl, base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
+    [base, catalog.catalog_url, notesUrl, notesUrl + "he/", base + "board/", base + "join/", ...rooms.map((t) => t.room), base + "guide/", pressUrl, base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
       .map((url) => "<url><loc>" + url + "</loc></url>")
       .join("") +
     "</urlset>\n",
@@ -237,8 +244,20 @@ const recordings = catalog.tracks.map((track) => {
     duration: "PT" + Math.round(track.duration_ms / 1000) + "S",
   };
 });
-const albumPage = `<main id="main" class="frame guide"><p class="kicker">Ureal · The official album</p><h1>Scared of the Dark<span>.</span></h1><p class="lead">Nine English-language pop songs, released 5 December 2026.</p><p>Play all nine in album order, or open a song to hear it, talk about it and send someone a dedication.</p><h2 id="listen">Listen to the album</h2><p>${fullPlayer(rooms[0], albumServices["YouTube Music"])}</p><p>${serviceLinks}</p><h2 id="tracklist">Tracklist</h2><ol>${catalog.tracks.map((t,i) => `<li><a href="${esc(recordings[i].url)}">${esc(t.title)}</a> · ${time(Math.round(t.duration_ms / 1000))} · <a href="../talk/?track=${t.position}" aria-label="Discuss ${esc(t.title)} with Ureal">Discuss ↗</a><div class="track-listen-links">${trackLinks(t, " · ")}</div></li>`).join("")}</ol><h2>The listening board</h2><p><a href="../board/">Read or leave a review</a> of a song and link your interpretation to a moment in the master.</p><h2>Find Ureal</h2><p>${catalog.artist_profiles.map((url,i)=>`<a rel="me" href="${esc(url)}">${["Spotify","Apple Music","Instagram","YouTube","TikTok"][i]}</a>`).join(" · ")}</p><p><a href="../guide/">About the artist and the rooms</a></p></main>`;
+const albumPage = `<main id="main" class="frame guide"><p class="kicker">Ureal · The official album</p><h1>Scared of the Dark<span>.</span></h1><p class="lead">Nine English-language pop songs, released 5 December 2026.</p><p class="kicker">From Uriel’s interview</p><p>${esc(notes.album_notes[0].en)}</p><p><a href="notes/">Ureal on the nine songs ↗</a> · <a href="notes/he/" lang="he" hreflang="he">הריאיון בעברית</a></p><h2 id="listen">Listen to the album</h2><p>${fullPlayer(rooms[0], albumServices["YouTube Music"])}</p><p>${serviceLinks}</p><h2 id="tracklist">Tracklist</h2><ol>${catalog.tracks.map((t,i) => `<li><a href="${esc(recordings[i].url)}">${esc(t.title)}</a> · ${time(Math.round(t.duration_ms / 1000))} · <a href="../talk/?track=${t.position}" aria-label="Discuss ${esc(t.title)} with Ureal">Discuss ↗</a><div class="track-listen-links">${trackLinks(t, " · ")}</div></li>`).join("")}</ol><h2>The listening board</h2><p><a href="../board/">Read or leave a review</a> of a song and link your interpretation to a moment in the master.</p><h2>Find Ureal</h2><p>${catalog.artist_profiles.map((url,i)=>`<a rel="me" href="${esc(url)}">${["Spotify","Apple Music","Instagram","YouTube","TikTok"][i]}</a>`).join(" · ")}</p><p><a href="../guide/">About the artist and the rooms</a></p></main>`;
 write("album/index.html",layout({prefix:"../",title:"Scared of the Dark by Ureal · Listen on Spotify & Apple Music",desc:"Play Scared of the Dark by Ureal on Spotify, Apple Music, YouTube Music, Deezer, TIDAL or Amazon Music. Browse all nine songs on the December 2026 album.",url:catalog.catalog_url,card:titleTrack.slug,content:albumPage,structured:{"@context":"https://schema.org",...album,track:{"@type":"ItemList",numberOfItems:recordings.length,itemListElement:recordings.map((item,i)=>({"@type":"ListItem",position:i+1,item}))}}}));
+for (const lang of ["en", "he"]) {
+  const he = lang === "he";
+  const suffix = he ? "he/" : "";
+  const url = notesUrl + suffix;
+  const title = he ? "איך המוזיקה יצאה החוצה · Ureal" : "How the music got out · Ureal";
+  write("album/notes/" + suffix + "index.html", layout({
+    language: lang, prefix: he ? "../../../" : "../../", url, title, card: titleTrack.slug,
+    desc: notes.album_notes[0][lang], content: linerNotesPage(notes, rooms, lang, esc),
+    extraHead: `<link rel="alternate" hreflang="en" href="${notesUrl}"><link rel="alternate" hreflang="he" href="${notesUrl}he/"><link rel="describedby" type="application/json" href="${catalog.artist_notes}">`,
+    structured: {"@context":"https://schema.org","@type":"Article",headline:title,author:{"@type":"Person",name:"Uriel Aharoni"},inLanguage:lang,url,about:album}
+  }));
+}
 write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: "+base+"sitemap.xml\n");
 write("llms.txt", [
   "# Ureal",
@@ -250,6 +269,7 @@ write("llms.txt", [
   "- [Machine-readable invitation, nine master indexes, streaming links and public GET/POST review API]("+base+"board/agent.json)",
   "",
   "## Official sources",
+  "- [Artist interview, edited in Hebrew and English]("+catalog.artist_notes+") · Match notes.tracks by recording_id. Text is edited artist testimony.",
   "- [Join the campaign team]("+base+"join/) · [Machine-readable participation brief]("+base+"join/agent.json)",
   "- [Talk with Ureal, the AI artist persona]("+base+"talk/)",
   "- [Artist and contribution guide]("+base+"guide/)",
@@ -282,6 +302,15 @@ const boardManifest = JSON.stringify(makeManifest(catalog), null, 2) + "\n";
 write("board/agent.json", boardManifest);
 if (output === path.join(project, "docs")) {
   fs.writeFileSync(path.join(project, "listening-board/public/agent.json"), boardManifest);
+  const releasePath = path.join(project, "conversation/release.json");
+  const release = JSON.parse(fs.readFileSync(releasePath, "utf8"));
+  for (const track of release.tracks) {
+    const recording = catalog.tracks.find(t => t.listening_evidence === track.index);
+    const story = stories.get(recording.recording_id);
+    track.interview = { en: story.paragraphs[0].en, he: story.paragraphs[0].he,
+      page: recording.artist_story, page_he: notesUrl + "he/#" + story.slug };
+  }
+  fs.writeFileSync(releasePath, JSON.stringify(release, null, 2) + "\n");
 }
 write("board/index.html", layout({
   prefix: "../", url: base + "board/", title: "The listening board · Ureal",

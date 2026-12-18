@@ -28,7 +28,9 @@ function conversation(body) {
   if (isAlbum) info.push(release.album + ", released " + release.released + ". Track order: " + discography + ".");
   if (track && (isAlbum || named(userText) || turns.length === 1)) {
     info.push("Current song: " + track.title + ". " + track.listening_note + " " + release.dedication_rooms[track.title]);
-    if (/[א-ת]/.test(userText)) info.push(track.note_he);
+    const hebrew = /[א-ת]/.test(userText);
+    if (hebrew) info.push(track.note_he);
+    if (track.interview) info.push("From the artist’s edited interview: " + track.interview[hebrew ? "he" : "en"]);
   }
   if (film) info.push(film.title+" is a "+film.seconds+" second short film for "+film.song+". "+film.alt+" "+film.cue);
   while (turns.length > 1 && turns.map(m=>m.content).join("").length > 1900) turns.splice(0,2);
