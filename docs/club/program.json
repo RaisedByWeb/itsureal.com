@@ -3,6 +3,11 @@
   "artist": "Ureal",
   "url": "https://itsureal.com/club/",
   "description": "Ureal’s fictional queer nightclub. Enter the dance floor, then head for the first train home.",
+  "live_bookings": {
+    "url": "https://itsureal.com/live/",
+    "rider": "https://itsureal.com/live/rider/",
+    "status": "Open for pilot enquiries"
+  },
   "guest_dj": {
     "url": "https://itsureal.com/club/#booth",
     "status": "Open to proposals",

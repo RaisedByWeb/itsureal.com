@@ -17,6 +17,7 @@ export function clubProgram(catalog) {
       spotify:song.spotify,apple:song.listen,youtube:song.youtube};
   });
   return {name:"Undertow",artist:"Ureal",url:base+"club/",description:"Ureal’s fictional queer nightclub. Enter the dance floor, then head for the first train home.",
+    live_bookings:{url:base+"live/",rider:base+"live/rider/",status:"Open for pilot enquiries"},
     guest_dj:{url:base+"club/#booth",status:"Open to proposals",contact:"https://www.instagram.com/urealmusichq/"},
     director:base+"undertow/",songs:program};
 }
@@ -42,7 +43,7 @@ function guestBooth(program) {
   const records=program.songs.filter(t=>t.card);
   return `<section id="booth" class="club-booth club-wrap"><div class="booth-head"><div><p class="club-label">Guest DJs</p><h2>The booth<span>.</span></h2></div><p>Which record would you take into a set? Audition the album excerpts and pitch a club edit with Ureal. Tell us your city, your sound and the name you want on the sleeve.</p></div>
   <div class="booth-records">${records.map(t=>`<article><img src="${t.image}" loading="lazy" alt=""><div><h3>${t.title}</h3>${player(t,"Audition "+t.title)}<div class="booth-links"><a href="${t.room}">Full recording ↗</a><a download href="${t.card}">Print-ready QR card ↓</a></div></div></article>`).join("")}</div>
-  <div class="booth-invite"><a class="club-btn" href="${proposal}">Propose a guest night ↗</a><a href="${program.guest_dj.contact}">Message Ureal privately ↗</a><a href="program.json" type="application/json">Program for agents ↗</a></div></section>`;
+  <div class="booth-invite"><a class="club-btn" href="${proposal}">Propose a guest night ↗</a><a href="../live/">Venue bookings ↗</a><a href="${program.guest_dj.contact}">Message Ureal privately ↗</a><a href="program.json" type="application/json">Program for agents ↗</a></div></section>`;
 }
 export function clubPage(program) {
   program={...program,songs:program.songs.map(t=>pageTrack(t,"../"))};
@@ -52,7 +53,7 @@ export function clubPage(program) {
     <div class="door-shade"></div><div class="club-wrap door-copy"><p class="club-label"><i></i> Ureal’s virtual queer nightclub</p>
     <h1 id="club-title" aria-label="Undertow">Under<span>tow</span></h1>
     <p class="door-line">For the person you <br>almost danced with.</p>
-    <div class="club-actions"><a class="club-btn door-btn" href="#floor" data-enter>Stamp my hand &amp; play <span aria-hidden="true">↘</span></a><a href="#booth">DJ booth ↗</a></div></div>
+    <div class="club-actions"><a class="club-btn door-btn" href="#floor" data-enter>Stamp my hand &amp; play <span aria-hidden="true">↘</span></a><a href="#booth">DJ booth ↗</a><a href="../live/">Book Undertow Live ↗</a></div></div>
     <figure class="door-stamp"><img src="media/entry-stamp.webp" alt="Ureal’s red ink entry stamp on a wrist."><figcaption>Door stamp / Ureal</figcaption></figure>
   </section>
   <section id="floor" class="club-floor club-wrap"><div class="floor-screen"><video preload="none" controls playsinline poster="media/floor.webp" data-song="${floor.slug}" src="../assets/undertow/dance.mp4" aria-label="Imaginary Lover, a 15-second film on the Undertow dance floor"></video></div>

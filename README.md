@@ -27,3 +27,9 @@ For the first Undertow selection, set `film` in `tools/undertow-feature.json` on
 Undertow’s online club lives at `/club/`. The program at `/club/program.json` identifies the album recordings and excerpt times for the dance floor, the first train and guest DJs. The two 300 dpi guest cards open the song printed on each card. Original imagery and stamp artwork are from the fictional Undertow and First Train studio series. The 15-second first-train excerpt uses the original Same Ol’ Strangers master at 0:57.
 
 The private previous-night report uses the artist’s linked listening-board project: `vercel env run -e production -- node undertow-report.mjs YYYY-MM-DD club`. It counts unique participating browsers for a UTC date. Opened and played refer to dedication/guest pages. Card-opened is a subset of openings, auditioned measures the club and DJ booth, shared means a completed native share action, copied means a copied link and whatsapp means opening the handoff. Notes stay in the URL fragment. Existing seven-day film reports keep their original invocation.
+
+### Undertow Live bookings
+
+The venue page at `/live/` accepts private pilot enquiries through `listening-board/api/bookings.mjs`. The project’s private Vercel Blob store holds them under `bookings/YYYY-MM-DD/`. There is no public read endpoint. From the artist’s linked `listening-board` project, run `vercel env run -e production -- node booking-inbox.mjs` to read them privately. The form confirms receipt after storage. Reply to the contact directly to agree a fee, rehearsal and date. The printable venue sheet is at `/live/rider/`.
+
+The booking stills come from the studio’s `19_Live_Booking_Kit`. The 60-second concept film pairs those illustrations with Ureal’s existing Undertow and Brooklyn films and excerpts of three album masters. It illustrates the proposed show. Use the HTML rider’s print view to refresh its one-page PDF after changing the running order.

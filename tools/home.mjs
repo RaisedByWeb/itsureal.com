@@ -33,7 +33,7 @@ export function afterHours() {
     <div class="hours-nav" hidden><button type="button" aria-label="Previous experience" aria-controls="hours-list">←</button><button type="button" aria-label="Next experience" aria-controls="hours-list">→</button></div>
     </header><div class="hours-list" id="hours-list">
     ${doors.map(d=>`<a href="${d.href}"><img src="${d.image}" alt="" loading="lazy"><div><h3>${d.title}</h3><span>${d.cue}</span></div><i aria-hidden="true">↗</i></a>`).join("")}
-    </div></section>`;
+    </div><p class="hours-booking"><a href="live/">Book Undertow Live for your club ↗</a></p></section>`;
 }
 
 export function brooklynScreen() {
