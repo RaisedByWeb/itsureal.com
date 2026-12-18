@@ -1,5 +1,18 @@
 [
   {
+    "slug": "rearview-choir",
+    "title": "Rearview Choir",
+    "song": "Scared of the Dark",
+    "seconds": 16.47,
+    "width": 1080,
+    "height": 1920,
+    "recordingStartSeconds": 108.63,
+    "originalAudio": true,
+    "caption": "One singer. Three rearview mirrors. A car performance of Scared of the Dark by Ureal.",
+    "alt": "Ureal sings in a pink shirt as three rearview mirrors split his face into blue and red reflections.",
+    "cue": "The dashboard-speaker intro opens into stereo. The excerpt runs from 1:48.63 to 2:05.10 of the album recording."
+  },
+  {
     "slug": "seaside-take",
     "title": "Open Up (Seaside Take)",
     "edition": "Seaside Take",
