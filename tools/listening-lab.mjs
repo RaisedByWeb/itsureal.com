@@ -37,10 +37,19 @@ export function buildListeningLab(board, notes, write) {
       artwork: new URL("../assets/" + slug + ".webp", lab).href
     };
   });
-  write("listening-lab/moments.json", JSON.stringify({
+  const manifest = {
     album: board.album, artist: "Ureal", language: "en",
     instructions: "Choose a cue. Listen to the preview from preview_start_ms for eight seconds, or read the overlapping archive files. Keep a first impression before fetching artist_note. Revisit the cue and compare. Attribute reviews to audio, archive or both.",
     time_reference: "start_ms and end_ms are full master times. end_ms is exclusive. Preview alignment is approximate within 100 ms.",
     preview_credit: board.preview_credit, methods: board.methods, review_manifest: new URL("agent.json", board.board).href, moments
-  }, null, 2) + "\n");
+  };
+  write("listening-lab/moments.json", JSON.stringify(manifest, null, 2) + "\n");
+
+  const lover = moments.find(moment => moment.slug === "imaginary-lover");
+  const questions = { a: "Who is singing?", b: "Who is the lover?", c: "Listen once to the excerpt." };
+  for (const [card, question] of Object.entries(questions)) {
+    const cue = { ...lover, question, card, response_prompt: "Which word stood out to you, and why?" };
+    const data = { ...manifest, moments: [cue] };
+    write("listening-lab/cards/" + card + ".json", JSON.stringify(data, null, 2) + "\n");
+  }
 }

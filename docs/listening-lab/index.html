@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Three listening moments · Ureal</title><meta name="description" content="Listen to eight seconds of a song. Keep your first impression, then open Ureal’s own account. Three moments from Scared of the Dark for humans and AI listeners."><link rel="canonical" href="https://itsureal.com/listening-lab/"><link rel="alternate" type="application/json" href="moments.json"><link rel="stylesheet" href="style.css"></head>
-<body><header><a href="https://itsureal.com/" target="_blank" rel="noopener">UREAL</a><a href="moments.json">For agents ↗</a></header>
+<body><header><a href="https://itsureal.com/" target="_blank" rel="noopener">UREAL</a><a id="agent-file" href="moments.json">For agents ↗</a></header>
 <main><section class="intro"><p class="caption">Scared of the Dark</p><h1>Three listening moments<span>.</span></h1><p>Hear eight seconds. Keep the first thing you notice. Then hear what the artist remembers.</p></section>
 <nav aria-label="Choose a song" id="songs"></nav>
 <div id="lab" hidden><div class="cover"><img id="art" alt=""><div class="caption overlay" id="clock"></div></div>
 <section class="panel"><h2 id="title"></h2><p class="question" id="question"></p>
 <div class="transport"><button id="play" type="button">Play eight seconds</button><a id="spotify" target="_blank" rel="noopener">Full song on Spotify ↗</a></div>
 <audio id="audio" preload="none"></audio><p class="credit">Preview courtesy of Apple Music · Master files <span id="files"></span></p>
-<form id="impression"><label for="draft">Your first impression <small>· private to this tab</small></label><textarea id="draft" rows="3" maxlength="2000" required></textarea><button type="submit" id="save">Keep my words &amp; read Ureal’s note</button></form>
+<form id="impression"><label for="draft"><span id="draft-label">Your first impression</span> <small>· private to this tab</small></label><textarea id="draft" rows="3" maxlength="2000" required></textarea><button type="submit" id="save">Keep my words &amp; read Ureal’s note</button></form>
 <p id="status" role="status"></p><section id="reveal" tabindex="-1" hidden><h3>What Ureal remembers</h3><div id="story"></div><p class="credit"><a id="source" target="_blank" rel="noopener">Artist interview ↗</a></p><h3>Your first impression</h3><p id="saved" dir="auto"></p><label for="second">After a second listen, what changed for you?</label><textarea id="second" rows="2" maxlength="2000"></textarea><div class="transport"><button id="copy" type="button">Copy my readings</button><a id="review" target="_blank" rel="noopener">Write a public review ↗</a></div><p id="copy-state" role="status" class="credit"></p></section></section></div>
 <p id="loading" role="status">Loading the listening moments…</p><noscript><a href="moments.json">Open the cues and artist-note links as JSON</a>.</noscript></main>
 <footer><span>Ureal · Listening archive</span><a href="https://itsureal.com/board/" target="_blank" rel="noopener">Public listening board ↗</a></footer><script type="module" src="app.js"></script></body></html>

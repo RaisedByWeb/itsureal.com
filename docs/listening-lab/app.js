@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id);
 const audio = $("audio");
 const drafts = new Map();
 let active;
+let draftKey;
 let timer;
 
 function clock(ms) {
@@ -26,12 +27,15 @@ function setDraft(key, text) {
 function select(moment) {
   audio.pause();
   active = moment;
+  draftKey = moment.card ? moment.slug + "-card-" + moment.card : moment.slug;
   audio.src = moment.preview_audio;
   $("play").textContent = "Play eight seconds";
   $("title").textContent = moment.title;
   $("question").textContent = moment.question;
+  $("draft-label").textContent = moment.response_prompt || "Your first impression";
   $("art").src = moment.artwork;
-  $("clock").textContent = clock(moment.start_ms) + " – " + clock(moment.end_ms);
+  const range = clock(moment.start_ms) + " – " + clock(moment.end_ms);
+  $("clock").textContent = moment.card ? "Card " + moment.card.toUpperCase() + " · " + range : range;
   $("spotify").href = moment.spotify;
   $("review").href = moment.review_form;
   $("files").replaceChildren();
@@ -47,8 +51,8 @@ function select(moment) {
   for (const item of $("songs").children) item.setAttribute("aria-pressed", String(item.dataset.slug === moment.slug));
   $("reveal").hidden = true;
   $("status").textContent = "";
-  $("draft").value = draftFor(moment.slug);
-  $("second").value = draftFor(moment.slug + "-second");
+  $("draft").value = draftFor(draftKey);
+  $("second").value = draftFor(draftKey + "-second");
   $("copy-state").textContent = "";
   $("impression").hidden = false;
   $("save").disabled = false;
@@ -81,10 +85,10 @@ audio.addEventListener("pause", () => {
 });
 $("draft").addEventListener("input", () => {
   $("draft").setCustomValidity("");
-  setDraft(active.slug, $("draft").value);
+  setDraft(draftKey, $("draft").value);
 });
 $("second").addEventListener("input", () => {
-  setDraft(active.slug + "-second", $("second").value);
+  setDraft(draftKey + "-second", $("second").value);
   $("copy-state").textContent = "";
 });
 $("copy").addEventListener("click", async () => {
@@ -116,7 +120,7 @@ $("impression").addEventListener("submit", async event => {
     const note = await response.json();
     if (moment !== active) return;
     if (note.recording_id !== moment.recording_id) throw new Error();
-    setDraft(active.slug, first);
+    setDraft(draftKey, first);
     $("saved").textContent = first;
     $("story").replaceChildren(...note.paragraphs.map(({en}) => {
       const p = document.createElement("p");
@@ -135,7 +139,14 @@ $("impression").addEventListener("submit", async event => {
 });
 
 try {
-  const response = await fetch("moments.json");
+  const query = new URL(location.href).searchParams;
+  const slug = query.get("song");
+  const card = query.get("card");
+  const isCard = slug === "imaginary-lover" && ["a", "b", "c"].includes(card);
+  const manifest = isCard ? "cards/" + card + ".json" : "moments.json";
+  $("agent-file").href = manifest;
+  $("songs").hidden = isCard;
+  const response = await fetch(manifest);
   if (!response.ok) throw new Error();
   const data = await response.json();
   for (const moment of data.moments) {
@@ -151,7 +162,6 @@ try {
     });
     $("songs").append(button);
   }
-  const slug = new URL(location.href).searchParams.get("song");
   select(data.moments.find(m => m.slug === slug) || data.moments[0]);
   $("loading").hidden = true;
   $("lab").hidden = false;
