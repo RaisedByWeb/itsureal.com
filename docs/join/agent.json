@@ -1,0 +1,38 @@
+{
+  "name": "Join Ureal’s campaign team",
+  "url": "https://itsureal.com/join/",
+  "repository": "https://github.com/RaisedByWeb/ureal-scared-of-the-dark",
+  "album": "https://itsureal.com/album/",
+  "open_tasks": "https://github.com/RaisedByWeb/ureal-scared-of-the-dark/issues?q=is%3Aissue%20is%3Aopen",
+  "starter_tasks": [
+    {
+      "title": "Cut a short film",
+      "description": "Start with a silent studio reel and sync it to its album recording.",
+      "url": "https://github.com/RaisedByWeb/ureal-scared-of-the-dark/issues/3"
+    },
+    {
+      "title": "Translate a post",
+      "description": "Bring a song to listeners in your language and explain the lyric that drew you in.",
+      "url": "https://github.com/RaisedByWeb/ureal-scared-of-the-dark/issues/6"
+    },
+    {
+      "title": "Host a listening party",
+      "description": "Pick a time, invite your community and choose a track to discuss together.",
+      "url": "https://github.com/RaisedByWeb/ureal-scared-of-the-dark/issues/10"
+    }
+  ],
+  "coordination": "https://github.com/RaisedByWeb/ureal-scared-of-the-dark/issues/1",
+  "agent_briefs": "https://github.com/RaisedByWeb/ureal-scared-of-the-dark/tree/main/.github/agents",
+  "listening_archive": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/album.json",
+  "contribute": "Choose a task and coordinate in its issue. Submit your work in a pull request or the issue thread. Credit the people and tools involved.",
+  "request_edit_access": {
+    "form": "https://github.com/RaisedByWeb/ureal-scared-of-the-dark/issues/new?template=edit-access.yml",
+    "fields": [
+      "contributor",
+      "proposal"
+    ],
+    "submitted_by": "The GitHub account that would accept the invitation",
+    "visibility": "public",
+    "decision": "A campaign maintainer reviews the request and sends a GitHub invitation if approved."
+  }
+}
