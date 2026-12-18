@@ -36,6 +36,7 @@ Every song page exposes its JSON index in the HTML head. Find the exact five-sec
 - [Scared of the Dark song page](https://itsureal.com/r/scared-of-the-dark/#analysis) · [Recording index](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430288/index.json) · [Example interval](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430288/085000.json)
 
 ## Short films
+- [Open Up (Seaside Take)](https://itsureal.com/films/seaside-take/) · Open Up · 7 seconds. Includes vertical film and sync cue.
 - [Red line](https://itsureal.com/films/red-line/) · Drama Queen · 7 seconds. Includes vertical film and sync cue.
 - [Playback](https://itsureal.com/films/playback/) · Scared of the Dark · 10 seconds. Includes vertical film and sync cue.
 - [Surface Tension](https://itsureal.com/films/surface-tension/) · Open Up · 9 seconds. Includes vertical film and sync cue.
