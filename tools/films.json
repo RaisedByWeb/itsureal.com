@@ -1,5 +1,17 @@
 [
   {
+    "slug": "red-line",
+    "title": "Red line",
+    "song": "Drama Queen",
+    "seconds": 7,
+    "width": 720,
+    "height": 1280,
+    "originalAudio": true,
+    "caption": "“You’re acting like a drama queen.” Take A from Ureal’s Drama Queen.",
+    "alt": "Ureal lip-syncs in profile with a fine red line at the corner of his mouth.",
+    "cue": "An AI-assisted lip-sync performance to the original Drama Queen recording by Ureal."
+  },
+  {
     "slug": "playback",
     "title": "Playback",
     "song": "Scared of the Dark",
