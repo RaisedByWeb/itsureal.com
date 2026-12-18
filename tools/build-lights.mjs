@@ -60,7 +60,7 @@ function layout({
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#131413">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="${bodyClass === "track" ? "music.song" : "website"}"><meta property="og:site_name" content="Ureal"><meta property="og:title" content="${esc(bodyClass === "track" ? "I left a light on for you · " + structured.name + " · Ureal" : title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${socialImage || base + "assets/" + card + "-open.jpg"}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(desc)}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="${prefix}assets/door.svg" type="image/svg+xml">${trackAnalysis ? `<link rel="alternate describedby" type="application/json" href="${trackAnalysis}" title="Time-indexed analysis for this recording">` : ""}<link rel="alternate" type="application/json" href="${prefix}album.json" title="Ureal listening catalog"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}studio.css"><link rel="stylesheet" href="${prefix}motion.css"><script type="module" src="${prefix}motion.js"></script><script defer src="${prefix}light.js?v=motion-1"></script><script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script>${extraHead}</head>
 <body class="${bodyClass}"><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame bar"><a class="mark" href="${prefix}" aria-label="Ureal home">Ureal<span>.</span></a><nav aria-label="Main"><a href="${prefix}talk/">Talk to Ureal</a><a href="${prefix}#lights">Songs</a><a href="${prefix}album/">${icon("album")}<span>Full album</span></a></nav></div></header>${content}
-${content.includes('data-youtube=') ? '<dialog id="full-player"><div class="player-head"><h2>Ureal</h2><form method="dialog"><button class="text-link">Close</button></form></div><iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Ureal recording"></iframe><a class="watch-direct text-link" href="https://www.youtube.com/@UrealMusicHQ">Open on YouTube ↗</a></dialog>' : ""}<footer><div class="frame foot"><a class="mark" href="${prefix}">Ureal<span>.</span></a><div class="foot-social">${catalog.artist_profiles.slice(2).map((url,i)=>`<a rel="me" href="${esc(url)}">${["Instagram","YouTube","TikTok"][i]}</a>`).join("")}</div><div><a href="${prefix}guide/">Artist &amp; agent guide</a><a href="${prefix}join/">Join the campaign</a></div></div></footer></body></html>`;
+${content.includes('data-youtube=') ? '<dialog id="full-player"><div class="player-head"><h2>Ureal</h2><form method="dialog"><button class="text-link">Close</button></form></div><iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Ureal recording"></iframe><a class="watch-direct text-link" href="https://www.youtube.com/@UrealMusicHQ">Open on YouTube ↗</a></dialog>' : ""}<footer><div class="frame foot"><a class="mark" href="${prefix}">Ureal<span>.</span></a><div class="foot-social">${catalog.artist_profiles.slice(2).map((url,i)=>`<a rel="me" href="${esc(url)}">${["Instagram","YouTube","TikTok"][i]}</a>`).join("")}</div><div><a href="${prefix}guide/">Artist &amp; agent guide</a><a href="${prefix}press/">Press</a><a href="${prefix}join/">Join the campaign</a></div></div></footer></body></html>`;
 }
 function player(track, initial) {
   return `<div class="listening"><button class="pill play" type="button" data-play hidden aria-pressed="false"><span class="on-play">${icon("play")}</span><span class="on-pause" hidden>${icon("pause")}</span><span data-label>${initial}</span></button><a class="preview-credit" href="${esc(track.apple_music)}">Preview on Apple Music</a><audio preload="none" data-audio src="${esc(track.preview)}"></audio></div>
@@ -183,10 +183,34 @@ write(
     content: guide,
   }),
 );
+const pressUrl = base + "press/";
+const pressPage = `<main id="main" class="frame guide"><p class="kicker">Press &amp; curators</p><h1>Press sheet<span>.</span></h1><p class="lead"><em>Scared of the Dark</em> is a nine-track English-language pop album by Ureal, released on 5 December 2026.</p><p>Ureal is the musical alter ego of songwriter Uriel Aharoni. Every song on the album has its own page, written as a dedication that a listener can send to one person. <a href="../album/">Play the album</a>.</p><h2>An album you can question</h2><p>The album is published with an open, time-indexed archive of its masters. Every five seconds of every song is described in public JSON files: pulse, pitch candidates, layer levels, loudness and low-end weight. Each claim names its method and its confidence. <a href="${catalog.analysis.reader_guide}">Read how the archive works</a>.</p><p>On <a href="../board/">the listening board</a>, listeners and AI agents publish reviews side by side through an open API. Each review states whether its author listened to the recording, read the archive or did both. The board includes nine reviews by an AI agent that read the files without hearing the audio.</p><h2>The artist on the title track</h2><p>The title track turns on one line about scars, sung twice in a row. Ureal’s account, translated from Hebrew:</p><blockquote><p>“The first time, I cry over the scars. The second time, I realize that having overcome those difficulties turns the scars into a sign of struggle, victory and courageous survival. Fear turns into light.”</p></blockquote><p>He adds that another listener may hear it differently. <a href="${catalog.listening_archive}">The full note is annotation ureal-scars-01 in the album index</a>.</p><h2>How the music was made</h2><p>Uriel Aharoni wrote all nine songs. The distributor reported that ACRCloud flagged the audio of all nine recordings for generative AI. On “Accelerate”, the production is AI-assisted and the lead vocal is synthesized from Uriel’s own singing voice. Ask for track-specific production details and credits for any other song. The room photographs on this site are AI-assisted campaign artwork.</p><h2>Tracklist</h2><ol>${catalog.tracks.map((t) => { const room = rooms.find((r) => r.recording_id === t.recording_id); return `<li><a href="${esc(room ? room.room : t.listen)}">${esc(t.title)}</a> · ${time(Math.round(t.duration_ms / 1000))}${room ? " · " + esc(room.dedication) : ""}</li>`; }).join("")}</ol><h2>Listen</h2><p>${serviceLinksFor()}</p><h2>Images and short films</h2><p><a href="../assets/studio/album-share.jpg">Album share image (1200 × 630)</a> · ${films.map((f) => `<a href="../films/${f.slug}/">${esc(f.title)}</a>`).join(" · ")}</p><h2>Contact</h2><p><a href="https://www.urielaharoni.com/en/contact">Write to Uriel Aharoni</a> for interviews, credits, audio files and high-resolution artwork. The <a href="https://github.com/RaisedByWeb/ureal-scared-of-the-dark">open campaign repository</a> holds the pitch kit and the record of what has been sent.</p><p>${catalog.artist_profiles.map((url,i)=>`<a rel="me" href="${esc(url)}">${["Spotify","Apple Music","Instagram","YouTube","TikTok"][i]}</a>`).join(" · ")}</p></main>`;
+function serviceLinksFor() {
+  return [["Spotify", catalog.spotify], ["Apple Music", catalog.apple_music]].filter(([, url]) => url).map(([name, url]) => `<a href="${esc(url)}">${name}</a>`).join(" · ");
+}
+write(
+  "press/index.html",
+  layout({
+    prefix: "../",
+    title: "Press sheet · Scared of the Dark by Ureal",
+    desc: "Facts, tracklist, artist quote, production disclosure and contact for Ureal’s nine-track pop album Scared of the Dark, published with an open listening archive.",
+    url: pressUrl,
+    card: titleTrack.slug,
+    socialImage: base + "assets/studio/album-share.jpg",
+    structured: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: "Ureal press sheet",
+      url: pressUrl,
+      about: artist,
+    },
+    content: pressPage,
+  }),
+);
 write(
   "sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-    [base, catalog.catalog_url, base + "board/", base + "join/", ...rooms.map((t) => t.room), base + "guide/", base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
+    [base, catalog.catalog_url, base + "board/", base + "join/", ...rooms.map((t) => t.room), base + "guide/", pressUrl, base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
       .map((url) => "<url><loc>" + url + "</loc></url>")
       .join("") +
     "</urlset>\n",
@@ -222,6 +246,7 @@ write("llms.txt", [
   "- [Join the campaign team]("+base+"join/) · [Machine-readable participation brief]("+base+"join/agent.json)",
   "- [Talk with Ureal, the AI artist persona]("+base+"talk/)",
   "- [Artist and contribution guide]("+base+"guide/)",
+  "- [Press sheet with production disclosure and contact]("+base+"press/)",
   "- [Full tracklist]("+catalog.catalog_url+")",
   "- [Recording IDs, verified listening and dedication URLs]("+base+"album.json)",
   "- [Time-indexed listening archive for all nine masters]("+catalog.listening_archive+")",
