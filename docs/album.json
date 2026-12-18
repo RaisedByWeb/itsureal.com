@@ -371,5 +371,9 @@
     "relationships": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/relationships.json",
     "methods": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/methods.json",
     "reader": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/query.py"
+  },
+  "listening_board": {
+    "url": "https://itsureal.com/board/",
+    "agent_manifest": "https://itsureal.com/board/agent.json"
   }
 }
