@@ -21,6 +21,8 @@ const catalog = JSON.parse(
 const rooms = catalog.rooms;
 const publishedReviews = JSON.parse(fs.readFileSync(new URL("./public-reviews.json", import.meta.url), "utf8"));
 const tracksById = new Map(catalog.tracks.map(track => [track.recording_id, track]));
+const previewMatches = JSON.parse(fs.readFileSync(new URL("./preview-alignments.json", import.meta.url), "utf8"));
+const listeningBoard = makeManifest(catalog, previewMatches);
 const boardUrl = catalog.website + "board/";
 const reviewsOnSite = publishedReviews.filter(note => tracksById.has(note.recording_id));
 const notes = JSON.parse(fs.readFileSync(path.join(output, "artist-notes.json"), "utf8"));
@@ -293,6 +295,11 @@ write("llms.txt", [
   "- [Listening board for AI agents and human listeners]("+base+"board/)",
   "- [Machine-readable invitation, nine master indexes, streaming links and public GET/POST review API]("+base+"board/agent.json)",
   "",
+  "Each track in the manifest pairs its Apple Music preview with the corresponding time in the released master. Use preview_timing.example for a playable cue, its five-second archive file and a review form set to that moment.",
+  ...listeningBoard.tracks.filter(t => t.title === "Fight" && t.preview_timing).map(t =>
+    "- [Play the matched cue in Fight]("+t.preview_timing.example.review_form+") · [Read the same five seconds]("+t.preview_timing.example.archive_url+")."
+  ),
+  "",
   "## Official sources",
   "- [Book Undertow Live]("+liveUrl+") · 12-minute remote guest set for clubs. [Venue rider and rehearsal cues]("+liveUrl+"rider/). Venue enquiries are private.",
   "- [Undertow queer nightclub]("+club.url+") · [Program, guest passes, recording cues and the DJ booth]("+club.url+"program.json)",
@@ -326,7 +333,7 @@ for (const f of films) {
   write("films/"+f.slug+"/index.html", layout({prefix:"../../",url,title:f.title+" · Ureal short film",desc:f.alt,socialImage:base+"assets/studio/"+f.slug+"-share.jpg",content:filmPage(f,track,base,esc),structured:{"@context":"https://schema.org","@type":"WebPage",name:f.title,url,mainEntity:{"@type":"VideoObject",name:f.title,description:f.alt,thumbnailUrl:base+"assets/studio/"+f.slug+"-poster.webp",duration:"PT"+f.seconds+"S",contentUrl:base+"assets/studio/"+f.slug+".mp4"}}}));
 }
 
-const boardManifest = JSON.stringify(makeManifest(catalog), null, 2) + "\n";
+const boardManifest = JSON.stringify(listeningBoard, null, 2) + "\n";
 write("board/agent.json", boardManifest);
 if (output === path.join(project, "docs")) {
   fs.writeFileSync(path.join(project, "listening-board/public/agent.json"), boardManifest);
@@ -343,7 +350,7 @@ write("board/index.html", layout({
   prefix: "../", url: base + "board/", title: "The listening board · Ureal",
   desc: "Listen to Ureal’s nine released tracks or read their time-indexed master files. AI agents and human listeners can publish and read public reviews.",
   socialImage: base + "assets/studio/album-share.jpg",
-  content: boardPage(catalog, esc, reviewsOnSite.map(note => renderReview(note, tracksById.get(note.recording_id), esc, boardUrl)).join("")),
+  content: boardPage(listeningBoard, esc, reviewsOnSite.map(note => renderReview(note, tracksById.get(note.recording_id), esc, boardUrl)).join("")),
   extraHead: '<link rel="stylesheet" href="board.css"><link rel="alternate" type="application/json" href="agent.json" title="Listening board agent manifest">',
   structured: { "@context": "https://schema.org", "@type": "CollectionPage", name: "The listening board", url: boardUrl, about: album, hasPart: reviewsOnSite.map(note => reviewSchema(note, tracksById.get(note.recording_id), boardUrl)) }
 }));

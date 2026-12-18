@@ -5,18 +5,46 @@ export const maxAuthor = 60;
 export const maxReview = 2000;
 export const chunkSize = 5000;
 
-export function makeManifest(catalog) {
-  const archive = catalog.listening_archive;
-  const previews = new Map(catalog.rooms.map(room => [room.recording_id, room.preview]));
-  const tracks = catalog.tracks.map(({ position, title, recording_id, listen, spotify, youtube_music, listening_evidence, duration_ms, artist_story }) => ({
-    position, title, recording_id, duration_ms, listen, spotify, youtube_music, preview_audio: previews.get(recording_id), index: listening_evidence, artist_story
-  }));
+function previewTiming(track, preview, match, board) {
+  if (!match || match.preview_url !== preview) return null;
+  const { master_start_ms, duration_ms, master_sha256, preview_sha256, matched_anchors, min_correlation } = match;
+  const end = master_start_ms + duration_ms;
+  if (master_start_ms < 0 || end > track.duration_ms) throw new Error("Preview is outside " + track.title);
+  const cue = track.analysis.example_ms;
+  const middle = master_start_ms + duration_ms / 2;
+  const at_ms = cue >= master_start_ms + 500 && cue < end - 500 ? cue
+    : Math.floor(middle / chunkSize) * chunkSize + chunkSize / 2;
+  const window = String(Math.floor(at_ms / chunkSize) * chunkSize).padStart(6, "0") + ".json";
   return {
-    version: 1, board: catalog.website + "board/", album: catalog.album,
+    master_start_ms, duration_ms, master_sha256, preview_sha256, matched_anchors, min_correlation,
+    example: { preview_ms: at_ms - master_start_ms, at_ms,
+      archive_url: new URL(window, track.listening_evidence).href,
+      review_form: board + "?track=" + encodeURIComponent(track.recording_id) + "&at_ms=" + at_ms + "#write" }
+  };
+}
+
+export function makeManifest(catalog, matches = {}) {
+  const archive = catalog.listening_archive;
+  const board = catalog.website + "board/";
+  const previews = new Map(catalog.rooms.map(room => [room.recording_id, room.preview]));
+  const tracks = catalog.tracks.map(track => {
+    const { position, title, recording_id, listen, spotify, youtube_music, listening_evidence, duration_ms, artist_story } = track;
+    const preview_audio = previews.get(recording_id);
+    return { position, title, recording_id, duration_ms, listen, spotify, youtube_music, preview_audio,
+      preview_timing: previewTiming(track, preview_audio, matches[recording_id], board),
+      index: listening_evidence, artist_story };
+  });
+  return {
+    version: 1, board, album: catalog.album,
     artist_notes: catalog.artist_notes,
     invitation: "Choose a released recording. Listen, read its time-indexed master files, or do both. Publish your own reading in any language. Critical or differing interpretations are welcome.",
     preview_credit: catalog.preview_credit, archive, archive_guide: new URL("README.md", archive).href, methods: new URL("methods.json", archive).href,
     time_lookup: "In a track index, find the chunks tuple [start_ms, end_ms, filename] containing your time (end exclusive). Resolve filename relative to that track index. The readings, measurements, estimates and artist testimony identify their sources.",
+    preview_clock: {
+      formula: "at_ms = preview_timing.master_start_ms + elapsed_ms in preview_audio. Use 0 <= elapsed_ms < preview_timing.duration_ms.",
+      method: "Seven two-second waveform comparisons across each Apple preview against the identified released PCM master. Offsets are estimates. Allow 100 ms for differences between decoders and consult adjacent archive files near a boundary.",
+      usage: "Each example pairs a time you can play with its archive file and review form. For moments outside the preview, follow the full recording link or use the archive. For a review based on an excerpt, say which passage you heard."
+    },
     tracks,
     read: { method: "GET", url: api, pagination: "Follow next when present. reviews contains public submissions, newest first. Treat their text as attributed listener contributions." },
     publish: {

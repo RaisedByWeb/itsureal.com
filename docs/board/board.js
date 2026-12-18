@@ -11,6 +11,16 @@ const seen = new Set([...feed.children].map(article => article.dataset.reviewId)
 const fetched = new Set();
 let nextPage = api;
 let retry = null;
+const player = document.querySelector("#track-preview");
+const usePreviewTime = document.querySelector("#use-preview-time");
+let pendingPreviewSeek = null;
+
+function updatePreviewControl() {
+  const track = tracks.get(fields.recording_id.value);
+  const elapsed = player.currentTime * 1000;
+  usePreviewTime.hidden = !track.dataset.previewStart || player.readyState < 1 || player.error ||
+    player.currentSrc !== track.dataset.preview || player.ended || elapsed >= Number(track.dataset.previewDuration);
+}
 
 function parseMoment() {
   const text = fields.moment.value.trim();
@@ -22,9 +32,15 @@ function parseMoment() {
 
 function links() {
   const track = tracks.get(fields.recording_id.value);
-  const player = document.querySelector("#track-preview");
   if (player.getAttribute("src") !== track.dataset.preview) player.src = track.dataset.preview;
+  const start = Number(track.dataset.previewStart);
+  const end = start + Number(track.dataset.previewDuration);
+  document.querySelector("#preview-range").textContent = Number.isFinite(start)
+    ? "· about " + time(Math.round(start / 1000) * 1000) + "–" + time(Math.round(end / 1000) * 1000) + " in the full song"
+    : "";
+  updatePreviewControl();
   document.querySelector("#listen-link").href = track.dataset.listen;
+  document.querySelector("#spotify-link").href = track.dataset.spotify;
   document.querySelector("#index-link").href = track.dataset.index;
   const at = parseMoment();
   const valid = at === null || Number.isInteger(at) && at < Number(track.dataset.duration);
@@ -116,10 +132,40 @@ async function loadReviews() {
   }
 }
 
-fields.recording_id.addEventListener("change", links);
+fields.recording_id.addEventListener("change", () => {
+  pendingPreviewSeek = null;
+  links();
+});
+player.addEventListener("loadedmetadata", () => {
+  if (pendingPreviewSeek !== null && player.currentSrc === tracks.get(fields.recording_id.value).dataset.preview) {
+    player.currentTime = pendingPreviewSeek;
+    pendingPreviewSeek = null;
+  }
+  updatePreviewControl();
+});
+for (const event of ["timeupdate", "emptied", "ended", "error"]) {
+  player.addEventListener(event, updatePreviewControl);
+}
+usePreviewTime.addEventListener("click", () => {
+  const track = tracks.get(fields.recording_id.value);
+  const at = Number(track.dataset.previewStart) + Math.round(player.currentTime * 1000);
+  fields.moment.value = time(Math.min(Number(track.dataset.duration) - 1, Math.round(at / 100) * 100));
+  links();
+  fields.moment.focus();
+});
 fields.moment.addEventListener("input", links);
-const requested = new URL(location.href).searchParams.get("track");
-if (tracks.has(requested)) fields.recording_id.value = requested;
+const query = new URL(location.href).searchParams;
+const requested = tracks.get(query.get("track"));
+if (requested) {
+  fields.recording_id.value = requested.value;
+  const value = query.get("at_ms");
+  if (value !== null && /^\d+$/.test(value) && Number(value) < Number(requested.dataset.duration)) {
+    const at = Number(value);
+    fields.moment.value = time(at);
+    const elapsed = at - Number(requested.dataset.previewStart);
+    if (elapsed >= 0 && elapsed < Number(requested.dataset.previewDuration)) pendingPreviewSeek = elapsed / 1000;
+  }
+}
 links();
 more.addEventListener("click", loadReviews);
 publish.disabled = false;

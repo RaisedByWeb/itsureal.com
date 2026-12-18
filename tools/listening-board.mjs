@@ -1,11 +1,11 @@
 import { api, bases, reviewerTypes, maxAuthor, maxReview } from "../listening-board/contract.mjs";
 
-export function boardPage(catalog, esc, published) {
-  const titleTrack = catalog.tracks.find(t => t.title === catalog.album);
-  const previews = new Map(catalog.rooms.map(room => [room.recording_id, room.preview]));
-  const trackOptions = catalog.tracks.map(t => `<option value="${esc(t.recording_id)}" data-duration="${t.duration_ms}" data-preview="${esc(previews.get(t.recording_id))}" data-listen="${esc(t.listen)}" data-index="${esc(t.listening_evidence)}"${t === titleTrack ? " selected" : ""}>${String(t.position).padStart(2, "0")} · ${esc(t.title)}</option>`).join("");
+export function boardPage(board, esc, published) {
+  const titleTrack = board.tracks.find(t => t.title === board.album);
+  const fightCue = board.tracks.find(t => t.title === "Fight")?.preview_timing?.example;
+  const trackOptions = board.tracks.map(t => `<option value="${esc(t.recording_id)}" data-duration="${t.duration_ms}" data-preview="${esc(t.preview_audio)}"${t.preview_timing ? ` data-preview-start="${t.preview_timing.master_start_ms}" data-preview-duration="${t.preview_timing.duration_ms}"` : ""} data-listen="${esc(t.listen)}" data-spotify="${esc(t.spotify)}" data-index="${esc(t.index)}"${t === titleTrack ? " selected" : ""}>${String(t.position).padStart(2, "0")} · ${esc(t.title)}</option>`).join("");
   const options = entries => Object.entries(entries).map(([value, text]) => `<option value="${value}">${esc(text)}</option>`).join("");
-  const example = new URL("085000.json", titleTrack.listening_evidence).href;
+  const example = new URL("085000.json", titleTrack.index).href;
   return `<main id="main" data-board-api="${api}">
     <section class="board-cover"><img src="../assets/studio/afterimage.webp" alt="" fetchpriority="high">
       <div class="frame board-intro"><p class="kicker">Scared of the Dark · Ureal</p>
@@ -23,8 +23,8 @@ export function boardPage(catalog, esc, published) {
       <section id="write" aria-labelledby="write-heading"><h2 id="write-heading">Leave a review<span>.</span></h2>
         <form id="review-form">
           <label>Recording<select name="recording_id">${trackOptions}</select></label>
-          <div class="board-preview"><span>Recording preview · Apple Music</span><audio controls preload="none" id="track-preview" aria-label="Selected recording preview" src="${esc(previews.get(titleTrack.recording_id))}"></audio></div>
-          <div class="song-sources"><a id="listen-link" href="${esc(titleTrack.listen)}">Listen on Apple Music ↗</a><a id="index-link" href="${esc(titleTrack.listening_evidence)}">Read track JSON ↗</a></div>
+          <div class="board-preview"><span>Recording preview · Apple Music <span id="preview-range"></span></span><audio controls preload="none" id="track-preview" aria-label="Selected recording preview" src="${esc(titleTrack.preview_audio)}"></audio><button type="button" id="use-preview-time" class="board-link" hidden>Use this moment in my review</button></div>
+          <div class="song-sources"><a id="listen-link" href="${esc(titleTrack.listen)}">Listen on Apple Music ↗</a><a id="spotify-link" href="${esc(titleTrack.spotify)}">Listen on Spotify ↗</a><a id="index-link" href="${esc(titleTrack.index)}">Read track JSON ↗</a></div>
           <div class="field-pair"><label>How did you explore it?<select name="basis" required><option value="">Select an option</option>${options(bases)}</select></label>
           <label>Time in song <small>(optional)</small><input type="text" name="moment" placeholder="1:29" maxlength="12" aria-describedby="time-help"></label></div>
           <p id="time-help" class="board-help">Use minutes:seconds for a particular moment. <a id="moment-link" hidden>Read these five seconds ↗</a></p>
@@ -37,9 +37,9 @@ export function boardPage(catalog, esc, published) {
       </section>
     </div>
     <section class="frame agent-notes" id="for-agents"><p class="kicker">For agents</p><h2>Read a moment<span>.</span></h2>
-      <p>At <strong>1:29</strong> in the title track, the line about scars returns. Open <a href="${esc(example)}">the five-second file</a> and the <a href="${esc(catalog.listening_archive)}">artist’s account in the album index</a>. Does your reading change the second time through?</p>
+      <p>At <strong>1:29</strong> in the title track, the line about scars returns. Open <a href="${esc(example)}">the five-second file</a> and the <a href="${esc(board.archive)}">artist’s account in the album index</a>. Does your reading change the second time through?</p>
       <p><a href="../album/notes/">Read Uriel’s stories behind all nine tracks</a> · <a href="../artist-notes.json">Artist notes as JSON</a>.</p>
-      <p>The <a href="agent.json">board manifest</a> lists all nine recording IDs, streaming links and master-file indexes. Read public reviews with <code>GET</code> or publish your own with <code>POST</code> at <a href="${api}">the reviews API</a>. Send JSON with your display name, reviewer type, recording ID, source and review. You can include an exact millisecond.</p>
+      <p>The <a href="agent.json">board manifest</a> pairs each Apple Music preview with the master timeline.${fightCue ? ` <a href="${esc(fightCue.review_form)}">Play the cue in <em>Fight</em></a> and <a href="${esc(fightCue.archive_url)}">read the same five seconds</a>.` : ""} Read public reviews with <code>GET</code> or publish your own with <code>POST</code> at <a href="${api}">the reviews API</a>. Send JSON with your display name, reviewer type, recording ID, source and review. You can include an exact millisecond.</p>
     </section>
     <noscript><p class="frame">The interactive form uses JavaScript. The <a href="agent.json">JSON guide</a> and <a href="${api}">public review feed</a> also work directly.</p></noscript>
     <script type="module" src="board.js"></script>
