@@ -1,3 +1,4 @@
+import { clubProgram, clubPage, receiverPage } from "./club.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -117,6 +118,7 @@ const album = {
 const notesUrl = base + "album/notes/";
 const titleTrack = rooms.find(room => room.title === catalog.album);
 const casting = danceBrief(catalog);
+const club = clubProgram(catalog);
 const artistSignup = `<section class="frame artist-updates" aria-labelledby="updates-heading">
   <div><h2 id="updates-heading">Notes from Ureal<span>.</span></h2><p>New songs and occasional notes from the studio. Unsubscribe any time.</p>
   <div class="artist-follows"><a href="${esc(catalog.artist_profiles.find(url => url.startsWith("https://open.spotify.com/artist/")))}">Follow on Spotify ↗</a><a href="${esc(catalog.artist_profiles.find(url => url.startsWith("https://music.apple.com/")))}">Favorite on Apple Music ↗</a></div></div>
@@ -151,7 +153,7 @@ for (const t of rooms) {
   const trackReviews = reviewsOnSite.filter(note => note.recording_id === t.recording_id);
   const reviewSection = trackReviews.length ? `<section class="frame song-reviews" aria-labelledby="song-reviews-heading"><h2 id="song-reviews-heading">Reviews of ${esc(t.title)}</h2>${trackReviews.map(note => renderReview(note, recording, esc, boardUrl)).join("")}</section>` : "";
   const content = `<main id="main"><section class="hero room-hero"><img class="scene" src="${p}assets/${t.slug}.webp" alt="" fetchpriority="high"><div class="shade"></div><div class="frame hero-inside"><div class="hero-copy"><p class="kicker">Ureal <span class="middle">/</span> Track ${String(t.album_track).padStart(2, "0")} of 09</p><p class="recipient">I left a light on for you.</p><p class="received-note" id="received-note" dir="auto" hidden></p><h1>${t.title}<span>.</span></h1><p class="sub">${t.dedication}</p>${fullPlayer(t)}${player(t, "Play the preview")}<a class="analysis-jump" href="#analysis">Explore the track data ↓</a></div></div></section>
- <section class="frame transfer"><div><p class="kicker">Pass it on</p><h2>Send this light.</h2><p class="room-note">${t.room_note}</p>${t.slug==="imaginary-lover"?'<p><a class="pill" href="../../undertow/">Direct a 15-second film ↗</a></p>':t.slug==="scared-of-the-dark"?'<p><a class="pill" href="../../two-lights/">Open a room for two ↗</a></p>':""}</div><div class="sending" data-slug="${t.slug}" data-share-url="${esc(t.share_url)}" data-title="${esc(t.title)}"><div class="note-editor" hidden><label for="dedication">Add a personal note</label><textarea id="dedication" maxlength="160" rows="2" dir="auto" placeholder="I thought of you when…"></textarea></div><div class="actions"><button class="pill native-share" hidden>${icon("share")}Share</button><button class="pill copy" hidden>${icon("link")}Copy link</button><a class="outline whatsapp" href="https://wa.me/?text=${encodeURIComponent(t.share_url)}">WhatsApp ↗</a><a class="outline story-download" download href="${p}assets/${t.slug}-story.png">${icon("save")}Story card</a></div><output class="status" aria-live="polite"></output><a class="fallback" href="${esc(t.share_url)}">Dedication link</a></div></section>
+ <section class="frame transfer"><div><p class="kicker">Pass it on</p><h2>Send this light.</h2><p class="room-note">${t.room_note}</p>${t.slug==="imaginary-lover"?'<p><a class="pill" href="../../undertow/">Direct a 15-second film ↗</a> · <a href="../../club/#floor">Enter the club ↗</a></p>':t.slug==="same-ol-strangers"?'<p><a class="pill" href="../../club/#first-train">Take the first train ↗</a></p>':t.slug==="scared-of-the-dark"?'<p><a class="pill" href="../../two-lights/">Open a room for two ↗</a></p>':""}</div><div class="sending" data-slug="${t.slug}" data-share-url="${esc(t.share_url)}" data-title="${esc(t.title)}"><div class="note-editor" hidden><label for="dedication">Add a personal note</label><textarea id="dedication" maxlength="160" rows="2" dir="auto" placeholder="I thought of you when…"></textarea></div><div class="actions"><button class="pill native-share" hidden>${icon("share")}Share</button><button class="pill copy" hidden>${icon("link")}Copy link</button><a class="outline whatsapp" href="https://wa.me/?text=${encodeURIComponent(t.share_url)}">WhatsApp ↗</a><a class="outline story-download" download href="${p}assets/${t.slug}-story.png">${icon("save")}Story card</a></div><output class="status" aria-live="polite"></output><a class="fallback" href="${esc(t.share_url)}">Dedication link</a></div></section>
  <section class="frame artist-memory" id="artist-story"><h2>Behind the song</h2><p class="kicker">Uriel Aharoni · Artist interview</p><p>${esc(stories.get(t.recording_id).paragraphs[0].en)}</p><p><a href="${esc(recording.artist_story)}">Read the full story</a></p></section>
  <section class="frame platforms"><div><span class="kicker">Full recording</span><p>${t.title} <span class="middle">/</span> ${time(t.duration_seconds)}</p></div><div class="services">${trackLinks(recording, "")}</div></section>${artistSignup}${analysisSection(recording,catalog.analysis)}${reviewSection}${t.slug==="imaginary-lover"?guestScreen(esc):""}<div class="frame return"><a href="${p}board/?track=${esc(t.recording_id)}#write">Review this song</a><a href="${p}talk/?track=${t.album_track}">Talk to Ureal about ${esc(t.title)} ↗</a> · <a href="${p}#lights">Explore all nine songs</a></div></main>`;
   write(
@@ -233,7 +235,7 @@ write(
 write(
   "sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-    [base, catalog.catalog_url, notesUrl, base + "board/", base + "join/", base+"undertow/", base+"two-lights/", ...casting.cuts.map(c=>c.listen), ...rooms.map((t) => t.room), base + "guide/", pressUrl, base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
+    [base, catalog.catalog_url, notesUrl, base + "board/", base + "join/", club.url, ...club.songs.map(t=>t.pass), base+"undertow/", base+"two-lights/", ...casting.cuts.map(c=>c.listen), ...rooms.map((t) => t.room), base + "guide/", pressUrl, base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
       .map((url) => "<url><loc>" + url + "</loc></url>")
       .join("") +
     "</urlset>\n",
@@ -275,6 +277,7 @@ write("llms.txt", [
   "- [Machine-readable invitation, nine master indexes, streaming links and public GET/POST review API]("+base+"board/agent.json)",
   "",
   "## Official sources",
+  "- [Undertow queer nightclub]("+club.url+") · [Program, guest passes, recording cues and the DJ booth]("+club.url+"program.json)",
   "- [Artist interview in English]("+catalog.artist_notes+") · Match notes.tracks by recording_id. Text is edited artist testimony.",
   "- [Undertow creator call and recording cues]("+base+"undertow/brief.json) · [Make a dedication]("+base+"undertow/)",
   "- [Join the campaign team]("+base+"join/) · [Machine-readable participation brief]("+base+"join/agent.json)",
@@ -346,3 +349,11 @@ for (const cut of [null,...casting.cuts]) {
   write(route+"index.html", layout({prefix:cut?"../../":"../",url,title,desc:"Send someone 15 seconds of Imaginary Lover from a Brooklyn dance floor.",socialImage:base+"assets/undertow/"+(cut?cut.id+"-share.jpg":"invitation.jpg"),content:filmRoom(lover,cut?.id),structured:{"@context":"https://schema.org","@type":"WebPage",name:title,url,about:artist}}));
 }
 write("two-lights/index.html",layout({prefix:"../",url:base+"two-lights/",title:"Two lights · Scared of the Dark by Ureal",desc:"Invite one other listener into a synchronized scene from Scared of the Dark.",socialImage:base+"assets/undertow/two-share.jpg",content:pairedRoom(catalog.tracks.find(t=>t.title===catalog.album)),structured:{"@context":"https://schema.org","@type":"WebPage",name:"Two lights",url:base+"two-lights/"}}));
+
+const clubHead = prefix => '<link rel="stylesheet" href="'+prefix+'club.css"><link rel="alternate" type="application/json" href="'+club.url+'program.json" title="Undertow program">';
+write("club/program.json",JSON.stringify(club,null,2)+"\n");
+write("club/index.html",layout({prefix:"../",url:club.url,title:"Undertow · Ureal’s queer nightclub",desc:club.description,socialImage:club.url+"media/club-share.jpg",extraHead:clubHead(""),bodyClass:"club-site",content:clubPage(club),structured:{"@context":"https://schema.org","@type":"WebPage",name:"Undertow",description:club.description,url:club.url,about:artist}}));
+for (const t of club.songs) {
+  const route=new URL(t.pass).pathname.slice(1);
+  write(route+"index.html",layout({prefix:t.card?"../../../":"../../",url:t.pass,title:t.title+" · Undertow guest pass",desc:"Open a song dedication from Ureal’s Undertow club.",socialImage:t.card?club.url+"media/club-share.jpg":club.url+"media/train-share.jpg",extraHead:clubHead(t.card?"../../":"../"),bodyClass:"club-site",content:receiverPage(t,t.card?"../../../":"../../"),structured:{"@context":"https://schema.org","@type":"WebPage",name:t.title+" · Undertow",url:t.pass,about:{"@type":"MusicRecording",name:t.title,url:t.room}}}));
+}

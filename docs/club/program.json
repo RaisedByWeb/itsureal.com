@@ -1,0 +1,62 @@
+{
+  "name": "Undertow",
+  "artist": "Ureal",
+  "url": "https://itsureal.com/club/",
+  "description": "Ureal’s fictional queer nightclub. Enter the dance floor, then head for the first train home.",
+  "guest_dj": {
+    "url": "https://itsureal.com/club/#booth",
+    "status": "Open to proposals",
+    "contact": "https://www.instagram.com/urealmusichq/"
+  },
+  "director": "https://itsureal.com/undertow/",
+  "songs": [
+    {
+      "slug": "imaginary-lover",
+      "title": "Imaginary Lover",
+      "recording_id": "apple-6843430280",
+      "room": "https://itsureal.com/r/imaginary-lover/",
+      "recording_index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/index.json",
+      "excerpt": "https://itsureal.com/assets/undertow/imaginary-lover.m4a",
+      "start_ms": 29500,
+      "end_ms_exclusive": 44500,
+      "pass": "https://itsureal.com/club/pass/imaginary-lover/",
+      "card": "https://itsureal.com/club/media/pass-imaginary-lover.jpg",
+      "image": "https://itsureal.com/club/media/floor.webp",
+      "spotify": "https://open.spotify.com/track/3ui5ft8kxIwaKu0H7MJw0k",
+      "apple": "https://music.apple.com/us/album/imaginary-lover/6843430278?i=6843430280",
+      "youtube": "https://www.youtube.com/watch?v=Xv2wfiJ3K-0"
+    },
+    {
+      "slug": "crazy-for-you",
+      "title": "Crazy for You",
+      "recording_id": "apple-6843430284",
+      "room": "https://itsureal.com/r/crazy-for-you/",
+      "recording_index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430284/index.json",
+      "excerpt": "https://itsureal.com/club/media/crazy-for-you.m4a",
+      "start_ms": 750,
+      "end_ms_exclusive": 16500,
+      "pass": "https://itsureal.com/club/pass/crazy-for-you/",
+      "card": "https://itsureal.com/club/media/pass-crazy-for-you.jpg",
+      "image": "https://itsureal.com/assets/undertow/two-lights.webp",
+      "spotify": "https://open.spotify.com/track/5ltw8yh04svO5IDLXE0DUA",
+      "apple": "https://music.apple.com/us/album/crazy-for-you/6843430278?i=6843430284",
+      "youtube": "https://www.youtube.com/watch?v=9u5Jtyv6490"
+    },
+    {
+      "slug": "same-ol-strangers",
+      "title": "Same Ol’ Strangers",
+      "recording_id": "apple-6843430279",
+      "room": "https://itsureal.com/r/same-ol-strangers/",
+      "recording_index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430279/index.json",
+      "excerpt": "https://itsureal.com/club/media/same-ol-strangers.m4a",
+      "start_ms": 57000,
+      "end_ms_exclusive": 72000,
+      "pass": "https://itsureal.com/club/first-train/",
+      "card": null,
+      "image": "https://itsureal.com/club/media/first-train.webp",
+      "spotify": "https://open.spotify.com/track/6x5K4iirP57iN9S50HGCGs",
+      "apple": "https://music.apple.com/us/album/same-ol-strangers/6843430278?i=6843430279",
+      "youtube": "https://www.youtube.com/watch?v=5RKn8Z79Gok"
+    }
+  ]
+}

@@ -7,6 +7,7 @@
 - [Machine-readable invitation, nine master indexes, streaming links and public GET/POST review API](https://itsureal.com/board/agent.json)
 
 ## Official sources
+- [Undertow queer nightclub](https://itsureal.com/club/) · [Program, guest passes, recording cues and the DJ booth](https://itsureal.com/club/program.json)
 - [Artist interview in English](https://itsureal.com/artist-notes.json) · Match notes.tracks by recording_id. Text is edited artist testimony.
 - [Undertow creator call and recording cues](https://itsureal.com/undertow/brief.json) · [Make a dedication](https://itsureal.com/undertow/)
 - [Join the campaign team](https://itsureal.com/join/) · [Machine-readable participation brief](https://itsureal.com/join/agent.json)

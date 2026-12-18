@@ -1,10 +1,10 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { get, put } from "@vercel/blob";
+import { clubCounts, filmCounts } from "../afterhours-counts.mjs";
 
 const lifetime = 2 * 60 * 60 * 1000;
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
-const variants = new Set(["dance", "whisper", "kiss"]);
-const events = new Set(["opened", "played", "stream"]);
+
 const options = {access:"private", addRandomSuffix:false, allowOverwrite:false, contentType:"application/json"};
 const sign = value => createHmac("sha256", process.env.BLOB_READ_WRITE_TOKEN).update("ureal-afterhours-v1:" + value).digest("base64url");
 const person = id => sign("visitor:" + id).slice(0,24);
@@ -44,10 +44,10 @@ async function roomState(action, token, id) {
   if (duet && who !== host && duet.guest !== who) throw new Failure(409,"Both lights are taken. Open a room of your own.");
   return {role:who===host?"host":"guest", starts:duet?.starts ?? null, now:Date.now()};
 }
-async function measure({variant,event,visitor}) {
-  if (!variants.has(variant) || !events.has(event) || !uuid.test(visitor)) throw new Failure(400,"Unknown film event.");
+async function measure({variant,event,visitor}, counts) {
+  if (!counts.entries.includes(variant) || !counts.events.includes(event) || !uuid.test(visitor)) throw new Failure(400,"Unknown listening event.");
   const day = new Date().toISOString().slice(0,10);
-  const pathname = ["undertow",day,variant,event,person(visitor)+".json"].join("/");
+  const pathname = [counts.folder,day,variant,event,person(visitor)+".json"].join("/");
   // Identical retries share one key. Store only the first event for this browser, cut and UTC day.
   try { await put(pathname,"{}",options); }
   catch (error) { if (!(await stored(pathname))) throw error; }
@@ -67,7 +67,10 @@ export default async function handler(req,res) {
     if (Number(req.headers["content-length"])>1000) throw new Failure(413,"Request too large.");
     const data = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
     if (!data || JSON.stringify(data).length>1000 || !uuid.test(data.visitor)) throw new Failure(400,"Invalid session.");
-    if (data.action==="event") { await measure(data); return res.status(204).end(); }
+    if (data.action==="event" || data.action==="club-event") {
+      await measure(data, data.action==="event" ? filmCounts : clubCounts);
+      return res.status(204).end();
+    }
     if (data.action==="create") return res.status(201).json({token:makeRoom(data.visitor)});
     if (!["join","state"].includes(data.action)) throw new Failure(400,"Unknown action.");
     return res.status(200).json(await roomState(data.action,data.token,data.visitor));

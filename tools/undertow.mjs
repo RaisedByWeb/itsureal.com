@@ -21,7 +21,7 @@ export function creatorCall(brief) {
   return `<section id="undertow-call" class="crew-call"><img src="../assets/undertow/whisper.webp" alt="A whisper on the Undertow dance floor" loading="lazy"><div><p class="kicker">Open casting · Imaginary Lover</p><h2>Before either one moves<span>.</span></h2><p>Two strangers recognize each other across a dance floor. Give us the next 15 seconds. Shoot your own scene or recut the fictional AI-created studio footage.</p><p>Use 0:29.500–0:44.500 of the recording in a vertical film. For the first selection, post a link by 25 December, 23:59 UTC. Include your preferred credit, profile, collaborators or AI tools, and whether we may feature your work on the song page.</p><div class="actions"><a class="pill" href="${issue}">Submit a cut ↗</a><a class="outline" href="${brief.audio}" download>Download sound ↓</a></div><p>${brief.cuts.map(c=>`<a href="${c.video}" download>${c.title} MP4</a>`).join(" · ")} · <a href="../undertow/brief.json">Agent brief (JSON)</a></p></div></section>`;
 }
 export function campaignPanel(prefix="") {
-  return `<section class="frame night-entry"><a href="${prefix}undertow/"><img src="${prefix}assets/undertow/whisper.webp" loading="lazy" alt=""><span><small>Imaginary Lover</small><strong>Send a film.</strong></span></a><a href="${prefix}two-lights/"><img src="${prefix}assets/undertow/two-lights.webp" loading="lazy" alt=""><span><small>Scared of the Dark</small><strong>Meet in the dark.</strong></span></a></section>`;
+  return `<section class="frame night-entry"><a href="${prefix}club/"><img src="${prefix}club/media/door.webp" loading="lazy" alt=""><span><small>Ureal’s queer nightclub</small><strong>Enter Undertow.</strong></span></a><a href="${prefix}two-lights/"><img src="${prefix}assets/undertow/two-lights.webp" loading="lazy" alt=""><span><small>Scared of the Dark</small><strong>Meet in the dark.</strong></span></a></section>`;
 }
 function streams(track) {
   return `<div class="night-streams"><span>Play the full song</span><a data-stream href="${track.spotify}">Spotify ↗</a><a data-stream href="${track.listen}">Apple Music ↗</a><a data-stream href="${track.youtube}">YouTube ↗</a></div>`;
@@ -42,7 +42,7 @@ export function filmRoom(track,id) {
   `<p>${variants[cut]} · A 15-second dedication from the Undertow dance floor.</p><button class="light-play" id="open-light" hidden><i></i>Open the light &amp; play</button>
   <p><a class="outline" href="../">Send a film back ↗</a></p>`}
   <output class="night-status" aria-live="polite"></output>${streams(track)}
-  <p class="night-foot"><a href="${p}join/#undertow-call">Make your own cut ↗</a> · <a href="https://www.instagram.com/urealmusichq/reel/DhGwH3EhgOU/">Watch the studio reel on Instagram ↗</a></p></div></main>
+  <p class="night-foot"><a href="${p}club/">Enter the Undertow club ↗</a> · <a href="${p}join/#undertow-call">Make your own cut ↗</a> · <a href="https://www.instagram.com/urealmusichq/reel/DhGwH3EhgOU/">Watch the studio reel on Instagram ↗</a></p></div></main>
   <script type="module" src="${p}undertow/film.js?v=2"></script>`;
 }
 export function pairedRoom(track) {
