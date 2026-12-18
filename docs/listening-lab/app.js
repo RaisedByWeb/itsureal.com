@@ -111,7 +111,7 @@ $("impression").addEventListener("submit", async event => {
   $("save").disabled = true;
   $("status").textContent = "";
   try {
-    const response = await fetch("notes/" + moment.slug + ".json");
+    const response = await fetch(moment.artist_note);
     if (!response.ok) throw new Error();
     const note = await response.json();
     if (moment !== active) return;

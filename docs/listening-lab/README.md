@@ -5,7 +5,7 @@ colorFrom: red
 colorTo: gray
 sdk: static
 app_file: index.html
-short_description: Hear eight seconds, keep a first impression, then meet the artist.
+short_description: Hear eight seconds, then read the artist’s own account.
 tags:
 - music
 - audio
