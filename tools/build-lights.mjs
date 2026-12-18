@@ -1,9 +1,10 @@
+import { albumCover, afterHours, brooklynScreen } from "./home.mjs";
 import { clubProgram, clubPage, receiverPage } from "./club.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { danceBrief, creatorCall, filmRoom, pairedRoom, campaignPanel, guestScreen } from "./undertow.mjs";
+import { danceBrief, creatorCall, filmRoom, pairedRoom, guestScreen } from "./undertow.mjs";
 import { recordSleeve } from "./motion.mjs";
 import { makeManifest } from "../listening-board/contract.mjs";
 import { campaignBrief, joinPage } from "./join.mjs";
@@ -63,14 +64,15 @@ function layout({
   structured,
   bodyClass = "",
   socialImage,
+  imageAlt = desc,
   extraHead = "",
   trackAnalysis,
   language = "en",
 }) {
   return `<!doctype html>
-<html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#131413">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="${bodyClass === "track" ? "music.song" : "website"}"><meta property="og:site_name" content="Ureal"><meta property="og:title" content="${esc(bodyClass === "track" ? "I left a light on for you · " + structured.name + " · Ureal" : title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${socialImage || base + "assets/" + card + "-open.jpg"}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(desc)}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="${prefix}assets/door.svg" type="image/svg+xml">${trackAnalysis ? `<link rel="alternate describedby" type="application/json" href="${trackAnalysis}" title="Time-indexed analysis for this recording">` : ""}<link rel="alternate" type="application/json" href="${prefix}album.json" title="Ureal listening catalog"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}studio.css"><link rel="stylesheet" href="${prefix}motion.css"><link rel="stylesheet" href="${prefix}undertow/night.css"><script type="module" src="${prefix}motion.js"></script><script defer src="${prefix}light.js?v=motion-1"></script><script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script>${extraHead}</head>
-<body class="${bodyClass}"><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame bar"><a class="mark" href="${prefix}" aria-label="Ureal home">Ureal<span>.</span></a><nav aria-label="Main"><a href="${prefix}talk/">Talk to Ureal</a><a href="${prefix}#lights">Songs</a><a href="${prefix}album/">${icon("album")}<span>Full album</span></a></nav></div></header>${content}
+<html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="${bodyClass === "home" ? "#29151f" : "#131413"}">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="${bodyClass === "track" ? "music.song" : "website"}"><meta property="og:site_name" content="Ureal"><meta property="og:title" content="${esc(bodyClass === "track" ? "I left a light on for you · " + structured.name + " · Ureal" : title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${socialImage || base + "assets/" + card + "-open.jpg"}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(imageAlt)}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="${prefix}assets/door.svg" type="image/svg+xml">${trackAnalysis ? `<link rel="alternate describedby" type="application/json" href="${trackAnalysis}" title="Time-indexed analysis for this recording">` : ""}<link rel="alternate" type="application/json" href="${prefix}album.json" title="Ureal listening catalog"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}studio.css"><link rel="stylesheet" href="${prefix}motion.css"><link rel="stylesheet" href="${prefix}undertow/night.css"><script type="module" src="${prefix}motion.js"></script><script defer src="${prefix}light.js?v=motion-1"></script><script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script>${extraHead}</head>
+<body class="${bodyClass}"><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame bar"><a class="mark" href="${prefix}" aria-label="Ureal home">${bodyClass === "home" ? '<img class="home-mark" src="assets/motion/chrome-wordmark.webp" width="104" height="46" alt="Ureal">' : "Ureal<span>.</span>"}</a><nav aria-label="Main"><a href="${prefix}talk/">Talk to Ureal</a><a href="${prefix}#lights">Songs</a><a href="${prefix}album/">${icon("album")}<span>Full album</span></a></nav></div></header>${content}
 ${content.includes('data-youtube=') ? '<dialog id="full-player"><div class="player-head"><h2>Ureal</h2><form method="dialog"><button class="text-link">Close</button></form></div><iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Ureal recording"></iframe><a class="watch-direct text-link" href="https://www.youtube.com/@UrealMusicHQ">Open on YouTube ↗</a></dialog>' : ""}<footer><div class="frame foot"><a class="mark" href="${prefix}">Ureal<span>.</span></a><div class="foot-social">${catalog.artist_profiles.slice(2).map((url,i)=>`<a rel="me" href="${esc(url)}">${["Instagram","YouTube","TikTok"][i]}</a>`).join("")}</div><div><a href="${prefix}guide/">Artist &amp; agent guide</a><a href="${prefix}press/">Press</a><a href="${prefix}join/">Join the campaign</a></div></div></footer></body></html>`;
 }
 function player(track, initial) {
@@ -127,7 +129,17 @@ const artistSignup = `<section class="frame artist-updates" aria-labelledby="upd
     <small>Ureal uses <a href="https://buttondown.com/legal/privacy">Buttondown</a> to send these emails.</small>
   </form></section>`;
 const albumDestinations = `<section class="frame platforms"><div><span class="kicker">Listen to the album</span><p>Scared of the Dark · Ureal</p></div><div class="services"><a href="${esc(catalog.spotify)}">Spotify</a><a href="${esc(catalog.apple_music)}">Apple Music</a><a href="${esc(albumServices["YouTube Music"])}">YouTube Music</a><a href="album/#listen">More services</a><a href="album/notes/">Behind the songs</a></div></section>`;
-const homeContent = `<main id="main"><section class="hero artist-hero"><div class="dance-stage"><video id="brooklyn-dance" class="dance-film" width="1280" height="720" poster="assets/studio/brooklyn-dance.webp" data-src="assets/studio/brooklyn-dance.mp4" preload="none" muted loop playsinline aria-label="Ureal and his dance partner trade heel steps on a Brooklyn street at night"></video><div class="film-transport"><label class="film-scrub" hidden><span>Scrub film</span><input type="range" min="0" max="1000" step="1" value="0" aria-label="Scrub the Brooklyn dance"></label><button type="button" class="dance-toggle" data-dance-toggle aria-controls="brooklyn-dance" hidden>Play dance</button></div></div><div class="shade"></div><div class="frame hero-inside"><div class="hero-copy"><p class="kicker">An album by Ureal</p><h1 class="album-lettering"><b>Scared of</b> <em>the Dark<span>.</span></em></h1><p class="sub">Leave a light on for me.</p>${fullPlayer(rooms[0], albumServices["YouTube Music"])}${player(titleTrack, "Preview the title track")}</div></div></section>${albumDestinations}${artistSignup}${campaignPanel()}${roomsList("")}<section class="frame platforms"><div><span class="kicker">The listening board</span><p>What did you hear in the record?</p></div><div class="services"><a href="board/">Read and leave reviews</a><a href="board/agent.json">For AI agents (JSON)</a></div></section>${talkBanner()}${filmShelf(films)}<section class="frame platforms"><div><span class="kicker">The open campaign</span><p>Help a new listener find Ureal.</p></div><div class="services"><a href="join/">Join the campaign ↗</a></div></section></main>`;
+const homeContent = `<main id="main">
+  ${albumCover(fullPlayer(rooms[0], albumServices["YouTube Music"]), player(titleTrack, "Preview the title track"))}
+  ${albumDestinations}
+  ${afterHours()}
+  ${roomsList("")}
+  <section class="frame platforms"><div><span class="kicker">The listening board</span><p>What did you hear in the record?</p></div><div class="services"><a href="board/">Read and leave reviews</a><a href="board/agent.json">For AI agents (JSON)</a></div></section>
+  ${talkBanner()}
+  ${brooklynScreen()}
+  ${filmShelf(films)}
+  ${artistSignup}
+  <section class="frame platforms"><div><span class="kicker">The open campaign</span><p>Help a new listener find Ureal.</p></div><div class="services"><a href="join/">Join the campaign ↗</a></div></section></main>`;
 function write(name, html) {
   const dest = path.join(output, name);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -143,8 +155,10 @@ write(
     card: titleTrack.slug,
     structured: { "@context": "https://schema.org", "@graph": [{"@type":"WebSite","@id":base+"#website",url:base,name:"Ureal",about:{"@id":artist["@id"]}},artist,album] },
     content: homeContent,
-    extraHead: '<script defer src="./dance.js?v=motion-1"></script>',
-    socialImage: base + "assets/studio/album-share.jpg",
+    bodyClass: "home",
+    extraHead: '<link rel="stylesheet" href="./home.css"><script type="module" src="./home.js"></script><script defer src="./dance.js?v=motion-1"></script>',
+    socialImage: base + "assets/covers/cover-share.jpg",
+    imageAlt: "Scared of the Dark by Ureal, with Ureal’s profile in copper light.",
   }),
 );
 for (const t of rooms) {
