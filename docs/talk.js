@@ -20,6 +20,13 @@ fetch("../album.json").then(r => r.json()).then(album => {
   if (!track) return;
   welcome.textContent = "You came in through “" + track.title + "”. What stayed with you?";
   starters.firstElementChild.textContent = "Tell me about “" + track.title + "”.";
+  if (track.analysis) {
+    const stamp = ms => Math.floor(ms/60000) + ":" + String(Math.floor(ms/1000)%60).padStart(2,"0");
+    const promptAt = ms => "What do you hear at " + stamp(ms) + " in “" + track.title + "”?";
+    starters.children[1].textContent = promptAt(track.analysis.example_ms);
+    const selected = new URLSearchParams(location.search).get("at");
+    if (selected !== null && /^\d+$/.test(selected) && Number(selected) < track.duration_ms && !input.value && !history.length && !active) input.value = promptAt(Number(selected));
+  }
   const paired = album.rooms.find(r => r.album_track === trackNumber);
   if (paired) room.value = paired.slug;
 }).catch(() => {});
