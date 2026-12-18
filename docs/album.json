@@ -75,7 +75,8 @@
       "recording_id": "apple-6843430279",
       "duration_ms": 207600,
       "listen": "https://music.apple.com/us/album/same-ol-strangers/6843430278?i=6843430279",
-      "isrc": "QTAJD2687944"
+      "isrc": "QTAJD2687944",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430279/index.json"
     },
     {
       "position": 2,
@@ -83,7 +84,8 @@
       "recording_id": "apple-6843430280",
       "duration_ms": 183960,
       "listen": "https://music.apple.com/us/album/imaginary-lover/6843430278?i=6843430280",
-      "isrc": "QTAJD2687945"
+      "isrc": "QTAJD2687945",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/index.json"
     },
     {
       "position": 3,
@@ -91,7 +93,8 @@
       "recording_id": "apple-6843430282",
       "duration_ms": 202400,
       "listen": "https://music.apple.com/us/album/resurrected/6843430278?i=6843430282",
-      "isrc": "QTAJD2687946"
+      "isrc": "QTAJD2687946",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430282/index.json"
     },
     {
       "position": 4,
@@ -99,7 +102,8 @@
       "recording_id": "apple-6843430283",
       "duration_ms": 179560,
       "listen": "https://music.apple.com/us/album/open-up/6843430278?i=6843430283",
-      "isrc": "QTAJD2687947"
+      "isrc": "QTAJD2687947",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430283/index.json"
     },
     {
       "position": 5,
@@ -107,7 +111,8 @@
       "recording_id": "apple-6843430284",
       "duration_ms": 194320,
       "listen": "https://music.apple.com/us/album/crazy-for-you/6843430278?i=6843430284",
-      "isrc": "QTAJD2687948"
+      "isrc": "QTAJD2687948",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430284/index.json"
     },
     {
       "position": 6,
@@ -115,7 +120,8 @@
       "recording_id": "apple-6843430285",
       "duration_ms": 182000,
       "listen": "https://music.apple.com/us/album/drama-queen/6843430278?i=6843430285",
-      "isrc": "QTAJD2687949"
+      "isrc": "QTAJD2687949",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430285/index.json"
     },
     {
       "position": 7,
@@ -123,7 +129,8 @@
       "recording_id": "apple-6843430286",
       "duration_ms": 208000,
       "listen": "https://music.apple.com/us/album/fight/6843430278?i=6843430286",
-      "isrc": "QTAJD2687950"
+      "isrc": "QTAJD2687950",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430286/index.json"
     },
     {
       "position": 8,
@@ -131,7 +138,8 @@
       "recording_id": "apple-6843430287",
       "duration_ms": 173200,
       "listen": "https://music.apple.com/us/album/accelerate/6843430278?i=6843430287",
-      "isrc": "QTAJD2687951"
+      "isrc": "QTAJD2687951",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430287/index.json"
     },
     {
       "position": 9,
@@ -139,11 +147,13 @@
       "recording_id": "apple-6843430288",
       "duration_ms": 157480,
       "listen": "https://music.apple.com/us/album/scared-of-the-dark/6843430278?i=6843430288",
-      "isrc": "QTAJD2687952"
+      "isrc": "QTAJD2687952",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430288/index.json"
     }
   ],
   "sources": [
     "https://music.apple.com/us/album/scared-of-the-dark/6843430278",
     "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/album.json"
-  ]
+  ],
+  "listening_archive": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/album.json"
 }

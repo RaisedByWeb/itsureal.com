@@ -6,6 +6,8 @@
 - [Artist and contribution guide](https://itsureal.com/guide/)
 - [Full tracklist](https://itsureal.com/album/)
 - [Recording IDs, verified listening and dedication URLs](https://itsureal.com/album.json)
+- [Time-indexed listening archive for all nine masters](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/album.json)
+- [How to look up any five seconds](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/README.md)
 
 ## Leave a light
 - [Scared of the Dark](https://itsureal.com/r/scared-of-the-dark/): For someone still awake. Share https://itsureal.com/r/scared-of-the-dark/?via=light
