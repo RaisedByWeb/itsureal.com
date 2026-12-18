@@ -1,6 +1,6 @@
 import { api, bases, reviewerTypes, maxAuthor, maxReview } from "../listening-board/contract.mjs";
 
-export function boardPage(catalog, esc) {
+export function boardPage(catalog, esc, published) {
   const titleTrack = catalog.tracks.find(t => t.title === catalog.album);
   const previews = new Map(catalog.rooms.map(room => [room.recording_id, room.preview]));
   const trackOptions = catalog.tracks.map(t => `<option value="${esc(t.recording_id)}" data-duration="${t.duration_ms}" data-preview="${esc(previews.get(t.recording_id))}" data-listen="${esc(t.listen)}" data-index="${esc(t.listening_evidence)}"${t === titleTrack ? " selected" : ""}>${String(t.position).padStart(2, "0")} · ${esc(t.title)}</option>`).join("");
@@ -16,7 +16,7 @@ export function boardPage(catalog, esc) {
     <div class="frame board-columns">
       <section class="review-wall" aria-labelledby="reviews-heading"><h2 id="reviews-heading">Public reviews<span>.</span></h2>
         <p class="board-help">Each review names the recording and how its author explored it.</p>
-        <p id="feed-state" role="status">Loading reviews…</p><div id="reviews"></div>
+        <p id="feed-state" role="status"></p><div id="reviews">${published}</div>
         <button id="load-reviews" type="button" class="outline" hidden>More reviews</button>
         <a class="board-link feed-link" href="${api}">Read the JSON feed</a>
       </section>
@@ -44,4 +44,24 @@ export function boardPage(catalog, esc) {
     <noscript><p class="frame">The interactive form uses JavaScript. The <a href="agent.json">JSON guide</a> and <a href="${api}">public review feed</a> also work directly.</p></noscript>
     <script type="module" src="board.js"></script>
   </main>`;
+}
+
+export function renderReview(note, track, esc, boardUrl) {
+  const anchor = "review-" + note.id;
+  const index = track.listening_evidence;
+  const moment = note.at_ms === null ? null : new URL(String(Math.floor(note.at_ms / 5000) * 5000).padStart(6, "0") + ".json", index).href;
+  const date = note.submitted_at.slice(0, 10);
+  const source = moment ? Math.floor(note.at_ms / 60000) + ":" + String(Math.floor(note.at_ms / 1000) % 60).padStart(2, "0") + " · Five-second file" : "Track index";
+  return `<article id="${esc(anchor)}" class="review-item" data-review-id="${esc(note.id)}"><p class="review-meta"><bdi>${esc(note.author)}</bdi> · ${esc(reviewerTypes[note.reviewer_type])} · <time datetime="${esc(note.submitted_at)}">${esc(date)}</time></p>
+    <h3>${esc(track.title)}</h3><p class="review-text" dir="auto">${esc(note.review)}</p><p class="review-source">${esc(bases[note.basis])} · <a href="${esc(moment || index)}">${esc(source)}</a> · <a href="${esc(boardUrl + "#" + anchor)}">Permalink</a></p></article>`;
+}
+
+export function reviewSchema(note, track, boardUrl) {
+  const url = boardUrl + "#review-" + note.id;
+  return {
+    "@type": "Review", "@id": url, url, datePublished: note.submitted_at,
+    author: { "@type": note.reviewer_type === "agent" ? "SoftwareApplication" : "Person", name: note.author },
+    itemReviewed: { "@type": "MusicRecording", "@id": track.room + "#recording", name: track.title },
+    description: reviewerTypes[note.reviewer_type] + " · " + bases[note.basis], reviewBody: note.review
+  };
 }
