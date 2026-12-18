@@ -159,3 +159,14 @@ dialog select,dialog textarea,.note-editor textarea{display:block;width:100%}dia
 @media (min-width: 741px) and (min-aspect-ratio: 21/9) {
   .artist-hero .dance-film { object-fit: contain; }
 }
+
+.artist-updates { display:grid; grid-template-columns:1fr minmax(260px,.85fr); align-items:center; gap:2rem; padding-block:clamp(32px,5vw,70px); border-block-end:1px solid var(--line); }
+.artist-updates h2 { font:500 clamp(2rem,4vw,3.7rem)/1 var(--studio-display); letter-spacing:-.02em; margin:0 0 .65rem; }
+.artist-updates h2 span { color:var(--studio-red); }
+.artist-updates p { margin:0 0 .8rem; }
+.artist-follows, .signup-fields { display:flex; gap:.65rem 1rem; flex-wrap:wrap; align-items:center; }
+.artist-updates a { text-decoration:underline; text-underline-offset:.2em; }
+.artist-updates label { display:block; margin-bottom:.5rem; }
+.signup-fields input[type=email] { min-width:8rem; flex:1; padding:.8rem; border:1px solid currentColor; border-radius:.3rem; background:transparent; color:inherit; font:inherit; }
+.artist-updates small { display:block; margin-top:.65rem; }
+@media(max-width:720px) { .artist-updates { grid-template-columns:1fr; gap:1.4rem; } }
