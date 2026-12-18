@@ -82,7 +82,14 @@
       "listening_note": "The returning words ride a heavier low end. The scars can sound like pain on one pass and evidence of survival on the next.",
       "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430288/index.json",
       "duration_ms": 157480,
-      "note_he": "כשהמילים חוזרות, הבס מקבל יותר משקל. בפעם הראשונה הצלקות יכולות להישמע כמו כאב, ובפעם השנייה כמו סימן ששרדנו."
+      "note_he": "כשהמילים חוזרות, הבס מקבל יותר משקל. בפעם הראשונה הצלקות יכולות להישמע כמו כאב, ובפעם השנייה כמו סימן ששרדנו.",
+      "artist_note": {
+        "annotation": "ureal-scars-01",
+        "start_ms": 85260,
+        "end_ms": 93880,
+        "en": "I sing that line twice. On the first pass the scars hurt. On the second they feel like proof that I survived.",
+        "he": "אני שר את השורה הזאת פעמיים. בפעם הראשונה הצלקות כואבות. בפעם השנייה אני שומע בהן הוכחה ששרדתי."
+      }
     }
   ],
   "dedication_rooms": {

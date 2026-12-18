@@ -8,7 +8,8 @@ export async function listeningAnswer(text, track, catalog) {
     return {reply:hebrew ? "אני סוגר את האלבום עם " + last.title + ". " + last.note_he :
       "I close the album with “" + last.title + "”. " + last.listening_note, source:last.index};
   }
-  if (!time || !track) return null;
+  if (!time) return null;
+  if (!track) return {reply:hebrew ? "באיזה שיר להקשיב לרגע הזה?" : "Which song should I look up at that time?"};
   const at = (Number(time[1])*60+Number(time[2]))*1000 + Number((time[3] || "").padEnd(3,"0"));
   if (at >= track.duration_ms) return {reply:hebrew ? "השיר מסתיים ב־" + track.duration + ". איזה רגע לפני כן מעניין אותך?" :
     "That’s beyond the end of “" + track.title + "” (" + track.duration + "). Which earlier moment would you like to hear about?", source:track.index};
@@ -25,6 +26,8 @@ export async function listeningAnswer(text, track, catalog) {
   if (beat) details.push(hebrew ? "הדופק המוערך הוא כ־"+Math.round(beat.local_bpm)+" פעימות בדקה." : "The estimated pulse is about "+Math.round(beat.local_bpm)+" BPM.");
   if (pitched) details.push(hebrew ? "הניתוח מזהה רכיב אפשרי בגובה "+pitched.pitch+"." : "The analysis picks up a possible "+pitched.pitch+" pitch component.");
   const stamp=time[1]+":"+time[2];
+  const note=track.artist_note;
+  const artistReading=note && note.start_ms<=at && at<note.end_ms ? note[hebrew ? "he" : "en"] : "";
   const intro=hebrew ? "ב־"+stamp+" בתוך "+track.title+", אפשר לפתוח את חמש השניות סביב הרגע שבחרת." : "At "+stamp+" in “"+track.title+"”, here’s the five-second listening file for that moment.";
-  return {reply:[intro,...details].join(" "),source};
+  return {reply:[artistReading,intro,...details].filter(Boolean).join(" "),source};
 }
