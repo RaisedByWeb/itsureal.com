@@ -177,3 +177,45 @@ dialog select,dialog textarea,.note-editor textarea{display:block;width:100%}dia
 .song-reviews .review-text { white-space:pre-wrap; line-height:1.55; }
 .song-reviews :is(.review-meta,.review-source) { font-size:.9rem; color:var(--muted); }
 .song-reviews a { text-decoration:underline; }
+
+.seaside-feature {
+  background: radial-gradient(ellipse at 24% 36%, #293239 0%, #191c1f 36%, #131414 73%);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 4rem;
+}
+.seaside-spread {
+  max-width: 1080px;
+  padding-block: clamp(2.25rem, 5vw, 4.5rem);
+  display: grid;
+  grid-template-columns: minmax(170px, 255px) minmax(0, 1fr);
+  gap: clamp(2rem, 7vw, 6rem);
+  align-items: center;
+}
+.seaside-spread video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border: 1px solid #6d6861;
+  background: #0d1011;
+  box-shadow: 0 16px 42px #0005;
+}
+.seaside-copy h2 {
+  font: 600 clamp(3.25rem, 6.5vw, 6rem)/.98 var(--studio-display);
+  letter-spacing: -.035em;
+  margin: .12em 0 .36em;
+}
+.seaside-copy h2 span { color: var(--studio-red); }
+.seaside-copy figure { margin: 0 0 1.8rem; }
+.seaside-copy blockquote { margin: 0; font: italic clamp(1.35rem, 2vw, 1.8rem)/1.35 var(--serif); }
+.seaside-copy figcaption { margin-top: .45rem; font-size: .85rem; color: var(--muted); }
+.seaside-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; }
+.seaside-actions .pill { background: #ffa389; color: #24100d; }
+.seaside-actions .text-link { font-size: .91rem; }
+@media (max-width: 640px) {
+  .seaside-spread { grid-template-columns: 1fr; gap: 1.3rem; }
+  .seaside-spread video { width: min(100%, 25svh + 74px); justify-self: center; }
+  .seaside-copy { text-align: center; }
+  .seaside-copy figure { margin-bottom: 1.2rem; }
+  .seaside-actions { justify-content: center; }
+}

@@ -61,6 +61,13 @@ if (document.querySelector("[data-share-url]")) {
   import("./dedication.js");
 }
 
+const film = document.querySelector(".seaside-feature video, .film-page video");
+if (film) {
+  film.addEventListener("play", () => audio?.pause());
+  audio?.addEventListener("play", () => film.pause());
+  window.addEventListener("pagehide", () => film.pause());
+}
+
 const modal = document.querySelector("#full-player");
 if (modal && typeof modal.showModal === "function") {
   const iframe = modal.querySelector("iframe");
@@ -68,8 +75,11 @@ if (modal && typeof modal.showModal === "function") {
     const trigger = event.target.closest("[data-youtube]");
     if (!trigger || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (audio) audio.pause();
+    audio?.pause();
+    film?.pause();
     const params = new URLSearchParams({autoplay:"1", playsinline:"1", rel:"0"});
+    const start = new URL(trigger.href).searchParams.get("t");
+    if (start) params.set("start", start);
     if (trigger.dataset.list) params.set("list", trigger.dataset.list);
     modal.querySelector("h2").textContent = trigger.dataset.playerTitle;
     modal.querySelector(".watch-direct").href = trigger.href;

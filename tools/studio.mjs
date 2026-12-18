@@ -13,9 +13,37 @@ export function talkPage(catalog, esc) {
 <form id="talk-form" hidden><label class="sr-only" for="message">Message Ureal</label><textarea id="message" dir="auto" rows="2" maxlength="800" placeholder="Write to Ureal…" required></textarea><button class="pill" type="submit">Send ↗</button></form><p role="status" class="line-status" id="chat-status"></p><p class="chat-privacy">An AI answers. Sending a message or choosing a prompt sends recent turns to Ureal’s chat server. Refreshing clears this conversation.</p><noscript>Enable JavaScript to talk with Ureal.</noscript></section>
 <dialog id="quote-dialog"><form method="dialog"><button class="text-link" value="cancel">Close</button></form><h2>Pass a line on<span>.</span></h2><label for="quote-note">Your dedication</label><textarea dir="auto" id="quote-note" maxlength="160" rows="3"></textarea><label for="quote-room">Pair it with a song</label><select id="quote-room">${catalog.rooms.map(r=>`<option value="${esc(r.slug)}">${esc(r.title)}</option>`).join("")}</select><button type="button" class="pill" id="make-card">Make my card ↗</button></dialog></main><script type="module" src="../talk.js"></script>`;
 }
+function filmPlayer(f, esc) {
+  return `<video controls playsinline preload="none" aria-label="${esc(f.alt)}" poster="../../assets/studio/${f.slug}-poster.webp" src="../../assets/studio/${f.slug}.mp4" width="${f.width || 1080}" height="${f.height || 1920}"></video>`;
+}
+
+function continueRecording(film, track, esc) {
+  const resumeAt = Math.round(film.recordingStartSeconds + film.seconds);
+  const url = new URL(track.youtube);
+  url.searchParams.set("t", String(resumeAt));
+  const clock = Math.floor(resumeAt / 60) + ":" + String(resumeAt % 60).padStart(2, "0");
+  return `<a class="pill" data-youtube="${esc(url.searchParams.get("v"))}" data-player-title="${esc(track.title)} · Ureal" href="${esc(url.href)}">Keep listening from ${clock} ↗</a>`;
+}
+
+export function seasideFeature(film, track, esc) {
+  return `<section id="seaside-take" class="seaside-feature" aria-labelledby="seaside-title">
+    <div class="frame seaside-spread">
+      ${filmPlayer(film, esc)}
+      <div class="seaside-copy">
+        <p class="kicker">${esc(track.title)} / ${film.seconds}-second film</p>
+        <h2 id="seaside-title">${esc(film.edition)}<span>.</span></h2>
+        <figure><blockquote>“I can still hear someone I miss.”</blockquote>
+          <figcaption><a href="#artist-story">Ureal, on writing <i>Open Up</i></a></figcaption></figure>
+        <div class="seaside-actions">${continueRecording(film, track, esc)}
+          <a class="text-link" href="../../films/${film.slug}/">Share or save the film ↗</a></div>
+      </div>
+    </div>
+  </section>`;
+}
+
 export function filmPage(f,track,base,esc) {
   const url=base+"films/"+f.slug+"/";
-  return `<main id="main" class="frame film-page"><video controls playsinline preload="none" aria-label="${esc(f.alt)}" poster="../../assets/studio/${f.slug}-poster.webp" src="../../assets/studio/${f.slug}.mp4" width="${f.width || 1080}" height="${f.height || 1920}"></video><div><a class="text-link" href="../../#films">← All films</a><p class="kicker">Ureal visual studio · ${f.seconds}s · ${f.originalAudio ? "Original audio" : "Silent film"}</p><h1>${esc(f.title)}<span>.</span></h1><p class="film-caption">${esc(f.caption)}</p><p><a class="text-link" href="${esc(f.originalAudio ? track.room || track.listen : track.listen)}">Listen to ${esc(f.song)} ↗</a></p><div class="actions"><a class="pill" download="${f.slug}-ureal.mp4" href="../../assets/studio/${f.slug}.mp4">Save ${f.width || 1080}p reel ↓</a><a class="outline" href="https://wa.me/?text=${encodeURIComponent(f.caption+" "+url)}">WhatsApp ↗</a><button class="outline" data-share-film hidden>Share film ↗</button></div><p role="status" class="status"></p>${f.originalAudio ? `<p class="film-cue">${esc(f.cue)}</p>` : `<details class="film-cue"><summary>Sync it to the song</summary><p>In your social app’s sound library, select “${esc(f.song)}” by Ureal. ${esc(f.cue)}</p></details>`}<a class="text-link" href="../../talk/?track=${track.position}">Talk to Ureal about this track ↗</a></div></main><script type="module" src="../../film.js"></script>`;
+  return `<main id="main" class="frame film-page">${filmPlayer(f, esc)}<div><a class="text-link" href="../../#films">← All films</a><p class="kicker">Ureal visual studio · ${f.seconds}s · ${f.originalAudio ? "Original audio" : "Silent film"}</p><h1>${esc(f.title)}<span>.</span></h1><p class="film-caption">${esc(f.caption)}</p><p><a class="text-link" href="${esc(f.originalAudio ? track.room || track.listen : track.listen)}">Listen to ${esc(f.song)} ↗</a></p><div class="actions">${Number.isFinite(f.recordingStartSeconds) ? continueRecording(f, track, esc) : ""}<a class="pill" download="${f.slug}-ureal.mp4" href="../../assets/studio/${f.slug}.mp4">Save ${f.width || 1080}p reel ↓</a><a class="outline" href="https://wa.me/?text=${encodeURIComponent(f.caption+" "+url)}">WhatsApp ↗</a><button class="outline" data-share-film hidden>Share film ↗</button></div><p role="status" class="status"></p>${f.originalAudio ? `<p class="film-cue">${esc(f.cue)}</p>` : `<details class="film-cue"><summary>Sync it to the song</summary><p>In your social app’s sound library, select “${esc(f.song)}” by Ureal. ${esc(f.cue)}</p></details>`}<a class="text-link" href="../../talk/?track=${track.position}">Talk to Ureal about this track ↗</a></div></main><script type="module" src="../../film.js"></script>`;
 }
 
 export function fullPlayer(track, playlist = "") {
