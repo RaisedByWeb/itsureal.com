@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+const {film: featured} = JSON.parse(readFileSync(new URL("./undertow-feature.json", import.meta.url), "utf8"));
 const variants = {dance:"The dance",whisper:"The whisper",kiss:"The kiss"};
 const issue = "https://github.com/RaisedByWeb/ureal-scared-of-the-dark/issues/22";
 export function danceBrief(catalog) {
@@ -12,7 +14,7 @@ export function danceBrief(catalog) {
     cuts:Object.entries(variants).map(([id,title])=>({id,title,listen:root+"undertow/"+id+"/",video:assets+id+".mp4",still:assets+id+".webp"})),
     brief:root+"join/#undertow-call",submissions:issue,first_selection_closes:"2026-12-25T23:59:59Z",
     submission_fields:["Public film URL","Preferred credit and profile URL","Creative process and collaborator or AI credits","Permission to feature the film or link on the song page"],
-    feature_page:track.room+"#guest-cut",selection:"A campaign maintainer selects and credits a submission with permission."};
+    feature_page:track.room+"#guest-cut",featured_film:featured,selection:"A campaign maintainer selects and credits a submission with permission."};
 }
 
 export function creatorCall(brief) {
@@ -40,7 +42,7 @@ export function filmRoom(track,id) {
   `<p>${variants[cut]} · A 15-second dedication from the Undertow dance floor.</p><button class="light-play" id="open-light" hidden><i></i>Open the light &amp; play</button>
   <p><a class="outline" href="../">Send a film back ↗</a></p>`}
   <output class="night-status" aria-live="polite"></output>${streams(track)}
-  <p class="night-foot"><a href="${p}join/#undertow-call">Make your own cut ↗</a></p></div></main>
+  <p class="night-foot"><a href="${p}join/#undertow-call">Make your own cut ↗</a> · <a href="https://www.instagram.com/urealmusichq/reel/DhGwH3EhgOU/">Watch the studio reel on Instagram ↗</a></p></div></main>
   <script type="module" src="${p}undertow/film.js?v=2"></script>`;
 }
 export function pairedRoom(track) {
@@ -50,4 +52,17 @@ export function pairedRoom(track) {
   <div id="pair-invite" hidden><label for="pair-url">Invite one person · valid for two hours</label><input id="pair-url" readonly><div class="actions"><button class="outline" id="pair-share">Share invitation ↗</button><a id="pair-wa" href="#">WhatsApp ↗</a></div></div>
   <a id="pair-print" class="outline" download hidden>Save your frame ↓</a><output id="pair-status" aria-live="polite"></output></div></div>
   ${streams(track)}<noscript>Enable JavaScript to invite a second listener.</noscript></main><script type="module" src="room.js"></script>`;
+}
+
+export function guestScreen(escape) {
+  const invitation='<a href="../../join/#undertow-call">Submit a dance-floor cut ↗</a>';
+  if (!featured) return '<section id="guest-cut" class="frame platforms"><div><span class="kicker">Guest filmmaker · Open casting</span><p>Who sees whom first?</p></div>'+invitation+'</section>';
+  for (const field of ["title","credit","profile","source","permission"]) {
+    if (typeof featured[field] !== "string" || !featured[field].trim()) throw Error("Missing featured-film "+field);
+  }
+  for (const link of [featured.profile,featured.source,featured.permission,featured.video].filter(Boolean)) {
+    if (new URL(link).protocol !== "https:") throw Error("Use an HTTPS link for the guest film.");
+  }
+  const player = featured.video ? `<video aria-label="${escape(featured.title)}" style="width:min(100%,380px)" playsinline controls preload="none" src="${escape(featured.video)}"></video>` : "";
+  return `<section id="guest-cut" class="frame transfer"><div><p class="kicker">Guest film · Imaginary Lover</p><h2>${escape(featured.title)}</h2><p>By <a href="${escape(featured.profile)}">${escape(featured.credit)}</a></p><a href="${escape(featured.source)}">View the original film ↗</a></div><div>${player}</div></section>`;
 }

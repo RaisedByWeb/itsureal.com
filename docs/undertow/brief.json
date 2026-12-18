@@ -48,5 +48,6 @@
     "Permission to feature the film or link on the song page"
   ],
   "feature_page": "https://itsureal.com/r/imaginary-lover/#guest-cut",
+  "featured_film": null,
   "selection": "A campaign maintainer selects and credits a submission with permission."
 }
