@@ -57,43 +57,6 @@ if (audio) {
   });
   window.addEventListener("pagehide", () => audio.pause());
 }
-const sharing = document.querySelector("[data-share-url]");
-if (sharing) {
-  const url = sharing.dataset.shareUrl;
-  const title =
-    "I left a light on for you · " + sharing.dataset.title + " · Ureal";
-  const notice = sharing.querySelector("output");
-  const fallback = sharing.querySelector(".fallback");
-  const copy = sharing.querySelector(".copy");
-  const share = sharing.querySelector(".native-share");
-  if (navigator.clipboard?.writeText) {
-    copy.hidden = false;
-    fallback.hidden = true;
-    copy.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(url);
-        notice.textContent = "Link copied.";
-      } catch {
-        fallback.hidden = false;
-        notice.textContent = "Press and hold the dedication link to copy it.";
-      }
-    });
-  }
-  if (navigator.share) {
-    share.hidden = false;
-    share.addEventListener("click", async () => {
-      try {
-        await navigator.share({
-          title,
-          text: "I left a light on for you.",
-          url,
-        });
-      } catch (error) {
-        if (error.name !== "AbortError") {
-          fallback.hidden = false;
-          notice.textContent = "Use the dedication link to share this song.";
-        }
-      }
-    });
-  }
+if (document.querySelector("[data-share-url]")) {
+  import("./dedication.js");
 }

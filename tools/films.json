@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "playback",
+    "title": "Playback",
+    "song": "Scared of the Dark",
+    "seconds": 10,
+    "caption": "The same line lands differently the second time. What changed for you?",
+    "alt": "Ureal and his partner exchange a look over a red record, intercut with a turntable needle.",
+    "cue": "Use the album passage from 1:25.20 to 1:35.20. The two men smile at 0:04.50, just as the line repeats."
+  },
+  {
+    "slug": "surface-tension",
+    "title": "Surface Tension",
+    "song": "Open Up",
+    "seconds": 9,
+    "caption": "One drop changes the whole surface. Open Up, by Ureal.",
+    "alt": "A red reflection breaks into ripples on black water. The two men laugh at the surface.",
+    "cue": "Use 1:03.74 to 1:12.74. Match the bass entrance to the drop touching the reflection at 0:03.75."
+  },
+  {
+    "slug": "cross-the-line",
+    "title": "Cross the Line",
+    "song": "Accelerate",
+    "seconds": 11,
+    "caption": "One red line. Show me your step on Accelerate.",
+    "alt": "Black loafers cross a red light on a club floor, intercut with Ureal turning toward his dance partner.",
+    "cue": "Use 0:43.27 to 0:54.27. Line up the vocal turn with the two dancers turning together at 0:05.00."
+  }
+]

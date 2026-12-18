@@ -1,0 +1,6 @@
+{
+  "name": "ureal-nightline",
+  "private": true,
+  "type": "module",
+  "optionalDependencies": { "@fugood/node-llama-linux-x64": "1.8.0" }
+}

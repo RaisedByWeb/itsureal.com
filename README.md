@@ -5,3 +5,9 @@
 For a recording ID, a listening link or a dedication URL, use the [artist and agent guide](https://itsureal.com/guide/) and [public catalog](https://itsureal.com/album.json). Musicians, editors, designers and translators can [join the album campaign](https://github.com/RaisedByWeb/ureal-scared-of-the-dark/issues/1).
 
 GitHub Pages serves `docs/` from `main`. Edit the catalog and run `node tools/build-lights.mjs` to regenerate the pages, site map and agent index. To regenerate dedication cards after editing a room or share URL, run `python3 tools/render-light-cards.py` with Playwright, Chrome and OpenCV available. The renderer checks that every exported QR code opens its room.
+
+The studio films use the public silent 1080 × 1920 edits from the Motion & Sound kit. Each film page lists its track and sync cue. The art on the home page, chat and personalized story cards comes from Second Light and Third Light. Source film metadata lives in `tools/films.json`.
+
+The static chat UI at `/talk/` posts recent turns to `https://ureal-nightline.vercel.app/api/talk`. The independent Vercel project deploys from `conversation/`. From that directory, link to the artist’s existing `ureal-nightline` project and run `vercel deploy --prod` when its code or album notes change. Keep the project’s POST rate limit on `/api/talk` enabled. The Linux build packages the native runtime libraries. Each cold instance verifies and caches the pinned model weights under its temporary directory. The model runs on the chat server. The application has no transcript database, and generated reply files are removed after each request. The dedication link contains only the note the visitor chooses to share.
+
+The chat uses [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) and the [Unsloth GGUF distribution](https://huggingface.co/unsloth/Qwen3-0.6B-GGUF).

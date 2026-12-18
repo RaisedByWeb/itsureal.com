@@ -1,0 +1,66 @@
+{
+  "album": "Scared of the Dark",
+  "artist": "Ureal",
+  "released": "2026-12-05",
+  "tracks": [
+    {
+      "position": 1,
+      "title": "Same Ol’ Strangers",
+      "duration": "3:28",
+      "listening_note": "A private word for solitude becomes something you can chant together over a steady beat."
+    },
+    {
+      "position": 2,
+      "title": "Imaginary Lover",
+      "duration": "3:04",
+      "listening_note": "Describing an ideal partner turns into addressing him. Listen around 0:30 for the first appearance of the title."
+    },
+    {
+      "position": 3,
+      "title": "Resurrected",
+      "duration": "3:22",
+      "listening_note": "The conditional refrain keeps testing whether someone is present. The pulse can feel like a slow 65 or a double-time 130 BPM."
+    },
+    {
+      "position": 4,
+      "title": "Open Up",
+      "duration": "2:00",
+      "listening_note": "An appeal to open up becomes a series of instructions as the refrain returns."
+    },
+    {
+      "position": 5,
+      "title": "Crazy for You",
+      "duration": "3:14",
+      "listening_note": "A goodbye sits next to a declaration of attraction. The image of a broken heart breaks into smaller repeated pieces."
+    },
+    {
+      "position": 6,
+      "title": "Drama Queen",
+      "duration": "3:02",
+      "listening_note": "The title accusation comes before the story of last night’s fight, a sequence that comes back later."
+    },
+    {
+      "position": 7,
+      "title": "Fight",
+      "duration": "3:28",
+      "listening_note": "The broad appeal in the refrain sits beside the intimate image of brushing someone’s hair at night."
+    },
+    {
+      "position": 8,
+      "title": "Accelerate",
+      "duration": "2:53",
+      "listening_note": "The opening plays with groove and beat. Movement becomes a way of talking about love and life, over a steady pulse near 130 BPM."
+    },
+    {
+      "position": 9,
+      "title": "Scared of the Dark",
+      "duration": "2:37",
+      "listening_note": "The returning words ride a heavier low end. The scars can sound like pain on one pass and evidence of survival on the next."
+    }
+  ],
+  "dedication_rooms": {
+    "Scared of the Dark": "For someone still awake.",
+    "Fight": "For someone who needs courage.",
+    "Accelerate": "For someone ready to move."
+  }
+}

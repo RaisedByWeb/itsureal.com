@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/talk.mjs": {
+      "maxDuration": 120,
+      "includeFiles": "{lib/**,worker.mjs,release.json,node_modules/@fugood/node-llama-linux-x64/**}"
+    }
+  },
+  "buildCommand": "bash tools/prepare-runtime.sh",
+  "outputDirectory": "public"
+}

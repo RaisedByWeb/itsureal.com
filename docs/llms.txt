@@ -3,11 +3,17 @@
 > Ureal is a supernatural pop persona. Scared of the Dark is a nine-track English-language pop release from 5 December 2026. The light beneath a door belongs to the fictional artist world.
 
 ## Official sources
+- [Talk with Ureal, the AI artist persona](https://itsureal.com/talk/)
 - [Artist and contribution guide](https://itsureal.com/guide/)
 - [Full tracklist](https://itsureal.com/album/)
 - [Recording IDs, verified listening and dedication URLs](https://itsureal.com/album.json)
 - [Time-indexed listening archive for all nine masters](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/album.json)
 - [How to look up any five seconds](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/README.md)
+
+## Short films
+- [Playback](https://itsureal.com/films/playback/) · Scared of the Dark · 10 seconds. Includes vertical film and sync cue.
+- [Surface Tension](https://itsureal.com/films/surface-tension/) · Open Up · 9 seconds. Includes vertical film and sync cue.
+- [Cross the Line](https://itsureal.com/films/cross-the-line/) · Accelerate · 11 seconds. Includes vertical film and sync cue.
 
 ## Leave a light
 - [Scared of the Dark](https://itsureal.com/r/scared-of-the-dark/): For someone still awake. Share https://itsureal.com/r/scared-of-the-dark/?via=light
