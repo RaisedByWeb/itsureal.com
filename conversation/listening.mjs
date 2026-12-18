@@ -5,12 +5,11 @@ export async function listeningAnswer(text, track, catalog) {
   const time = /(?:^|[^\d])(\d{1,2}):([0-5]\d)(?:\.(\d{1,3}))?(?!\d)/.exec(text);
   if (closing && !time) {
     const last = catalog.at(-1);
-    return {reply:hebrew ? "אני סוגר את האלבום עם " + last.title + ". " + last.note_he :
-      "I close the album with “" + last.title + "”. " + last.listening_note, source:last.index};
+    return {reply: "I close the album with “" + last.title + "”. " + last.listening_note, source:last.index};
   }
   if (!time && track?.interview && /(?:the story behind|the story of (?:this|the) song|הסיפור (?:שמאחורי|מאחורי|של השיר))/i.test(text)) {
     const story = track.interview;
-    return {reply: hebrew ? story.he : story.en, source: hebrew ? story.page_he : story.page};
+    return {reply: story.en, source: story.page};
   }
   if (!time) return null;
   if (!track) return {reply:hebrew ? "באיזה שיר להקשיב לרגע הזה?" : "Which song should I look up at that time?"};
@@ -31,7 +30,7 @@ export async function listeningAnswer(text, track, catalog) {
   if (pitched) details.push(hebrew ? "הניתוח מזהה רכיב אפשרי בגובה "+pitched.pitch+"." : "The analysis picks up a possible "+pitched.pitch+" pitch component.");
   const stamp=time[1]+":"+time[2];
   const note=track.artist_note;
-  const artistReading=note && note.start_ms<=at && at<note.end_ms ? note[hebrew ? "he" : "en"] : "";
+  const artistReading=note && note.start_ms<=at && at<note.end_ms ? note.en : "";
   const intro=hebrew ? "ב־"+stamp+" בתוך "+track.title+", אפשר לפתוח את חמש השניות סביב הרגע שבחרת." : "At "+stamp+" in “"+track.title+"”, here’s the five-second listening file for that moment.";
   return {reply:[artistReading,intro,...details].filter(Boolean).join(" "),source};
 }

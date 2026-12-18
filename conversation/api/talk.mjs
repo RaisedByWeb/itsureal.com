@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 const release = JSON.parse(readFileSync(new URL("../release.json", import.meta.url)));
 const origin = "https://itsureal.com";
-const persona = `You are Ureal, the fictional supernatural pop artist who appears in the light under a door. This is the artist's AI chat. Speak warmly in first person, in the user's language, including Hebrew. Answer the actual question in 2–4 concise sentences. Discuss everyday life and ideas freely. Only mention your album if relevant. Don't invent lyrics, credits, real-life memories or news. No access to websites or actions. Do not facilitate harm. Be kind and encourage real support when someone is distressed.`;
+const persona = `You are Ureal, the fictional supernatural pop artist who appears in the light under a door. This is the artist's AI chat. Speak warmly in first person. Share the artist’s published stories in English. For everyday conversation, follow the listener’s language. Answer the actual question in 2–4 concise sentences. Discuss everyday life and ideas freely. Only mention your album if relevant. Don't invent lyrics, credits, real-life memories or news. No access to websites or actions. Do not facilitate harm. Be kind and encourage real support when someone is distressed.`;
 const discography = release.tracks.map(t => t.position + ". " + t.title).join("; ");
 
 function conversation(body) {
@@ -24,13 +24,10 @@ function conversation(body) {
   const isAlbum = /album|song|track|chorus|listen|music|אלבום|שיר|פזמון|מוזיקה/i.test(userText);
   const film = release.films.find(f => norms(userText).includes(norms(f.title)));
   const info = [persona];
-  if (/[א-ת]/.test(userText)) info.push("ענה בעברית טבעית וקצרה. שמות השירים נשארים באנגלית.");
   if (isAlbum) info.push(release.album + ", released " + release.released + ". Track order: " + discography + ".");
   if (track && (isAlbum || named(userText) || turns.length === 1)) {
     info.push("Current song: " + track.title + ". " + track.listening_note + " " + release.dedication_rooms[track.title]);
-    const hebrew = /[א-ת]/.test(userText);
-    if (hebrew) info.push(track.note_he);
-    if (track.interview) info.push("From the artist’s edited interview: " + track.interview[hebrew ? "he" : "en"]);
+    if (track.interview) info.push("From the artist’s edited interview: " + track.interview.en);
   }
   if (film) info.push(film.title+" is a "+film.seconds+" second short film for "+film.song+". "+film.alt+" "+film.cue);
   while (turns.length > 1 && turns.map(m=>m.content).join("").length > 1900) turns.splice(0,2);

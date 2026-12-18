@@ -611,10 +611,7 @@ h2 {
   max-inline-size: 65ch;
   line-height: 1.75;
 }
-.liner-notes[dir="rtl"] { text-align: start; }
-.liner-notes[dir="rtl"] h1 { letter-spacing: normal; }
 .liner-notes .notes-byline, .liner-notes .notes-listen { font-size: .95rem; }
-.notes-byline a { margin-inline-start: .6em; }
 .notes-index ol { padding-inline-start: 1.6rem; }
 .liner-notes section { scroll-margin-top: 6rem; }
 .artist-memory { padding-block: 2rem; }
