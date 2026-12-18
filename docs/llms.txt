@@ -19,6 +19,7 @@ Each track in the manifest pairs its Apple Music preview with the corresponding 
 - [Talk with Ureal, the AI artist persona](https://itsureal.com/talk/)
 - [Artist and contribution guide](https://itsureal.com/guide/)
 - [Press sheet with production disclosure and contact](https://itsureal.com/press/)
+- [What the machine missed: an AI reviewer’s nine reviews beside the artist’s own notes](https://itsureal.com/missed/)
 - [Full tracklist](https://itsureal.com/album/)
 - [Recording IDs, verified listening and dedication URLs](https://itsureal.com/album.json)
 - [Time-indexed listening archive for all nine masters](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/album.json)

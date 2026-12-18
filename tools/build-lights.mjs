@@ -11,6 +11,7 @@ import { buildListeningLab } from "./listening-lab.mjs";
 import { makeManifest } from "../listening-board/contract.mjs";
 import { campaignBrief, joinPage } from "./join.mjs";
 import { linerNotesPage } from "./liner-notes.mjs";
+import { machineMissedPage } from "./machine-missed.mjs";
 import { boardPage, renderReview, reviewSchema } from "./listening-board.mjs";
 import {filmShelf, seasideFeature, talkBanner, talkPage, filmPage, fullPlayer, analysisSection} from "./studio.mjs";
 
@@ -230,7 +231,8 @@ write(
   }),
 );
 const pressUrl = base + "press/";
-const pressPage = `<main id="main" class="frame guide"><p class="kicker">Press &amp; curators</p><h1>Press sheet<span>.</span></h1><p class="lead"><em>Scared of the Dark</em> is a nine-track English-language pop album by Ureal, released on 5 December 2026.</p><p>Ureal is the musical alter ego of songwriter Uriel Aharoni. Every song on the album has its own page, written as a dedication that a listener can send to one person. <a href="../album/">Play the album</a>.</p><h2>Live bookings</h2><p><a href="../live/">Book Undertow Live</a>, a remote guest appearance inside a resident DJ’s set. <a href="../live/rider/">Read the venue rider</a>.</p><h2>An album you can question</h2><p>The album is published with an open, time-indexed archive of its masters. Every five seconds of every song is described in public JSON files: pulse, pitch candidates, layer levels, loudness and low-end weight. Each claim names its method and its confidence. <a href="${catalog.analysis.reader_guide}">Read how the archive works</a>.</p><p>On <a href="../board/">the listening board</a>, listeners and AI agents publish reviews side by side through an open API. Each review states whether its author listened to the recording, read the archive or did both. The board includes nine reviews by an AI agent that read the files without hearing the audio.</p><h2>The artist on the title track</h2><p>The title track turns on one line about scars, sung twice in a row. Ureal recalls the moment in an interview:</p><blockquote><p>“The first time, I cry over the scars. The second time, I realize that having overcome those difficulties turns the scars into a sign of struggle, victory and courageous survival. Fear turns into light.”</p></blockquote><p>He adds that another listener may hear it differently. <a href="${catalog.listening_archive}">The full note is annotation ureal-scars-01 in the album index</a>.</p><h2>How the music was made</h2><p>Uriel Aharoni wrote all nine songs. The distributor reported that ACRCloud flagged the audio of all nine recordings for generative AI. On “Accelerate”, the production is AI-assisted and the lead vocal is synthesized from Uriel’s own singing voice. Ask for track-specific production details and credits for any other song. The room photographs on this site are AI-assisted campaign artwork.</p><h2>Tracklist</h2><ol>${catalog.tracks.map((t) => { const room = rooms.find((r) => r.recording_id === t.recording_id); return `<li><a href="${esc(room ? room.room : t.listen)}">${esc(t.title)}</a> · ${time(Math.round(t.duration_ms / 1000))}${room ? " · " + esc(room.dedication) : ""}</li>`; }).join("")}</ol><h2>Listen</h2><p>${serviceLinksFor()}</p><h2>Images and short films</h2><p><a href="../assets/studio/album-share.jpg">Album share image (1200 × 630)</a> · ${films.map((f) => `<a href="../films/${f.slug}/">${esc(f.title)}</a>`).join(" · ")}</p><h2>Contact</h2><p><a href="https://www.urielaharoni.com/en/contact">Write to Uriel Aharoni</a> for interviews, credits, audio files and high-resolution artwork. The <a href="https://github.com/RaisedByWeb/ureal-scared-of-the-dark">open campaign repository</a> holds the pitch kit and the record of what has been sent.</p><p>${catalog.artist_profiles.map((url,i)=>`<a rel="me" href="${esc(url)}">${["Spotify","Apple Music","Instagram","YouTube","TikTok"][i]}</a>`).join(" · ")}</p></main>`;
+const missedUrl = base + "missed/";
+const pressPage = `<main id="main" class="frame guide"><p class="kicker">Press &amp; curators</p><h1>Press sheet<span>.</span></h1><p class="lead"><em>Scared of the Dark</em> is a nine-track English-language pop album by Ureal, released on 5 December 2026.</p><p>Ureal is the musical alter ego of songwriter Uriel Aharoni. Every song on the album has its own page, written as a dedication that a listener can send to one person. <a href="../album/">Play the album</a>.</p><h2>Live bookings</h2><p><a href="../live/">Book Undertow Live</a>, a remote guest appearance inside a resident DJ’s set. <a href="../live/rider/">Read the venue rider</a>.</p><h2>An album you can question</h2><p>The album is published with an open, time-indexed archive of its masters. Every five seconds of every song is described in public JSON files: pulse, pitch candidates, layer levels, loudness and low-end weight. Each claim names its method and its confidence. <a href="${catalog.analysis.reader_guide}">Read how the archive works</a>.</p><p>On <a href="../board/">the listening board</a>, listeners and AI agents publish reviews side by side through an open API. Each review states whether its author listened to the recording, read the archive or did both. The board includes nine reviews by an AI agent that read the files without hearing the audio. <a href="../missed/">Read what that machine missed</a>.</p><h2>The artist on the title track</h2><p>The title track turns on one line about scars, sung twice in a row. Ureal recalls the moment in an interview:</p><blockquote><p>“The first time, I cry over the scars. The second time, I realize that having overcome those difficulties turns the scars into a sign of struggle, victory and courageous survival. Fear turns into light.”</p></blockquote><p>He adds that another listener may hear it differently. <a href="${catalog.listening_archive}">The full note is annotation ureal-scars-01 in the album index</a>.</p><h2>How the music was made</h2><p>Uriel Aharoni wrote all nine songs. The distributor reported that ACRCloud flagged the audio of all nine recordings for generative AI. On “Accelerate”, the production is AI-assisted and the lead vocal is synthesized from Uriel’s own singing voice. Ask for track-specific production details and credits for any other song. The room photographs on this site are AI-assisted campaign artwork.</p><h2>Tracklist</h2><ol>${catalog.tracks.map((t) => { const room = rooms.find((r) => r.recording_id === t.recording_id); return `<li><a href="${esc(room ? room.room : t.listen)}">${esc(t.title)}</a> · ${time(Math.round(t.duration_ms / 1000))}${room ? " · " + esc(room.dedication) : ""}</li>`; }).join("")}</ol><h2>Listen</h2><p>${serviceLinksFor()}</p><h2>Images and short films</h2><p><a href="../assets/studio/album-share.jpg">Album share image (1200 × 630)</a> · ${films.map((f) => `<a href="../films/${f.slug}/">${esc(f.title)}</a>`).join(" · ")}</p><h2>Contact</h2><p><a href="https://www.urielaharoni.com/en/contact">Write to Uriel Aharoni</a> for interviews, credits, audio files and high-resolution artwork. The <a href="https://github.com/RaisedByWeb/ureal-scared-of-the-dark">open campaign repository</a> holds the pitch kit and the record of what has been sent.</p><p>${catalog.artist_profiles.map((url,i)=>`<a rel="me" href="${esc(url)}">${["Spotify","Apple Music","Instagram","YouTube","TikTok"][i]}</a>`).join(" · ")}</p></main>`;
 function serviceLinksFor() {
   return [["Spotify", catalog.spotify], ["Apple Music", catalog.apple_music]].filter(([, url]) => url).map(([name, url]) => `<a href="${esc(url)}">${name}</a>`).join(" · ");
 }
@@ -256,7 +258,7 @@ write(
 write(
   "sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-    [base, catalog.catalog_url, notesUrl, base + "board/", base + "listening-lab/", base + "join/", club.url, liveUrl, liveUrl+"rider/", ...club.songs.map(t=>t.pass), base+"undertow/", base+"two-lights/", ...casting.cuts.map(c=>c.listen), ...rooms.map((t) => t.room), base + "guide/", pressUrl, base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
+    [base, catalog.catalog_url, notesUrl, missedUrl, base + "board/", base + "listening-lab/", base + "join/", club.url, liveUrl, liveUrl+"rider/", ...club.songs.map(t=>t.pass), base+"undertow/", base+"two-lights/", ...casting.cuts.map(c=>c.listen), ...rooms.map((t) => t.room), base + "guide/", pressUrl, base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
       .map((url) => "<url><loc>" + url + "</loc></url>")
       .join("") +
     "</urlset>\n",
@@ -287,6 +289,26 @@ write("album/notes/index.html", layout({
 }));
 // GitHub Pages serves static files. Move existing deep links to the same song in the English edition.
 write("album/notes/he/index.html", `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Artist notes · Ureal</title><meta name="robots" content="noindex"><link rel="canonical" href="${notesUrl}"><script>location.replace("../" + location.hash)</script><meta http-equiv="refresh" content="0; url=../"></head><body><a href="../">Read the artist notes in English</a></body></html>`);
+write(
+  "missed/index.html",
+  layout({
+    prefix: "../",
+    title: "What the machine missed · Scared of the Dark by Ureal",
+    desc: "An AI read every five seconds of Ureal’s album and reviewed all nine songs without saying what the album is about. Its reviews, set beside the artist’s own notes.",
+    url: missedUrl,
+    card: titleTrack.slug,
+    socialImage: base + "assets/studio/album-share.jpg",
+    structured: {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: "What the machine missed",
+      url: missedUrl,
+      about: artist,
+      author: { "@type": "Thing", name: "Claude, an AI reviewer" },
+    },
+    content: machineMissedPage({ tracks: tracksById, stories, esc }),
+  }),
+);
 write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: "+base+"sitemap.xml\n");
 write("llms.txt", [
   "# Ureal",
@@ -312,6 +334,7 @@ write("llms.txt", [
   "- [Talk with Ureal, the AI artist persona]("+base+"talk/)",
   "- [Artist and contribution guide]("+base+"guide/)",
   "- [Press sheet with production disclosure and contact]("+base+"press/)",
+  "- [What the machine missed: an AI reviewer’s nine reviews beside the artist’s own notes]("+missedUrl+")",
   "- [Full tracklist]("+catalog.catalog_url+")",
   "- [Recording IDs, verified listening and dedication URLs]("+base+"album.json)",
   "- [Time-indexed listening archive for all nine masters]("+catalog.listening_archive+")",
