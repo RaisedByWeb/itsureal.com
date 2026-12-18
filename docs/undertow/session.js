@@ -1,4 +1,4 @@
-const endpoint = "https://ureal-afterhours.vercel.app/api/afterhours";
+const endpoint = "https://ureal-listening-board.vercel.app/api/afterhours";
 const fallback = new Map();
 export function visitor(key,storage) {
   try {
