@@ -1,5 +1,4 @@
 import qrCode from "./vendor/qrcode.mjs";
-const scenes = {"fight":"in-your-shade","accelerate":"surface-cover","scared-of-the-dark":"playback-cover"};
 
 function wrap(ctx, value, maxWidth) {
   const rows = [];
@@ -22,13 +21,14 @@ function wrap(ctx, value, maxWidth) {
 
 export async function makeStory({note,title,url,slug}) {
   const img=new Image();
-  img.src=new URL("./assets/studio/"+scenes[slug]+".webp",import.meta.url);
+  img.src=new URL("./assets/"+slug+".webp",import.meta.url);
   await img.decode();
   const canvas=document.createElement("canvas");
   canvas.width=1080;canvas.height=1920;
   const ctx=canvas.getContext("2d");
   ctx.fillStyle="#170f10";ctx.fillRect(0,0,1080,1920);
-  ctx.drawImage(img,0,0,1080,1080);
+  const crop=Math.min(img.naturalWidth,img.naturalHeight);
+  ctx.drawImage(img,(img.naturalWidth-crop)/2,(img.naturalHeight-crop)/2,crop,crop,0,0,1080,1080);
   const gradient=ctx.createLinearGradient(0,750,0,1082);
   gradient.addColorStop(0,"transparent");gradient.addColorStop(1,"#170f10");
   ctx.fillStyle=gradient;ctx.fillRect(0,750,1080,332);

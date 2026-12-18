@@ -24,7 +24,7 @@ fetch("../album.json").then(r => r.json()).then(album => {
   if (paired) room.value = paired.slug;
 }).catch(() => {});
 
-function append(role, text) {
+function append(role, text, source) {
   const bubble = document.createElement("div");
   bubble.className = "bubble " + (role === "user" ? "from-you" : "from-ureal");
   const who = document.createElement("small");
@@ -38,6 +38,15 @@ function append(role, text) {
     share.className = "text-link";
     share.textContent = "Make a dedication ↗";
     share.onclick = () => { quote.value = Array.from(text).slice(0,150).join(""); dialog.showModal(); };
+    if (typeof source === "string" && /^https:\/\/raisedbyweb\.github\.io\/ureal-scared-of-the-dark\/ai\/tracks\/apple-\d+\/(?:index|\d{6})\.json$/.test(source)) {
+      const evidence = document.createElement("a");
+      evidence.className = "chat-source";
+      evidence.href = source;
+      evidence.target = "_blank";
+      evidence.rel = "noopener noreferrer";
+      evidence.textContent = "Listening data ↗";
+      bubble.append(evidence);
+    }
     bubble.append(share);
   }
   log.append(bubble);
@@ -69,11 +78,11 @@ async function send(text) {
       signal:controller.signal
     });
     if (!response.ok) throw new Error(response.status === 429 ? "The line is busy. Give it a moment and send again." : "The connection dropped. Your message is ready to send again.");
-    const {reply} = await response.json();
+    const {reply,source} = await response.json();
     if (typeof reply !== "string" || !reply.trim()) throw new Error("No reply came through. Try again.");
     if (generation !== turn) return;
     history = [...history.slice(-6),user,{role:"assistant",content:reply}];
-    append("assistant",reply);
+    append("assistant",reply,source);
     status.textContent = "";
   } catch (error) {
     if (generation !== turn) return;

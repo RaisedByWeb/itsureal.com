@@ -60,3 +60,40 @@ if (audio) {
 if (document.querySelector("[data-share-url]")) {
   import("./dedication.js");
 }
+
+const modal = document.querySelector("#full-player");
+if (modal && typeof modal.showModal === "function") {
+  const iframe = modal.querySelector("iframe");
+  document.addEventListener("click", event => {
+    const trigger = event.target.closest("[data-youtube]");
+    if (!trigger || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (audio) audio.pause();
+    const params = new URLSearchParams({autoplay:"1", playsinline:"1", rel:"0"});
+    if (trigger.dataset.list) params.set("list", trigger.dataset.list);
+    modal.querySelector("h2").textContent = trigger.dataset.playerTitle;
+    modal.querySelector(".watch-direct").href = trigger.href;
+    iframe.title = trigger.dataset.playerTitle;
+    iframe.src = "https://www.youtube-nocookie.com/embed/"+trigger.dataset.youtube+"?"+params;
+    modal.showModal();
+  });
+  modal.addEventListener("close", () => iframe.removeAttribute("src"));
+}
+
+const momentForm = document.querySelector(".moment-form");
+if (momentForm) {
+  momentForm.hidden = false;
+  momentForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const input = momentForm.querySelector("input");
+    const match = /^(\d{1,3}):([0-5]\d)(?:\.(\d{1,3}))?$/.exec(input.value.trim());
+    const at = match ? (Number(match[1])*60+Number(match[2]))*1000 + Number((match[3] || "").padEnd(3,"0")) : NaN;
+    if (!Number.isFinite(at) || at >= Number(momentForm.dataset.duration)) {
+      momentForm.querySelector("output").textContent = "Enter a time within the recording, for example 0:15.";
+      input.focus();
+      return;
+    }
+    const key = String(Math.floor(at/5000)*5000).padStart(6,"0");
+    location.assign(new URL(key+".json",momentForm.dataset.index));
+  });
+}

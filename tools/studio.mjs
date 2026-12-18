@@ -16,3 +16,19 @@ export function filmPage(f,track,base,esc) {
   const url=base+"films/"+f.slug+"/";
   return `<main id="main" class="frame film-page"><video controls playsinline preload="none" aria-label="${esc(f.alt)}" poster="../../assets/studio/${f.slug}-poster.webp" src="../../assets/studio/${f.slug}.mp4" width="1080" height="1920"></video><div><a class="text-link" href="../../#films">← All films</a><p class="kicker">Ureal visual studio · ${f.seconds}s · Silent film</p><h1>${esc(f.title)}<span>.</span></h1><p class="film-caption">${esc(f.caption)}</p><p><a class="text-link" href="${esc(track.listen)}">Listen to ${esc(f.song)} ↗</a></p><div class="actions"><a class="pill" download="${f.slug}-ureal.mp4" href="../../assets/studio/${f.slug}.mp4">Save 1080p reel ↓</a><a class="outline" href="https://wa.me/?text=${encodeURIComponent(f.caption+" "+url)}">WhatsApp ↗</a><button class="outline" data-share-film hidden>Share film ↗</button></div><p role="status" class="status"></p><details class="film-cue"><summary>Sync it to the song</summary><p>In your social app’s sound library, select “${esc(f.song)}” by Ureal. ${esc(f.cue)}</p></details><a class="text-link" href="../../talk/?track=${track.position}">Talk to Ureal about this track ↗</a></div></main><script type="module" src="../../film.js"></script>`;
 }
+
+export function fullPlayer(track, playlist = "") {
+  const video = new URL(track.youtube).searchParams.get("v");
+  const list = playlist ? new URL(playlist).searchParams.get("list") : "";
+  const url = new URL(track.youtube);
+  if (list) url.searchParams.set("list", list);
+  const label = list ? "Play the album" : "Play full song";
+  const title = list ? "Scared of the Dark · Full album" : track.title + " · Ureal";
+  return `<a class="full-play" data-youtube="${video}" data-list="${list}" data-player-title="${title}" href="${url.href.replaceAll("&","&amp;")}">▶ &nbsp;${label}</a>`;
+}
+
+export function analysisSection(track, resources) {
+  const {index, example_ms, example_url} = track.analysis;
+  const stamp = ms => Math.floor(ms/60000) + ":" + String(Math.floor(ms/1000)%60).padStart(2,"0");
+  return `<section id="analysis" class="frame analysis-panel"><div><p class="kicker">For listeners &amp; AI agents · ${track.recording_id}</p><h2>Inside the recording<span>.</span></h2><p>Explore the pitch, rhythm, texture and listening notes in any five seconds of “${track.title}”. The archive links observations to methods and confidence levels.</p><div class="analysis-links"><a href="${index}" type="application/json">Track analysis (JSON) ↗</a><a href="${resources.reader_guide}">How to read the data ↗</a><a href="${resources.methods}" type="application/json">Methods &amp; confidence ↗</a></div></div><div class="analysis-time"><h3>Look up a moment</h3><p><a href="${example_url}" type="application/json">Explore ${stamp(example_ms)} in the recording ↗</a></p><form class="moment-form" hidden data-index="${index}" data-duration="${track.duration_ms}"><label for="moment">Track time (m:ss)</label><div><input id="moment" value="${stamp(example_ms)}" autocomplete="off" required aria-describedby="moment-status"><button class="outline" type="submit">Open JSON ↗</button></div><output id="moment-status" aria-live="polite"></output></form></div></section>`;
+}

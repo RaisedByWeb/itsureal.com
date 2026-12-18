@@ -17,20 +17,106 @@
   "artwork_credit": "Original AI-assisted campaign artwork for Ureal.",
   "rooms": [
     {
-      "slug": "scared-of-the-dark",
-      "title": "Scared of the Dark",
-      "album_track": 9,
-      "duration_seconds": 157,
-      "dedication": "For someone still awake.",
-      "room_note": "A light for the hours that belong to nobody else.",
-      "apple_music": "https://music.apple.com/us/album/scared-of-the-dark/6843430278?i=6843430288",
-      "spotify": "https://open.spotify.com/track/0J1e6YK6FFqUARXdtH07ao",
-      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c9/e5/d2/c9e5d22a-acdd-5b1f-12a0-54fa4ed0e1a7/mzaf_1168686446661212832.plus.aac.p.m4a",
-      "room": "https://itsureal.com/r/scared-of-the-dark/",
-      "share_url": "https://itsureal.com/r/scared-of-the-dark/?via=light",
-      "story_card": "https://itsureal.com/assets/scared-of-the-dark-story.png",
-      "recording_id": "apple-6843430288",
-      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430288/index.json"
+      "slug": "same-ol-strangers",
+      "title": "Same Ol’ Strangers",
+      "album_track": 1,
+      "duration_seconds": 208,
+      "dedication": "For someone you keep finding in a crowd.",
+      "room_note": "Two strangers, one beat. Send this to the person you always find on the dance floor.",
+      "apple_music": "https://music.apple.com/us/album/same-ol-strangers/6843430278?i=6843430279",
+      "spotify": "https://open.spotify.com/track/6x5K4iirP57iN9S50HGCGs",
+      "youtube": "https://www.youtube.com/watch?v=5RKn8Z79Gok",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6a/11/4c/6a114cf1-0e01-8278-b22c-965d99b52f5a/mzaf_12219164728717831027.plus.aac.p.m4a",
+      "room": "https://itsureal.com/r/same-ol-strangers/",
+      "share_url": "https://itsureal.com/r/same-ol-strangers/?via=light",
+      "story_card": "https://itsureal.com/assets/same-ol-strangers-story.png",
+      "recording_id": "apple-6843430279",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430279/index.json"
+    },
+    {
+      "slug": "imaginary-lover",
+      "title": "Imaginary Lover",
+      "album_track": 2,
+      "duration_seconds": 184,
+      "dedication": "For the crush who lives in your head.",
+      "room_note": "A daydream is easier to keep than a confession. This one can travel.",
+      "apple_music": "https://music.apple.com/us/album/imaginary-lover/6843430278?i=6843430280",
+      "spotify": "https://open.spotify.com/track/3ui5ft8kxIwaKu0H7MJw0k",
+      "youtube": "https://www.youtube.com/watch?v=Xv2wfiJ3K-0",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/29/7f/08/297f08d7-efe3-7d9e-be50-ed73c0addbfe/mzaf_1046702780898349214.plus.aac.p.m4a",
+      "room": "https://itsureal.com/r/imaginary-lover/",
+      "share_url": "https://itsureal.com/r/imaginary-lover/?via=light",
+      "story_card": "https://itsureal.com/assets/imaginary-lover-story.png",
+      "recording_id": "apple-6843430280",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/index.json"
+    },
+    {
+      "slug": "resurrected",
+      "title": "Resurrected",
+      "album_track": 3,
+      "duration_seconds": 202,
+      "dedication": "For someone finding their way back.",
+      "room_note": "A shirt fills with morning light. Maybe today is the day you put it on again.",
+      "apple_music": "https://music.apple.com/us/album/resurrected/6843430278?i=6843430282",
+      "spotify": "https://open.spotify.com/track/0kQVLMvFjfZatz9q9JS2SP",
+      "youtube": "https://www.youtube.com/watch?v=ki-NRt3Lie4",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/36/89/e43689f0-65b4-032b-ab80-b2531f905ff3/mzaf_18415852360623435860.plus.aac.p.m4a",
+      "room": "https://itsureal.com/r/resurrected/",
+      "share_url": "https://itsureal.com/r/resurrected/?via=light",
+      "story_card": "https://itsureal.com/assets/resurrected-story.png",
+      "recording_id": "apple-6843430282",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430282/index.json"
+    },
+    {
+      "slug": "open-up",
+      "title": "Open Up",
+      "album_track": 4,
+      "duration_seconds": 180,
+      "dedication": "For someone you want to let in.",
+      "room_note": "Leave a little room for the answer.",
+      "apple_music": "https://music.apple.com/us/album/open-up/6843430278?i=6843430283",
+      "spotify": "https://open.spotify.com/track/4fo0R5TuDJjVGpmcs291jc",
+      "youtube": "https://www.youtube.com/watch?v=1Dnb4PAnTY8",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/47/53/98/475398ba-efd7-13a1-4c04-2103b8d30f32/mzaf_12786594461308630154.plus.aac.p.m4a",
+      "room": "https://itsureal.com/r/open-up/",
+      "share_url": "https://itsureal.com/r/open-up/?via=light",
+      "story_card": "https://itsureal.com/assets/open-up-story.png",
+      "recording_id": "apple-6843430283",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430283/index.json"
+    },
+    {
+      "slug": "crazy-for-you",
+      "title": "Crazy for You",
+      "album_track": 5,
+      "duration_seconds": 194,
+      "dedication": "For someone you almost said goodbye to.",
+      "room_note": "For the seconds between walking away and turning back.",
+      "apple_music": "https://music.apple.com/us/album/crazy-for-you/6843430278?i=6843430284",
+      "spotify": "https://open.spotify.com/track/5ltw8yh04svO5IDLXE0DUA",
+      "youtube": "https://www.youtube.com/watch?v=9u5Jtyv6490",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/5c/ca/c05cca3e-8199-5dfe-0ba4-4604251c4da7/mzaf_13285157850426742081.plus.aac.p.m4a",
+      "room": "https://itsureal.com/r/crazy-for-you/",
+      "share_url": "https://itsureal.com/r/crazy-for-you/?via=light",
+      "story_card": "https://itsureal.com/assets/crazy-for-you-story.png",
+      "recording_id": "apple-6843430284",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430284/index.json"
+    },
+    {
+      "slug": "drama-queen",
+      "title": "Drama Queen",
+      "album_track": 6,
+      "duration_seconds": 182,
+      "dedication": "For the friend who makes an entrance.",
+      "room_note": "Save them the last bow.",
+      "apple_music": "https://music.apple.com/us/album/drama-queen/6843430278?i=6843430285",
+      "spotify": "https://open.spotify.com/track/5GLmWG3cjBEqKQQW0Tsv1c",
+      "youtube": "https://www.youtube.com/watch?v=5pM72U4C_ME",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/e4/29/b5e429b3-115c-7b21-4335-767cac58a52b/mzaf_10154768637253270404.plus.aac.p.m4a",
+      "room": "https://itsureal.com/r/drama-queen/",
+      "share_url": "https://itsureal.com/r/drama-queen/?via=light",
+      "story_card": "https://itsureal.com/assets/drama-queen-story.png",
+      "recording_id": "apple-6843430285",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430285/index.json"
     },
     {
       "slug": "fight",
@@ -46,7 +132,8 @@
       "share_url": "https://itsureal.com/r/fight/?via=light",
       "story_card": "https://itsureal.com/assets/fight-story.png",
       "recording_id": "apple-6843430286",
-      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430286/index.json"
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430286/index.json",
+      "youtube": "https://www.youtube.com/watch?v=m2p5VaUj3xo"
     },
     {
       "slug": "accelerate",
@@ -62,7 +149,25 @@
       "share_url": "https://itsureal.com/r/accelerate/?via=light",
       "story_card": "https://itsureal.com/assets/accelerate-story.png",
       "recording_id": "apple-6843430287",
-      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430287/index.json"
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430287/index.json",
+      "youtube": "https://www.youtube.com/watch?v=hVEYt_cQilg"
+    },
+    {
+      "slug": "scared-of-the-dark",
+      "title": "Scared of the Dark",
+      "album_track": 9,
+      "duration_seconds": 157,
+      "dedication": "For someone still awake.",
+      "room_note": "A light for the hours that belong to nobody else.",
+      "apple_music": "https://music.apple.com/us/album/scared-of-the-dark/6843430278?i=6843430288",
+      "spotify": "https://open.spotify.com/track/0J1e6YK6FFqUARXdtH07ao",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c9/e5/d2/c9e5d22a-acdd-5b1f-12a0-54fa4ed0e1a7/mzaf_1168686446661212832.plus.aac.p.m4a",
+      "room": "https://itsureal.com/r/scared-of-the-dark/",
+      "share_url": "https://itsureal.com/r/scared-of-the-dark/?via=light",
+      "story_card": "https://itsureal.com/assets/scared-of-the-dark-story.png",
+      "recording_id": "apple-6843430288",
+      "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430288/index.json",
+      "youtube": "https://www.youtube.com/watch?v=YTKjVv0bt5Q"
     }
   ],
   "website": "https://itsureal.com/",
@@ -83,7 +188,16 @@
       "listen": "https://music.apple.com/us/album/same-ol-strangers/6843430278?i=6843430279",
       "isrc": "QTAJD2687944",
       "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430279/index.json",
+      "room": "https://itsureal.com/r/same-ol-strangers/",
       "spotify": "https://open.spotify.com/track/6x5K4iirP57iN9S50HGCGs",
+      "youtube": "https://www.youtube.com/watch?v=5RKn8Z79Gok",
+      "analysis": {
+        "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430279/index.json",
+        "chunk_ms": 5000,
+        "chunk_url_template": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430279/{start_ms:06d}.json",
+        "example_ms": 52000,
+        "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430279/050000.json"
+      },
       "youtube_music": "https://music.youtube.com/watch?v=5RKn8Z79Gok"
     },
     {
@@ -94,7 +208,16 @@
       "listen": "https://music.apple.com/us/album/imaginary-lover/6843430278?i=6843430280",
       "isrc": "QTAJD2687945",
       "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/index.json",
+      "room": "https://itsureal.com/r/imaginary-lover/",
       "spotify": "https://open.spotify.com/track/3ui5ft8kxIwaKu0H7MJw0k",
+      "youtube": "https://www.youtube.com/watch?v=Xv2wfiJ3K-0",
+      "analysis": {
+        "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/index.json",
+        "chunk_ms": 5000,
+        "chunk_url_template": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/{start_ms:06d}.json",
+        "example_ms": 29000,
+        "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/025000.json"
+      },
       "youtube_music": "https://music.youtube.com/watch?v=Xv2wfiJ3K-0"
     },
     {
@@ -105,7 +228,16 @@
       "listen": "https://music.apple.com/us/album/resurrected/6843430278?i=6843430282",
       "isrc": "QTAJD2687946",
       "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430282/index.json",
+      "room": "https://itsureal.com/r/resurrected/",
       "spotify": "https://open.spotify.com/track/0kQVLMvFjfZatz9q9JS2SP",
+      "youtube": "https://www.youtube.com/watch?v=ki-NRt3Lie4",
+      "analysis": {
+        "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430282/index.json",
+        "chunk_ms": 5000,
+        "chunk_url_template": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430282/{start_ms:06d}.json",
+        "example_ms": 29000,
+        "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430282/025000.json"
+      },
       "youtube_music": "https://music.youtube.com/watch?v=ki-NRt3Lie4"
     },
     {
@@ -116,7 +248,16 @@
       "listen": "https://music.apple.com/us/album/open-up/6843430278?i=6843430283",
       "isrc": "QTAJD2687947",
       "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430283/index.json",
+      "room": "https://itsureal.com/r/open-up/",
       "spotify": "https://open.spotify.com/track/4fo0R5TuDJjVGpmcs291jc",
+      "youtube": "https://www.youtube.com/watch?v=1Dnb4PAnTY8",
+      "analysis": {
+        "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430283/index.json",
+        "chunk_ms": 5000,
+        "chunk_url_template": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430283/{start_ms:06d}.json",
+        "example_ms": 46000,
+        "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430283/045000.json"
+      },
       "youtube_music": "https://music.youtube.com/watch?v=1Dnb4PAnTY8"
     },
     {
@@ -127,7 +268,16 @@
       "listen": "https://music.apple.com/us/album/crazy-for-you/6843430278?i=6843430284",
       "isrc": "QTAJD2687948",
       "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430284/index.json",
+      "room": "https://itsureal.com/r/crazy-for-you/",
       "spotify": "https://open.spotify.com/track/5ltw8yh04svO5IDLXE0DUA",
+      "youtube": "https://www.youtube.com/watch?v=9u5Jtyv6490",
+      "analysis": {
+        "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430284/index.json",
+        "chunk_ms": 5000,
+        "chunk_url_template": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430284/{start_ms:06d}.json",
+        "example_ms": 46000,
+        "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430284/045000.json"
+      },
       "youtube_music": "https://music.youtube.com/watch?v=9u5Jtyv6490"
     },
     {
@@ -138,7 +288,16 @@
       "listen": "https://music.apple.com/us/album/drama-queen/6843430278?i=6843430285",
       "isrc": "QTAJD2687949",
       "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430285/index.json",
+      "room": "https://itsureal.com/r/drama-queen/",
       "spotify": "https://open.spotify.com/track/5GLmWG3cjBEqKQQW0Tsv1c",
+      "youtube": "https://www.youtube.com/watch?v=5pM72U4C_ME",
+      "analysis": {
+        "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430285/index.json",
+        "chunk_ms": 5000,
+        "chunk_url_template": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430285/{start_ms:06d}.json",
+        "example_ms": 8000,
+        "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430285/005000.json"
+      },
       "youtube_music": "https://music.youtube.com/watch?v=5pM72U4C_ME"
     },
     {
@@ -149,7 +308,16 @@
       "listen": "https://music.apple.com/us/album/fight/6843430278?i=6843430286",
       "isrc": "QTAJD2687950",
       "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430286/index.json",
+      "room": "https://itsureal.com/r/fight/",
       "spotify": "https://open.spotify.com/track/1abPXWJ3vxjpblnjD7mFmu",
+      "youtube": "https://www.youtube.com/watch?v=m2p5VaUj3xo",
+      "analysis": {
+        "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430286/index.json",
+        "chunk_ms": 5000,
+        "chunk_url_template": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430286/{start_ms:06d}.json",
+        "example_ms": 64000,
+        "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430286/060000.json"
+      },
       "youtube_music": "https://music.youtube.com/watch?v=m2p5VaUj3xo"
     },
     {
@@ -160,7 +328,16 @@
       "listen": "https://music.apple.com/us/album/accelerate/6843430278?i=6843430287",
       "isrc": "QTAJD2687951",
       "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430287/index.json",
+      "room": "https://itsureal.com/r/accelerate/",
       "spotify": "https://open.spotify.com/track/6Ti46siD5lMQ9CWEW9jGKZ",
+      "youtube": "https://www.youtube.com/watch?v=hVEYt_cQilg",
+      "analysis": {
+        "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430287/index.json",
+        "chunk_ms": 5000,
+        "chunk_url_template": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430287/{start_ms:06d}.json",
+        "example_ms": 43000,
+        "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430287/040000.json"
+      },
       "youtube_music": "https://music.youtube.com/watch?v=hVEYt_cQilg"
     },
     {
@@ -171,7 +348,16 @@
       "listen": "https://music.apple.com/us/album/scared-of-the-dark/6843430278?i=6843430288",
       "isrc": "QTAJD2687952",
       "listening_evidence": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430288/index.json",
+      "room": "https://itsureal.com/r/scared-of-the-dark/",
       "spotify": "https://open.spotify.com/track/0J1e6YK6FFqUARXdtH07ao",
+      "youtube": "https://www.youtube.com/watch?v=YTKjVv0bt5Q",
+      "analysis": {
+        "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430288/index.json",
+        "chunk_ms": 5000,
+        "chunk_url_template": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430288/{start_ms:06d}.json",
+        "example_ms": 89000,
+        "example_url": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430288/085000.json"
+      },
       "youtube_music": "https://music.youtube.com/watch?v=YTKjVv0bt5Q"
     }
   ],
@@ -179,5 +365,11 @@
     "https://music.apple.com/us/album/scared-of-the-dark/6843430278",
     "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/album.json"
   ],
-  "listening_archive": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/album.json"
+  "listening_archive": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/album.json",
+  "analysis": {
+    "reader_guide": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/README.md",
+    "relationships": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/relationships.json",
+    "methods": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/methods.json",
+    "reader": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/query.py"
+  }
 }

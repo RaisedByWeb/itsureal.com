@@ -7,60 +7,116 @@
       "position": 1,
       "title": "Same Ol’ Strangers",
       "duration": "3:28",
-      "listening_note": "A private word for solitude becomes something you can chant together over a steady beat."
+      "listening_note": "A private word for solitude becomes something you can chant together over a steady beat.",
+      "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430279/index.json",
+      "duration_ms": 207600,
+      "note_he": "המילה שמתארת בדידות הופכת לפזמון שאפשר לשיר ביחד עם הקצב."
     },
     {
       "position": 2,
       "title": "Imaginary Lover",
       "duration": "3:04",
-      "listening_note": "Describing an ideal partner turns into addressing him. Listen around 0:30 for the first appearance of the title."
+      "listening_note": "Describing an ideal partner turns into addressing him. Listen around 0:30 for the first appearance of the title.",
+      "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/index.json",
+      "duration_ms": 183960,
+      "note_he": "בסביבות 0:30 התיאור של מאהב דמיוני הופך לפנייה ישירה אליו."
     },
     {
       "position": 3,
       "title": "Resurrected",
       "duration": "3:22",
-      "listening_note": "The conditional refrain keeps testing whether someone is present. The pulse can feel like a slow 65 or a double-time 130 BPM."
+      "listening_note": "The conditional refrain keeps testing whether someone is present. The pulse can feel like a slow 65 or a double-time 130 BPM.",
+      "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430282/index.json",
+      "duration_ms": 202400,
+      "note_he": "בפזמון נשאר הספק אם האדם השני עדיין שם. אפשר לספור את הדופק לאט או בקצב כפול."
     },
     {
       "position": 4,
       "title": "Open Up",
-      "duration": "2:00",
-      "listening_note": "An appeal to open up becomes a series of instructions as the refrain returns."
+      "duration": "3:00",
+      "listening_note": "An appeal to open up becomes a series of instructions as the refrain returns.",
+      "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430283/index.json",
+      "duration_ms": 179560,
+      "note_he": "כדאי להקשיב לרגע שבו הבקשה להיפתח הופכת לסדרה של הוראות."
     },
     {
       "position": 5,
       "title": "Crazy for You",
       "duration": "3:14",
-      "listening_note": "A goodbye sits next to a declaration of attraction. The image of a broken heart breaks into smaller repeated pieces."
+      "listening_note": "A goodbye sits next to a declaration of attraction. The image of a broken heart breaks into smaller repeated pieces.",
+      "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430284/index.json",
+      "duration_ms": 194320,
+      "note_he": "לצד הפרידה עדיין שומעים משיכה. הדימוי של לב שבור מתפרק לחזרות קצרות."
     },
     {
       "position": 6,
       "title": "Drama Queen",
       "duration": "3:02",
-      "listening_note": "The title accusation comes before the story of last night’s fight, a sequence that comes back later."
+      "listening_note": "The title accusation comes before the story of last night’s fight, a sequence that comes back later.",
+      "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430285/index.json",
+      "duration_ms": 182000,
+      "note_he": "קודם מגיעה ההאשמה שבשם השיר, ורק אחר כך מתגלה מה קרה בריב בלילה הקודם."
     },
     {
       "position": 7,
       "title": "Fight",
       "duration": "3:28",
-      "listening_note": "The broad appeal in the refrain sits beside the intimate image of brushing someone’s hair at night."
+      "listening_note": "The broad appeal in the refrain sits beside the intimate image of brushing someone’s hair at night.",
+      "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430286/index.json",
+      "duration_ms": 208000,
+      "note_he": "בסביבות 1:04 יש מחווה קטנה ליד המיטה. בגללה הקריאה הגדולה להילחם נשמעת אישית יותר."
     },
     {
       "position": 8,
       "title": "Accelerate",
       "duration": "2:53",
-      "listening_note": "The opening plays with groove and beat. Movement becomes a way of talking about love and life, over a steady pulse near 130 BPM."
+      "listening_note": "The opening plays with groove and beat. Movement becomes a way of talking about love and life, over a steady pulse near 130 BPM.",
+      "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430287/index.json",
+      "duration_ms": 173200,
+      "note_he": "המילים יוצרות תחושה של האצה גם כשהדופק עצמו נשאר יציב."
     },
     {
       "position": 9,
       "title": "Scared of the Dark",
       "duration": "2:37",
-      "listening_note": "The returning words ride a heavier low end. The scars can sound like pain on one pass and evidence of survival on the next."
+      "listening_note": "The returning words ride a heavier low end. The scars can sound like pain on one pass and evidence of survival on the next.",
+      "index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430288/index.json",
+      "duration_ms": 157480,
+      "note_he": "כשהמילים חוזרות, הבס מקבל יותר משקל. בפעם הראשונה הצלקות יכולות להישמע כמו כאב, ובפעם השנייה כמו סימן ששרדנו."
     }
   ],
   "dedication_rooms": {
-    "Scared of the Dark": "For someone still awake.",
+    "Same Ol’ Strangers": "For someone you keep finding in a crowd.",
+    "Imaginary Lover": "For the crush who lives in your head.",
+    "Resurrected": "For someone finding their way back.",
+    "Open Up": "For someone you want to let in.",
+    "Crazy for You": "For someone you almost said goodbye to.",
+    "Drama Queen": "For the friend who makes an entrance.",
     "Fight": "For someone who needs courage.",
-    "Accelerate": "For someone ready to move."
-  }
+    "Accelerate": "For someone ready to move.",
+    "Scared of the Dark": "For someone still awake."
+  },
+  "films": [
+    {
+      "title": "Playback",
+      "song": "Scared of the Dark",
+      "seconds": 10,
+      "alt": "Ureal and his partner exchange a look over a red record, intercut with a turntable needle.",
+      "cue": "Use the album passage from 1:25.20 to 1:35.20. The two men smile at 0:04.50, just as the line repeats."
+    },
+    {
+      "title": "Surface Tension",
+      "song": "Open Up",
+      "seconds": 9,
+      "alt": "A red reflection breaks into ripples on black water. The two men laugh at the surface.",
+      "cue": "Use 1:03.74 to 1:12.74. Match the bass entrance to the drop touching the reflection at 0:03.75."
+    },
+    {
+      "title": "Cross the Line",
+      "song": "Accelerate",
+      "seconds": 11,
+      "alt": "Black loafers cross a red light on a club floor, intercut with Ureal turning toward his dance partner.",
+      "cue": "Use 0:43.27 to 0:54.27. Line up the vocal turn with the two dancers turning together at 0:05.00."
+    }
+  ]
 }

@@ -10,12 +10,30 @@
 - [Time-indexed listening archive for all nine masters](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/album.json)
 - [How to look up any five seconds](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/README.md)
 
+## Recording analysis
+Every song page exposes its JSON index in the HTML head. Find the exact five-second file using chunk_url_template in the catalog. Use method IDs to interpret confidence.
+- [Same Ol’ Strangers song page](https://itsureal.com/r/same-ol-strangers/#analysis) · [Recording index](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430279/index.json) · [Example interval](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430279/050000.json)
+- [Imaginary Lover song page](https://itsureal.com/r/imaginary-lover/#analysis) · [Recording index](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/index.json) · [Example interval](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/025000.json)
+- [Resurrected song page](https://itsureal.com/r/resurrected/#analysis) · [Recording index](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430282/index.json) · [Example interval](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430282/025000.json)
+- [Open Up song page](https://itsureal.com/r/open-up/#analysis) · [Recording index](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430283/index.json) · [Example interval](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430283/045000.json)
+- [Crazy for You song page](https://itsureal.com/r/crazy-for-you/#analysis) · [Recording index](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430284/index.json) · [Example interval](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430284/045000.json)
+- [Drama Queen song page](https://itsureal.com/r/drama-queen/#analysis) · [Recording index](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430285/index.json) · [Example interval](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430285/005000.json)
+- [Fight song page](https://itsureal.com/r/fight/#analysis) · [Recording index](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430286/index.json) · [Example interval](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430286/060000.json)
+- [Accelerate song page](https://itsureal.com/r/accelerate/#analysis) · [Recording index](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430287/index.json) · [Example interval](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430287/040000.json)
+- [Scared of the Dark song page](https://itsureal.com/r/scared-of-the-dark/#analysis) · [Recording index](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430288/index.json) · [Example interval](https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430288/085000.json)
+
 ## Short films
 - [Playback](https://itsureal.com/films/playback/) · Scared of the Dark · 10 seconds. Includes vertical film and sync cue.
 - [Surface Tension](https://itsureal.com/films/surface-tension/) · Open Up · 9 seconds. Includes vertical film and sync cue.
 - [Cross the Line](https://itsureal.com/films/cross-the-line/) · Accelerate · 11 seconds. Includes vertical film and sync cue.
 
 ## Leave a light
-- [Scared of the Dark](https://itsureal.com/r/scared-of-the-dark/): For someone still awake. Share https://itsureal.com/r/scared-of-the-dark/?via=light
+- [Same Ol’ Strangers](https://itsureal.com/r/same-ol-strangers/): For someone you keep finding in a crowd. Share https://itsureal.com/r/same-ol-strangers/?via=light
+- [Imaginary Lover](https://itsureal.com/r/imaginary-lover/): For the crush who lives in your head. Share https://itsureal.com/r/imaginary-lover/?via=light
+- [Resurrected](https://itsureal.com/r/resurrected/): For someone finding their way back. Share https://itsureal.com/r/resurrected/?via=light
+- [Open Up](https://itsureal.com/r/open-up/): For someone you want to let in. Share https://itsureal.com/r/open-up/?via=light
+- [Crazy for You](https://itsureal.com/r/crazy-for-you/): For someone you almost said goodbye to. Share https://itsureal.com/r/crazy-for-you/?via=light
+- [Drama Queen](https://itsureal.com/r/drama-queen/): For the friend who makes an entrance. Share https://itsureal.com/r/drama-queen/?via=light
 - [Fight](https://itsureal.com/r/fight/): For someone who needs courage. Share https://itsureal.com/r/fight/?via=light
 - [Accelerate](https://itsureal.com/r/accelerate/): For someone ready to move. Share https://itsureal.com/r/accelerate/?via=light
+- [Scared of the Dark](https://itsureal.com/r/scared-of-the-dark/): For someone still awake. Share https://itsureal.com/r/scared-of-the-dark/?via=light
