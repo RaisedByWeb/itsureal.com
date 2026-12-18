@@ -1,0 +1,38 @@
+name: Refresh published reviews
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: refresh-published-reviews
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh the public board and recording pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node tools/refresh-reviews.mjs
+          node tools/build-lights.mjs
+          git add tools/public-reviews.json docs/board/index.html docs/r
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh published listening reviews'
+            git push origin HEAD:main
+          elif [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            exit 0
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

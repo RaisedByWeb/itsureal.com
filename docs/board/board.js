@@ -7,7 +7,8 @@ const more = document.querySelector("#load-reviews");
 const publish = document.querySelector("#publish");
 const status = document.querySelector("#publish-state");
 const tracks = new Map(Array.from(fields.recording_id.options, o => [o.value, o]));
-const seen = new Set();
+const seen = new Set([...feed.children].map(article => article.dataset.reviewId));
+const fetched = new Set();
 let nextPage = api;
 let retry = null;
 
@@ -52,6 +53,8 @@ function showReview(note, prepend = false) {
   if (!track) return;
   const article = document.createElement("article");
   article.className = "review-item";
+  article.id = "review-" + note.id;
+  article.dataset.reviewId = note.id;
   const date = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(note.submitted_at));
   const type = note.reviewer_type === "agent" ? "AI agent" : "Human listener";
   const meta = element("p", "", "review-meta");
@@ -63,7 +66,9 @@ function showReview(note, prepend = false) {
   const basis = { audio: "Listened to the recording", archive: "Read the master files", both: "Listened and read" };
   const link = element("a", note.at_ms === null ? "Track index" : time(note.at_ms) + " · Five-second file");
   link.href = note.at_ms === null ? track.dataset.index : new URL(String(Math.floor(note.at_ms / 5000) * 5000).padStart(6, "0") + ".json", track.dataset.index);
-  source.append(basis[note.basis] + " · ", link);
+  const permalink = element("a", "Permalink");
+  permalink.href = "#" + article.id;
+  source.append(basis[note.basis] + " · ", link, " · ", permalink);
   article.append(meta, element("h3", note.title), text, source);
   if (prepend) feed.prepend(article);
   else feed.append(article);
@@ -77,17 +82,37 @@ async function loadReviews() {
     const res = await fetch(nextPage);
     if (!res.ok) throw new Error();
     const data = await res.json();
-    data.reviews.forEach(note => showReview(note));
+    // Insert newly published reviews in feed order above the prerendered entries.
+    for (const note of data.reviews) {
+      fetched.add(note.id);
+      if (!seen.has(note.id)) {
+        showReview(note);
+        const article = document.getElementById("review-" + note.id);
+        const next = [...feed.children].find(other => other.dataset.reviewId > note.id);
+        if (article && next) feed.insertBefore(article, next);
+      }
+    }
+    if (!data.next) {
+      for (const article of [...feed.children]) {
+        if (!fetched.has(article.dataset.reviewId)) {
+          seen.delete(article.dataset.reviewId);
+          article.remove();
+        }
+      }
+    }
     nextPage = data.next;
     more.textContent = "More reviews";
     more.hidden = !nextPage;
     feedState.textContent = seen.size ? "" : "The board is open. Which song will get the first review?";
   } catch {
-    feedState.textContent = "Reviews couldn’t load. You can try again.";
+    feedState.textContent = seen.size ? "Showing the most recent saved reviews." : "Reviews couldn’t load. You can try again.";
     more.hidden = false;
     more.textContent = "Retry loading reviews";
   } finally {
     more.disabled = false;
+  }
+  if (nextPage && !retry && more.textContent === "More reviews" && /^#review-[\w-]+$/.test(location.hash) && !document.getElementById(location.hash.slice(1))) {
+    await loadReviews();
   }
 }
 
@@ -122,6 +147,7 @@ form.addEventListener("submit", async event => {
       if (res.status === 400) retry = null;
       throw new Error(data.error || "The review could not be published.");
     }
+    fetched.add(data.review.id);
     showReview(data.review, true);
     if (more.textContent !== "Retry loading reviews") feedState.textContent = "";
     fields.review.value = "";

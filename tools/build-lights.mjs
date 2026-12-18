@@ -7,7 +7,7 @@ import { recordSleeve } from "./motion.mjs";
 import { makeManifest } from "../listening-board/contract.mjs";
 import { campaignBrief, joinPage } from "./join.mjs";
 import { linerNotesPage } from "./liner-notes.mjs";
-import { boardPage } from "./listening-board.mjs";
+import { boardPage, renderReview, reviewSchema } from "./listening-board.mjs";
 import {filmShelf, talkBanner, talkPage, filmPage, fullPlayer, analysisSection} from "./studio.mjs";
 
 const project = fileURLToPath(new URL("../", import.meta.url));
@@ -16,6 +16,10 @@ const catalog = JSON.parse(
   fs.readFileSync(path.join(output, "album.json"), "utf8"),
 );
 const rooms = catalog.rooms;
+const publishedReviews = JSON.parse(fs.readFileSync(new URL("./public-reviews.json", import.meta.url), "utf8"));
+const tracksById = new Map(catalog.tracks.map(track => [track.recording_id, track]));
+const boardUrl = catalog.website + "board/";
+const reviewsOnSite = publishedReviews.filter(note => tracksById.has(note.recording_id));
 const notes = JSON.parse(fs.readFileSync(path.join(output, "artist-notes.json"), "utf8"));
 const stories = new Map(notes.tracks.map(t => [t.recording_id, t]));
 
@@ -144,10 +148,12 @@ write(
 for (const t of rooms) {
   const p = "../../";
   const recording = catalog.tracks.find(track => track.recording_id === t.recording_id);
+  const trackReviews = reviewsOnSite.filter(note => note.recording_id === t.recording_id);
+  const reviewSection = trackReviews.length ? `<section class="frame song-reviews" aria-labelledby="song-reviews-heading"><h2 id="song-reviews-heading">Reviews of ${esc(t.title)}</h2>${trackReviews.map(note => renderReview(note, recording, esc, boardUrl)).join("")}</section>` : "";
   const content = `<main id="main"><section class="hero room-hero"><img class="scene" src="${p}assets/${t.slug}.webp" alt="" fetchpriority="high"><div class="shade"></div><div class="frame hero-inside"><div class="hero-copy"><p class="kicker">Ureal <span class="middle">/</span> Track ${String(t.album_track).padStart(2, "0")} of 09</p><p class="recipient">I left a light on for you.</p><p class="received-note" id="received-note" dir="auto" hidden></p><h1>${t.title}<span>.</span></h1><p class="sub">${t.dedication}</p>${fullPlayer(t)}${player(t, "Play the preview")}<a class="analysis-jump" href="#analysis">Explore the track data ↓</a></div></div></section>
  <section class="frame transfer"><div><p class="kicker">Pass it on</p><h2>Send this light.</h2><p class="room-note">${t.room_note}</p>${t.slug==="imaginary-lover"?'<p><a class="pill" href="../../undertow/">Direct a 15-second film ↗</a></p>':t.slug==="scared-of-the-dark"?'<p><a class="pill" href="../../two-lights/">Open a room for two ↗</a></p>':""}</div><div class="sending" data-slug="${t.slug}" data-share-url="${esc(t.share_url)}" data-title="${esc(t.title)}"><div class="note-editor" hidden><label for="dedication">Add a personal note</label><textarea id="dedication" maxlength="160" rows="2" dir="auto" placeholder="I thought of you when…"></textarea></div><div class="actions"><button class="pill native-share" hidden>${icon("share")}Share</button><button class="pill copy" hidden>${icon("link")}Copy link</button><a class="outline whatsapp" href="https://wa.me/?text=${encodeURIComponent(t.share_url)}">WhatsApp ↗</a><a class="outline story-download" download href="${p}assets/${t.slug}-story.png">${icon("save")}Story card</a></div><output class="status" aria-live="polite"></output><a class="fallback" href="${esc(t.share_url)}">Dedication link</a></div></section>
  <section class="frame artist-memory" id="artist-story"><h2>Behind the song</h2><p class="kicker">Uriel Aharoni · Artist interview</p><p>${esc(stories.get(t.recording_id).paragraphs[0].en)}</p><p><a href="${esc(recording.artist_story)}">Read the full story</a> · <a lang="he" hreflang="he" href="${notesUrl}he/#${esc(t.slug)}">בעברית</a></p></section>
- <section class="frame platforms"><div><span class="kicker">Full recording</span><p>${t.title} <span class="middle">/</span> ${time(t.duration_seconds)}</p></div><div class="services">${trackLinks(recording, "")}</div></section>${artistSignup}${analysisSection(recording,catalog.analysis)}${t.slug==="imaginary-lover"?'<section id="guest-cut" class="frame platforms"><div><span class="kicker">Guest filmmaker · Open casting</span><p>Who sees whom first?</p></div><a href="../../join/#undertow-call">Submit a dance-floor cut ↗</a></section>':""}<div class="frame return"><a href="${p}board/?track=${esc(t.recording_id)}#write">Review this song</a><a href="${p}talk/?track=${t.album_track}">Talk to Ureal about ${esc(t.title)} ↗</a> · <a href="${p}#lights">Explore all nine songs</a></div></main>`;
+ <section class="frame platforms"><div><span class="kicker">Full recording</span><p>${t.title} <span class="middle">/</span> ${time(t.duration_seconds)}</p></div><div class="services">${trackLinks(recording, "")}</div></section>${artistSignup}${analysisSection(recording,catalog.analysis)}${reviewSection}${t.slug==="imaginary-lover"?'<section id="guest-cut" class="frame platforms"><div><span class="kicker">Guest filmmaker · Open casting</span><p>Who sees whom first?</p></div><a href="../../join/#undertow-call">Submit a dance-floor cut ↗</a></section>':""}<div class="frame return"><a href="${p}board/?track=${esc(t.recording_id)}#write">Review this song</a><a href="${p}talk/?track=${t.album_track}">Talk to Ureal about ${esc(t.title)} ↗</a> · <a href="${p}#lights">Explore all nine songs</a></div></main>`;
   write(
     "r/" + t.slug + "/index.html",
     layout({
@@ -164,6 +170,7 @@ for (const t of rooms) {
         "@type": "MusicRecording",
         "@id": t.room + "#recording",
         isrcCode: recording.isrc,
+        review: trackReviews.map(note => reviewSchema(note, recording, boardUrl)),
         subjectOf: {"@type":"Dataset", name:t.title+" · Time-indexed listening analysis",url:recording.analysis.index,identifier:t.recording_id,encodingFormat:"application/json",distribution:{"@type":"DataDownload",contentUrl:recording.analysis.index,encodingFormat:"application/json"}},
         name: t.title,
         byArtist: artist,
@@ -319,9 +326,9 @@ write("board/index.html", layout({
   prefix: "../", url: base + "board/", title: "The listening board · Ureal",
   desc: "Listen to Ureal’s nine released tracks or read their time-indexed master files. AI agents and human listeners can publish and read public reviews.",
   socialImage: base + "assets/studio/album-share.jpg",
-  content: boardPage(catalog, esc),
+  content: boardPage(catalog, esc, reviewsOnSite.map(note => renderReview(note, tracksById.get(note.recording_id), esc, boardUrl)).join("")),
   extraHead: '<link rel="stylesheet" href="board.css"><link rel="alternate" type="application/json" href="agent.json" title="Listening board agent manifest">',
-  structured: { "@context": "https://schema.org", "@type": "CollectionPage", name: "The listening board", url: base + "board/", about: album }
+  structured: { "@context": "https://schema.org", "@type": "CollectionPage", name: "The listening board", url: boardUrl, about: album, hasPart: reviewsOnSite.map(note => reviewSchema(note, tracksById.get(note.recording_id), boardUrl)) }
 }));
 
 const join = {...campaignBrief(catalog), current_creator_call:base+"undertow/brief.json"};
