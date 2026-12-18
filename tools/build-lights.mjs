@@ -66,6 +66,14 @@ const artist = {
   url: base,
   sameAs: catalog.artist_profiles,
 };
+const albumServices = {
+  Spotify: catalog.spotify,
+  "Apple Music": catalog.apple_music,
+  ...catalog.other_album_services,
+};
+const serviceLinks = Object.entries(albumServices).map(([name, url]) =>
+  `<a href="${esc(url)}">${esc(name)}</a>`
+).join(" · ");
 const album = {
   "@type": "MusicAlbum",
   "@id": base + "album/#release",
@@ -76,10 +84,11 @@ const album = {
   genre: "Pop",
   inLanguage: "en",
   datePublished: catalog.release_date,
-  sameAs: [catalog.spotify, catalog.apple_music],
+  sameAs: Object.values(albumServices),
 };
 const titleTrack = rooms[0];
-const homeContent = `<main id="main"><section class="hero"><img class="scene" src="assets/scared-of-the-dark.webp" alt="" fetchpriority="high"><div class="shade"></div><div class="frame hero-inside"><div class="hero-copy"><p class="kicker">An album by Ureal</p><h1>Scared of<br>the Dark<span>.</span></h1><p class="sub">Leave a light on for me.</p>${player(titleTrack, "Turn on the light")}</div></div></section>${roomsList("")}</main>`;
+const albumDestinations = `<section class="frame platforms"><div><span class="kicker">Listen to the album</span><p>Scared of the Dark · Ureal</p></div><div class="services"><a href="${esc(catalog.spotify)}">Spotify</a><a href="${esc(catalog.apple_music)}">Apple Music</a><a href="album/#listen">More services</a></div></section>`;
+const homeContent = `<main id="main"><section class="hero"><img class="scene" src="assets/scared-of-the-dark.webp" alt="" fetchpriority="high"><div class="shade"></div><div class="frame hero-inside"><div class="hero-copy"><p class="kicker">An album by Ureal</p><h1>Scared of<br>the Dark<span>.</span></h1><p class="sub">Leave a light on for me.</p>${player(titleTrack, "Turn on the light")}</div></div></section>${albumDestinations}${roomsList("")}</main>`;
 function write(name, html) {
   const dest = path.join(output, name);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -90,7 +99,7 @@ write(
   layout({
     prefix: "./",
     title: "Ureal · Scared of the Dark | Official Artist Site",
-    desc: "Leave a light on for someone. Enter three rooms from Scared of the Dark by Ureal.",
+    desc: "Listen to Scared of the Dark by Ureal on Spotify or Apple Music. Explore the nine-track pop album and send a song to someone.",
     url: base,
     card: titleTrack.slug,
     structured: { "@context": "https://schema.org", "@graph": [{"@type":"WebSite","@id":base+"#website",url:base,name:"Ureal",about:{"@id":artist["@id"]}},artist,album] },
@@ -174,8 +183,8 @@ const recordings = catalog.tracks.map((track) => {
     duration: "PT" + Math.round(track.duration_ms / 1000) + "S",
   };
 });
-const albumPage = `<main id="main" class="frame guide"><p class="kicker">Ureal · The official album</p><h1>Scared of the Dark<span>.</span></h1><p class="lead">Nine English-language pop songs, released 5 December 2026.</p><p>Listen in album order or choose a dedication room for someone still awake, someone who needs courage or someone ready to move.</p><p><a href="${catalog.spotify}">Listen on Spotify</a> · <a href="${catalog.apple_music}">Listen on Apple Music</a></p><h2>Tracklist</h2><ol>${catalog.tracks.map((t,i) => `<li><a href="${esc(recordings[i].url)}">${esc(t.title)}</a> · ${time(Math.round(t.duration_ms / 1000))}</li>`).join("")}</ol><h2>Find Ureal</h2><p>${catalog.artist_profiles.map((url,i)=>`<a rel="me" href="${esc(url)}">${["Spotify","Apple Music","Instagram","YouTube","TikTok"][i]}</a>`).join(" · ")}</p><p><a href="../guide/">About the artist and the rooms</a></p></main>`;
-write("album/index.html",layout({prefix:"../",title:"Scared of the Dark by Ureal · Tracklist & Listening Links",desc:"Explore all nine songs on Ureal’s English-language pop album Scared of the Dark, released 5 December 2026, with official listening links and dedication rooms.",url:catalog.catalog_url,card:titleTrack.slug,content:albumPage,structured:{"@context":"https://schema.org",...album,track:{"@type":"ItemList",numberOfItems:recordings.length,itemListElement:recordings.map((item,i)=>({"@type":"ListItem",position:i+1,item}))}}}));
+const albumPage = `<main id="main" class="frame guide"><p class="kicker">Ureal · The official album</p><h1>Scared of the Dark<span>.</span></h1><p class="lead">Nine English-language pop songs, released 5 December 2026.</p><p>Listen in album order or choose a dedication room for someone still awake, someone who needs courage or someone ready to move.</p><h2 id="listen">Listen to the album</h2><p>${serviceLinks}</p><h2>Tracklist</h2><ol>${catalog.tracks.map((t,i) => `<li><a href="${esc(recordings[i].url)}">${esc(t.title)}</a> · ${time(Math.round(t.duration_ms / 1000))}</li>`).join("")}</ol><h2>Find Ureal</h2><p>${catalog.artist_profiles.map((url,i)=>`<a rel="me" href="${esc(url)}">${["Spotify","Apple Music","Instagram","YouTube","TikTok"][i]}</a>`).join(" · ")}</p><p><a href="../guide/">About the artist and the rooms</a></p></main>`;
+write("album/index.html",layout({prefix:"../",title:"Scared of the Dark by Ureal · Listen on Spotify & Apple Music",desc:"Play Scared of the Dark by Ureal on Spotify, Apple Music, YouTube Music, Deezer, TIDAL or Amazon Music. Browse all nine songs on the December 2026 album.",url:catalog.catalog_url,card:titleTrack.slug,content:albumPage,structured:{"@context":"https://schema.org",...album,track:{"@type":"ItemList",numberOfItems:recordings.length,itemListElement:recordings.map((item,i)=>({"@type":"ListItem",position:i+1,item}))}}}));
 write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: "+base+"sitemap.xml\n");
 write("llms.txt", [
   "# Ureal",

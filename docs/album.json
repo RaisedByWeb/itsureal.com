@@ -5,6 +5,12 @@
   "album_track_count": 9,
   "spotify": "https://open.spotify.com/album/3nH6ZZ0gZuD6WEeJxIIwiW",
   "apple_music": "https://music.apple.com/us/album/scared-of-the-dark/6843430278",
+  "other_album_services": {
+    "YouTube Music": "https://music.youtube.com/playlist?list=OLAK5uy_lmCJt5AR4dhe1y33vnAZAbVC8ZLaMVTKg",
+    "Deezer": "https://www.deezer.com/album/1163156772",
+    "TIDAL": "https://tidal.com/album/scared-of-the-dark/585385129",
+    "Amazon Music": "https://music.amazon.com/albums/B0HTZM83SZ"
+  },
   "project": "Fictional supernatural pop persona. Ureal appears in the light left under a door for someone else.",
   "campaign": "https://github.com/RaisedByWeb/ureal-scared-of-the-dark/issues/1",
   "preview_credit": "Song previews provided courtesy of Apple Music.",
