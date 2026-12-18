@@ -34,14 +34,14 @@ export function filmRoom(track,id) {
   <div class="night-copy"><p class="kicker">Ureal · Imaginary Lover</p><h1>${editor?"Undertow":"Someone left<br>you a light"}<span>.</span></h1>
   ${editor?`<p>Choose how the film begins. Leave a line for the person you wish was on the dance floor.</p><fieldset class="cut-picker" hidden><legend>Opening shot</legend>${picker}</fieldset>
   <div class="cut-editor" hidden><label for="film-line">Your dedication</label><textarea rows="2" dir="auto" id="film-line" maxlength="100" placeholder="I saved the last dance for you."></textarea>
-  <div class="actions"><button class="pill" id="share-cut">Share dedication ↗</button><button class="outline" id="save-cut">Save story film ↓</button></div>
+  <div class="actions"><button class="pill" id="share-cut">Share dedication ↗</button><button class="outline" id="save-cut">Save story film ↓</button><button class="outline" id="share-file" hidden>Share story file ↗</button></div>
   <p class="cut-links"><a id="send-wa" href="#">WhatsApp ↗</a> · <a id="see-cut" href="dance/">Open dedication ↗</a></p><input id="copy-url" readonly aria-label="Your dedication link" hidden></div>
   <noscript><p>Choose a film:</p><a href="dance/">Dance</a> · <a href="whisper/">Whisper</a> · <a href="kiss/">Kiss</a></noscript>`:
   `<p>${variants[cut]} · A 15-second dedication from the Undertow dance floor.</p><button class="light-play" id="open-light" hidden><i></i>Open the light &amp; play</button>
   <p><a class="outline" href="../">Send a film back ↗</a></p>`}
   <output class="night-status" aria-live="polite"></output>${streams(track)}
   <p class="night-foot"><a href="${p}join/#undertow-call">Make your own cut ↗</a></p></div></main>
-  <script type="module" src="${p}undertow/film.js"></script>`;
+  <script type="module" src="${p}undertow/film.js?v=2"></script>`;
 }
 export function pairedRoom(track) {
   return `<main id="main" class="frame pair-page"><div class="pair-scene"><video playsinline muted loop preload="metadata" poster="../assets/undertow/two-lights.webp" src="../assets/undertow/two-lights.mp4" aria-label="Ureal dancing in a Brooklyn street at night"></video><span class="partner-shadow"></span><span class="pair-beam"></span></div>
