@@ -401,6 +401,9 @@ h2 {
 .platforms {
   padding-block: 25px;
 }
+.platforms .services {
+  flex-wrap: wrap;
+}
 .platforms p {
   margin-top: 4px;
 }

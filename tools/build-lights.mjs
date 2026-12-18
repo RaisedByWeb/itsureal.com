@@ -87,7 +87,7 @@ const album = {
   sameAs: Object.values(albumServices),
 };
 const titleTrack = rooms[0];
-const albumDestinations = `<section class="frame platforms"><div><span class="kicker">Listen to the album</span><p>Scared of the Dark · Ureal</p></div><div class="services"><a href="${esc(catalog.spotify)}">Spotify</a><a href="${esc(catalog.apple_music)}">Apple Music</a><a href="album/#listen">More services</a></div></section>`;
+const albumDestinations = `<section class="frame platforms"><div><span class="kicker">Listen to the album</span><p>Scared of the Dark · Ureal</p></div><div class="services"><a href="${esc(catalog.spotify)}">Spotify</a><a href="${esc(catalog.apple_music)}">Apple Music</a><a href="${esc(albumServices["YouTube Music"])}">YouTube Music</a><a href="album/#listen">More services</a></div></section>`;
 const homeContent = `<main id="main"><section class="hero"><img class="scene" src="assets/scared-of-the-dark.webp" alt="" fetchpriority="high"><div class="shade"></div><div class="frame hero-inside"><div class="hero-copy"><p class="kicker">An album by Ureal</p><h1>Scared of<br>the Dark<span>.</span></h1><p class="sub">Leave a light on for me.</p>${player(titleTrack, "Turn on the light")}</div></div></section>${albumDestinations}${roomsList("")}</main>`;
 function write(name, html) {
   const dest = path.join(output, name);
