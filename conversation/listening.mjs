@@ -8,6 +8,10 @@ export async function listeningAnswer(text, track, catalog) {
     return {reply:hebrew ? "אני סוגר את האלבום עם " + last.title + ". " + last.note_he :
       "I close the album with “" + last.title + "”. " + last.listening_note, source:last.index};
   }
+  if (!time && track?.interview && /(?:the story behind|the story of (?:this|the) song|הסיפור (?:שמאחורי|מאחורי|של השיר))/i.test(text)) {
+    const story = track.interview;
+    return {reply: hebrew ? story.he : story.en, source: hebrew ? story.page_he : story.page};
+  }
   if (!time) return null;
   if (!track) return {reply:hebrew ? "באיזה שיר להקשיב לרגע הזה?" : "Which song should I look up at that time?"};
   const at = (Number(time[1])*60+Number(time[2]))*1000 + Number((time[3] || "").padEnd(3,"0"));

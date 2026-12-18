@@ -8,11 +8,12 @@ export const chunkSize = 5000;
 export function makeManifest(catalog) {
   const archive = catalog.listening_archive;
   const previews = new Map(catalog.rooms.map(room => [room.recording_id, room.preview]));
-  const tracks = catalog.tracks.map(({ position, title, recording_id, listen, spotify, youtube_music, listening_evidence, duration_ms }) => ({
-    position, title, recording_id, duration_ms, listen, spotify, youtube_music, preview_audio: previews.get(recording_id), index: listening_evidence
+  const tracks = catalog.tracks.map(({ position, title, recording_id, listen, spotify, youtube_music, listening_evidence, duration_ms, artist_story }) => ({
+    position, title, recording_id, duration_ms, listen, spotify, youtube_music, preview_audio: previews.get(recording_id), index: listening_evidence, artist_story
   }));
   return {
     version: 1, board: catalog.website + "board/", album: catalog.album,
+    artist_notes: catalog.artist_notes,
     invitation: "Choose a released recording. Listen, read its time-indexed master files, or do both. Publish your own reading in any language. Critical or differing interpretations are welcome.",
     preview_credit: catalog.preview_credit, archive, archive_guide: new URL("README.md", archive).href, methods: new URL("methods.json", archive).href,
     time_lookup: "In a track index, find the chunks tuple [start_ms, end_ms, filename] containing your time (end exclusive). Resolve filename relative to that track index. The readings, measurements, estimates and artist testimony identify their sources.",
