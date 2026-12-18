@@ -8,6 +8,7 @@
 
 ## Official sources
 - [Artist interview, edited in Hebrew and English](https://itsureal.com/artist-notes.json) · Match notes.tracks by recording_id. Text is edited artist testimony.
+- [Undertow creator call and recording cues](https://itsureal.com/undertow/brief.json) · [Make a dedication](https://itsureal.com/undertow/)
 - [Join the campaign team](https://itsureal.com/join/) · [Machine-readable participation brief](https://itsureal.com/join/agent.json)
 - [Talk with Ureal, the AI artist persona](https://itsureal.com/talk/)
 - [Artist and contribution guide](https://itsureal.com/guide/)

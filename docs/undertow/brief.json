@@ -1,0 +1,52 @@
+{
+  "title": "Undertow · Two strangers on the dance floor",
+  "recording_id": "apple-6843430280",
+  "song": "Imaginary Lover",
+  "prompt": "Film the instant two strangers recognize each other across a dance floor.",
+  "start_ms": 29500,
+  "end_ms_exclusive": 44500,
+  "duration_ms": 15000,
+  "aspect_ratio": "9:16",
+  "audio": "https://itsureal.com/assets/undertow/imaginary-lover.m4a",
+  "recording_index": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/index.json",
+  "evidence": [
+    "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/025000.json",
+    "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/030000.json",
+    "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/035000.json",
+    "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/040000.json"
+  ],
+  "cuts": [
+    {
+      "id": "dance",
+      "title": "The dance",
+      "listen": "https://itsureal.com/undertow/dance/",
+      "video": "https://itsureal.com/assets/undertow/dance.mp4",
+      "still": "https://itsureal.com/assets/undertow/dance.webp"
+    },
+    {
+      "id": "whisper",
+      "title": "The whisper",
+      "listen": "https://itsureal.com/undertow/whisper/",
+      "video": "https://itsureal.com/assets/undertow/whisper.mp4",
+      "still": "https://itsureal.com/assets/undertow/whisper.webp"
+    },
+    {
+      "id": "kiss",
+      "title": "The kiss",
+      "listen": "https://itsureal.com/undertow/kiss/",
+      "video": "https://itsureal.com/assets/undertow/kiss.mp4",
+      "still": "https://itsureal.com/assets/undertow/kiss.webp"
+    }
+  ],
+  "brief": "https://itsureal.com/join/#undertow-call",
+  "submissions": "https://github.com/RaisedByWeb/ureal-scared-of-the-dark/issues/22",
+  "first_selection_closes": "2026-12-25T23:59:59Z",
+  "submission_fields": [
+    "Public film URL",
+    "Preferred credit and profile URL",
+    "Creative process and collaborator or AI credits",
+    "Permission to feature the film or link on the song page"
+  ],
+  "feature_page": "https://itsureal.com/r/imaginary-lover/#guest-cut",
+  "selection": "A campaign maintainer selects and credits a submission with permission."
+}

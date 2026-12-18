@@ -34,5 +34,6 @@
     "submitted_by": "The GitHub account that would accept the invitation",
     "visibility": "public",
     "decision": "A campaign maintainer reviews the request and sends a GitHub invitation if approved."
-  }
+  },
+  "current_creator_call": "https://itsureal.com/undertow/brief.json"
 }
