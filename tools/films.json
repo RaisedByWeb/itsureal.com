@@ -1,5 +1,44 @@
 [
   {
+    "slug": "after-i-leave",
+    "title": "After I Leave",
+    "song": "Scared of the Dark",
+    "seconds": 9.2,
+    "width": 1080,
+    "height": 1920,
+    "recordingStartSeconds": 85.23,
+    "originalAudio": true,
+    "caption": "On the second “leave”, the passenger seat is empty. On “scars”, I’m back.",
+    "alt": "Ureal sings in a pink shirt in a car. A stripe of red light crosses his empty seat before he reappears.",
+    "cue": "Original in-car performance with an AI-edited empty-seat insert. The stereo album recording runs from 1:25.23 to 1:34.43."
+  },
+  {
+    "slug": "last-booth",
+    "title": "Last Booth",
+    "song": "Same Ol’ Strangers",
+    "seconds": 10,
+    "width": 1080,
+    "height": 1920,
+    "recordingStartSeconds": 52.3,
+    "originalAudio": true,
+    "caption": "One face, four exposures. The strip advances each time I sing “I’m alone”.",
+    "alt": "A photo strip feeds out of a dark green booth, revealing four crops of Ureal’s face.",
+    "cue": "A photograph of Ureal in an AI-created booth. The stereo album recording runs from 0:52.30 to 1:02.30."
+  },
+  {
+    "slug": "choose-me",
+    "title": "Choose Me",
+    "song": "Open Up",
+    "seconds": 7,
+    "width": 720,
+    "height": 1280,
+    "recordingStartSeconds": 110.616,
+    "originalAudio": true,
+    "caption": "I look away before you see the ring. Seven seconds from Open Up.",
+    "alt": "Ureal sings beside ruby glass. Red reflections ripple across a pool before a close-up of a ring on his hand.",
+    "cue": "AI-assisted singing performance based on an artist photograph. The stereo album recording runs from 1:50.62 to 1:57.62."
+  },
+  {
     "slug": "rearview-choir",
     "title": "Rearview Choir",
     "song": "Scared of the Dark",
