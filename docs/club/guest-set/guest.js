@@ -1,3 +1,5 @@
+import { boardSources } from "/traffic-config.mjs";
+
 const form = document.querySelector('#editor');
 const status = document.querySelector('#status');
 const edition = document.querySelector('#edition');
@@ -6,6 +8,7 @@ const query = new URLSearchParams(location.search);
 const slots = { swarmbrain: 'guest01', lucy: 'guest02' };
 const services = ['spotify.com','apple.com','youtube.com','youtu.be','bandcamp.com','soundcloud.com','tidal.com','deezer.com','amazon.com','musicbrainz.org','qobuz.com','audiomack.com','soundchain.io'];
 let catalog;
+let briefs;
 
 function musicURL(raw) {
   try {
@@ -39,6 +42,8 @@ function audioURL(t) {
 function render(data) {
   const {credit, intro, records} = readEdition(data);
   document.querySelector('#byline').textContent = 'Selected by ' + credit;
+  const brief = briefs.find(item => item.id === data.brief) || briefs[0];
+  document.querySelector('#edition-brief').textContent = brief.title;
   const list = document.querySelector('#running-order');
   list.replaceChildren();
   for (const [i,r] of records.entries()) {
@@ -70,9 +75,20 @@ function restore() {
   catch (error) { status.textContent='This edition could not be opened. '+error.message; }
 }
 try {
-  const response=await fetch('/board/agent.json');
-  if (!response.ok) throw Error();
-  catalog=(await response.json()).tracks;
+  const [catalogResponse, briefResponse] = await Promise.all([fetch('/board/agent.json'), fetch('agent.json')]);
+  if (!catalogResponse.ok || !briefResponse.ok) throw Error();
+  catalog = (await catalogResponse.json()).tracks;
+  briefs = (await briefResponse.json()).briefs;
+  for (const brief of briefs) form.elements.brief.add(new Option(brief.title, brief.id));
+  const chosen = briefs.find(brief => brief.id === query.get('brief')) || briefs[0];
+  form.elements.brief.value = chosen.id;
+  function showBrief() {
+    const brief = briefs.find(item => item.id === form.elements.brief.value);
+    document.querySelector('#scene').textContent = brief.scene;
+    document.querySelector('#closing-prompt').textContent = brief.closing_prompt;
+  }
+  form.elements.brief.addEventListener('change', showBrief);
+  showBrief();
   for (const track of catalog) form.elements.ureal.add(new Option(track.title,track.recording_id));
   function audition() {
     const track=catalog.find(t=>t.recording_id===form.elements.ureal.value);
@@ -86,7 +102,10 @@ try {
     try {
       const data=Object.fromEntries(new FormData(form));
       readEdition(data);
-      const url=new URL(location.href); const slot=Object.hasOwn(slots,query.get('editor')) ? slots[query.get('editor')] : 'agent';
+      const url = new URL(location.href);
+      const board = query.get('src');
+      const slot = slots[query.get('editor')] && Object.hasOwn(slots, query.get('editor'))
+        ? slots[query.get('editor')] : (boardSources.includes(board) ? board : 'agent');
       url.search=''; url.searchParams.set('src',slot);
       if (query.get('qa')==='1') url.searchParams.set('qa','1');
       url.hash=new URLSearchParams({set:JSON.stringify(data)}).toString();
