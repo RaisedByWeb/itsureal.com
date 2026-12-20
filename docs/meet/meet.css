@@ -1,4 +1,5 @@
 .meet-page {background:#1d151c;color:#f5e7da}
+.meet-page .mast {position:relative}
 .meet-page .mast,.meet-page .foot {background:#1d151c;color:#f5e7da}
 .meet-page .bar,.meet-page .foot {border-color:#71515a}
 .meet-page .mark,.meet-page nav a,.meet-page .foot a,.meet-page .text-link,.meet-page .meet-back {color:inherit}
