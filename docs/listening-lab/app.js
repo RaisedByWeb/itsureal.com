@@ -1,3 +1,4 @@
+import("../traffic.js").catch(() => {});
 const $ = id => document.getElementById(id);
 const audio = $("audio");
 const drafts = new Map();

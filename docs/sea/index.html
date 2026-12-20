@@ -6,10 +6,15 @@
   <title>Seaside Take · Open Up by Ureal</title>
   <link rel="canonical" href="https://itsureal.com/r/open-up/#seaside-take">
   <meta name="robots" content="noindex,follow">
-  <script>location.replace("/r/open-up/#seaside-take");</script>
-  <meta http-equiv="refresh" content="0;url=/r/open-up/#seaside-take">
+  <script>const room = new URL("/r/open-up/", location.origin);
+    const incoming = new URLSearchParams(location.search);
+    room.searchParams.set("src", incoming.get("src") || incoming.get("utm_source") || "sea");
+    if (incoming.get("qa") === "1") room.searchParams.set("qa", "1");
+    room.hash = "seaside-take";
+    location.replace(room.href);</script>
+  <meta http-equiv="refresh" content="0;url=/r/open-up/?src=sea#seaside-take">
 </head>
 <body>
-  <p><a href="/r/open-up/#seaside-take">Open Up by Ureal · Keep listening from 0:57</a></p>
+  <p><a href="/r/open-up/?src=sea#seaside-take">Open Up by Ureal · Keep listening from 0:57</a></p>
 </body>
 </html>

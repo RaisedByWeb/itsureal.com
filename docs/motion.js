@@ -1,3 +1,4 @@
+import("./traffic.js").catch(() => {});
 import { horizontalDrag } from "./gesture.js";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");

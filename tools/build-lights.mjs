@@ -151,6 +151,7 @@ function write(name, html) {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, html);
 }
+write("traffic-config.mjs", fs.readFileSync(new URL("../listening-board/traffic-config.mjs", import.meta.url)));
 write(
   "index.html",
   layout({

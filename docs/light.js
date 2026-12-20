@@ -86,6 +86,7 @@ if (modal && typeof modal.showModal === "function") {
     iframe.title = trigger.dataset.playerTitle;
     iframe.src = "https://www.youtube-nocookie.com/embed/"+trigger.dataset.youtube+"?"+params;
     modal.showModal();
+    document.dispatchEvent(new Event("ureal-player-open"));
   });
   modal.addEventListener("close", () => iframe.removeAttribute("src"));
 }

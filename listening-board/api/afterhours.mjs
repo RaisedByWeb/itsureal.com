@@ -2,6 +2,8 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { get, put } from "@vercel/blob";
 import { clubCounts, filmCounts } from "../afterhours-counts.mjs";
 
+import { recordTraffic } from "../site-traffic.mjs";
+
 const lifetime = 2 * 60 * 60 * 1000;
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
@@ -63,10 +65,17 @@ export default async function handler(req,res) {
   if (req.method !== "POST") return res.status(405).json({error:"Use POST."});
   if (origin && !res.getHeader("Access-Control-Allow-Origin")) return res.status(403).json({error:"Unknown origin."});
   try {
-    if (!req.headers["content-type"]?.startsWith("application/json")) throw new Failure(415,"Send JSON.");
+    const type = req.headers["content-type"]?.split(";")[0];
+    if (type !== "application/json" && type !== "text/plain") throw new Failure(415,"Send JSON.");
     if (Number(req.headers["content-length"])>1000) throw new Failure(413,"Request too large.");
     const data = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
     if (!data || JSON.stringify(data).length>1000 || !uuid.test(data.visitor)) throw new Failure(400,"Invalid session.");
+    if (data.action === "site-event") {
+      if (!res.getHeader("Access-Control-Allow-Origin")) throw new Failure(403, "Unknown origin.");
+      if (!(await recordTraffic(data, person(data.visitor)))) throw new Failure(400, "Unknown site event.");
+      return res.status(204).end();
+    }
+    if (type !== "application/json") throw new Failure(415, "Send JSON.");
     if (data.action==="event" || data.action==="club-event") {
       await measure(data, data.action==="event" ? filmCounts : clubCounts);
       return res.status(204).end();
