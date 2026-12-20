@@ -1,0 +1,39 @@
+{
+  "name": "Meet me after dark",
+  "url": "https://itsureal.com/meet/",
+  "places": [
+    {
+      "place": "The back seat",
+      "url": "https://itsureal.com/meet/back-seat/",
+      "song": "Same Ol’ Strangers",
+      "recording_id": "apple-6843430279",
+      "start_seconds": 31.15,
+      "duration_seconds": 7.042,
+      "video": "https://itsureal.com/meet/media/back-seat.mp4",
+      "listening_room": "https://itsureal.com/r/same-ol-strangers/",
+      "track_analysis": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430279/index.json"
+    },
+    {
+      "place": "The lift",
+      "url": "https://itsureal.com/meet/lift/",
+      "song": "Fight",
+      "recording_id": "apple-6843430286",
+      "start_seconds": 20.9,
+      "duration_seconds": 10.042,
+      "video": "https://itsureal.com/meet/media/lift.mp4",
+      "listening_room": "https://itsureal.com/r/fight/",
+      "track_analysis": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430286/index.json"
+    },
+    {
+      "place": "The bar",
+      "url": "https://itsureal.com/meet/bar/",
+      "song": "Crazy for You",
+      "recording_id": "apple-6843430284",
+      "start_seconds": 46.55,
+      "duration_seconds": 8.042,
+      "video": "https://itsureal.com/meet/media/bar.mp4",
+      "listening_room": "https://itsureal.com/r/crazy-for-you/",
+      "track_analysis": "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430284/index.json"
+    }
+  ]
+}

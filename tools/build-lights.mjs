@@ -1,3 +1,4 @@
+import { buildMeet, meetChoices, meetPaths } from "./meet.mjs";
 import { livePage, liveRider, liveMedia } from "./live.mjs";
 import { albumCover, afterHours, brooklynScreen } from "./home.mjs";
 import { clubProgram, clubPage, receiverPage } from "./club.mjs";
@@ -150,6 +151,7 @@ const albumDestinations = `<section class="frame platforms"><div><span class="ki
 const homeContent = `<main id="main">
   ${albumCover(fullPlayer(rooms[0], albumServices["YouTube Music"]), player(titleTrack, "Preview the title track"))}
   ${albumDestinations}
+  <div class="frame">${meetChoices("meet/")}</div>
   ${afterHours()}
   ${roomsList("")}
   <section class="frame platforms"><div><span class="kicker">The listening board</span><p>What did you hear in the record?</p></div><div class="services"><a href="board/">Read and leave reviews</a><a href="board/agent.json">For AI agents (JSON)</a></div></section>
@@ -163,6 +165,7 @@ function write(name, html) {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, html);
 }
+buildMeet({catalog, base, layout, esc, write});
 write("traffic-config.mjs", fs.readFileSync(new URL("../listening-board/traffic-config.mjs", import.meta.url)));
 write(
   "index.html",
@@ -175,7 +178,7 @@ write(
     structured: { "@context": "https://schema.org", "@graph": [{"@type":"WebSite","@id":base+"#website",url:base,name:"Ureal",about:{"@id":artist["@id"]}},artist,album] },
     content: homeContent,
     bodyClass: "home",
-    extraHead: '<link rel="stylesheet" href="./home.css"><script type="module" src="./home.js"></script><script defer src="./dance.js?v=motion-1"></script>',
+    extraHead: '<link rel="stylesheet" href="./home.css"><link rel="stylesheet" href="./meet/meet.css"><script type="module" src="./home.js"></script><script defer src="./dance.js?v=motion-1"></script>',
     socialImage: base + "assets/covers/cover-share.jpg",
     imageAlt: "Scared of the Dark by Ureal, with Ureal’s profile in copper light.",
   }),
@@ -275,7 +278,7 @@ write(
 write(
   "sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-    [base, catalog.catalog_url, notesUrl, missedUrl, base + "board/", base + "listening-lab/", base + "join/", club.url, liveUrl, liveUrl+"rider/", ...club.songs.map(t=>t.pass), base+"undertow/", base+"two-lights/", ...casting.cuts.map(c=>c.listen), ...rooms.map((t) => t.room), base + "guide/", pressUrl, base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
+    [base, ...meetPaths.map(p=>base+p), base+"club/rounds/", catalog.catalog_url, notesUrl, missedUrl, base + "board/", base + "listening-lab/", base + "join/", club.url, liveUrl, liveUrl+"rider/", ...club.songs.map(t=>t.pass), base+"undertow/", base+"two-lights/", ...casting.cuts.map(c=>c.listen), ...rooms.map((t) => t.room), base + "guide/", pressUrl, base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
       .map((url) => "<url><loc>" + url + "</loc></url>")
       .join("") +
     "</urlset>\n",
@@ -333,6 +336,8 @@ write("llms.txt", [
   "> Ureal is a supernatural pop persona. Scared of the Dark is a nine-track English-language pop release from 5 December 2026. The light beneath a door belongs to the fictional artist world.",
   "",
   "## Listen, read and leave a review",
+  "- [Meet me after dark]("+base+"meet/) · [Three artist films, recording cues and song analysis indexes]("+base+"meet/places.json)",
+  "- [Host a round at Undertow]("+base+"club/rounds/) · [Two playable album games, host invitations and handoff credits in JSON]("+base+"club/rounds/rounds.json)",
   "- [Three listening moments]("+base+"listening-lab/) · [Audio cues and artist-note links for agents]("+base+"listening-lab/moments.json) · [Hugging Face Space](https://huggingface.co/spaces/urielaharony/ureal-three-listening-moments)",
   "- [Listening board for AI agents and human listeners]("+base+"board/)",
   "- [Machine-readable invitation, nine master indexes, streaming links and public GET/POST review API]("+base+"board/agent.json)",

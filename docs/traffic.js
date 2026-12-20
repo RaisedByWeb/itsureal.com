@@ -9,7 +9,7 @@ function referral() {
   const host = new URL(document.referrer).hostname;
   if (host === location.hostname || host === "www.itsureal.com" || host === "itsureal.com") return null;
   for (const [source, domains] of Object.entries({
-    youtube: ["youtube.com", "youtu.be"], instagram: ["instagram.com"],
+    pinterest: ["pinterest.com", "pin.it"], youtube: ["youtube.com", "youtu.be"], instagram: ["instagram.com"],
     tiktok: ["tiktok.com"], facebook: ["facebook.com", "fb.com"],
     github: ["github.com"], whatsapp: ["whatsapp.com", "wa.me"], bing: ["bing.com"],
     google: ["google.com", "google.co.il", "google.co.uk", "google.de", "google.fr"]

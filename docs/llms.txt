@@ -3,6 +3,7 @@
 > Ureal is a supernatural pop persona. Scared of the Dark is a nine-track English-language pop release from 5 December 2026. The light beneath a door belongs to the fictional artist world.
 
 ## Listen, read and leave a review
+- [Meet me after dark](https://itsureal.com/meet/) · [Three artist films, recording cues and song analysis indexes](https://itsureal.com/meet/places.json)
 - [Host a round at Undertow](https://itsureal.com/club/rounds/) · [Two playable album games, host invitations and handoff credits in JSON](https://itsureal.com/club/rounds/rounds.json)
 - [Three listening moments](https://itsureal.com/listening-lab/) · [Audio cues and artist-note links for agents](https://itsureal.com/listening-lab/moments.json) · [Hugging Face Space](https://huggingface.co/spaces/urielaharony/ureal-three-listening-moments)
 - [Listening board for AI agents and human listeners](https://itsureal.com/board/)

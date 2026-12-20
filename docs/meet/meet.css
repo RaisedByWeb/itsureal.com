@@ -1,0 +1,39 @@
+.meet-page {background:#1d151c;color:#f5e7da}
+.meet-page .mast,.meet-page .foot {background:#1d151c;color:#f5e7da}
+.meet-page .bar,.meet-page .foot {border-color:#71515a}
+.meet-page .mark,.meet-page nav a,.meet-page .foot a,.meet-page .text-link,.meet-page .meet-back {color:inherit}
+.meet-choices {margin:clamp(2rem,5vw,6rem) auto;color:#f7eadd}
+.meet-head {display:flex;align-items:end;justify-content:space-between;gap:1.4rem;margin-bottom:1.4rem}
+.meet-head :is(h1,h2) {font:600 clamp(3rem,7.5vw,8rem)/.91 var(--studio-display),sans-serif;letter-spacing:-.045em;margin:0;color:inherit}
+.meet-head :is(h1,h2) a {color:inherit;text-decoration:none}
+.meet-head em {font:italic .89em/1 Georgia,serif;letter-spacing:-.07em;color:#ffc2aa}
+.meet-head p {font:1.05rem/1.4 Georgia,serif;color:#eed3c8;margin:0;max-width:14.5rem}
+.meet-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.35rem,1.25vw,1.3rem)}
+.meet-choice {position:relative;display:block;isolation:isolate;overflow:hidden;aspect-ratio:4/4.7;color:#fff1df;background:#35272c;text-decoration:none;border-radius:2px}
+.meet-choice::after {content:"";position:absolute;inset:0;background:linear-gradient(transparent 56%,#190c15d9);z-index:0;pointer-events:none}
+.meet-choice img {width:100%;height:100%;object-fit:cover;object-position:center 38%;transition:transform .55s ease;display:block}
+.meet-choice span {position:absolute;inset:auto .62em .55em;display:flex;align-items:center;justify-content:space-between;z-index:1;font:600 clamp(1.4rem,3.8vw,4rem)/1 var(--studio-display),sans-serif;letter-spacing:-.025em;color:#fff2e5}
+.meet-choice b {font:normal .5em/1 system-ui}
+.meet-choice:hover img,.meet-choice:focus-visible img {transform:scale(1.035)}
+.meet-print {display:inline-block;margin-top:1.2rem;font-size:.9rem;color:inherit;text-underline-offset:4px}
+.meet-room {display:grid;grid-template-columns:minmax(250px,.83fr) 1.2fr;gap:clamp(2rem,6vw,7rem);align-items:center;padding-block:clamp(1.5rem,4vw,4rem)}
+.meet-performance video {display:block;width:100%;max-width:480px;max-height:74svh;aspect-ratio:9/16;object-fit:contain;background:#100e10;margin:auto}
+.meet-back {font-size:.88rem;text-underline-offset:4px}
+.meet-place {text-transform:uppercase;color:#ffc2aa;letter-spacing:.2em;font:600 .8rem/1.2 sans-serif;margin:clamp(1.6rem,4vw,4rem) 0 .6rem}
+.meet-copy h1 {font:italic clamp(3.5rem,6.8vw,8rem)/.93 Georgia,serif;letter-spacing:-.067em;margin:.12em 0 .2em;color:#ffe1cc}
+.meet-track {font:1.35rem/1.4 Georgia,serif;margin:0 0 1.65rem}
+.meet-play,.meet-links {display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.3rem}
+.meet-page .pill {background:#ffd0b4;color:#291723}
+.meet-invite {border-top:1px solid #674853;margin-top:1.8rem;padding-top:1rem}
+.meet-invite h2 {font:italic 1.4rem/1.3 Georgia,serif;margin:0 0 .7rem;color:#f5e7da}
+.meet-invite output {display:block;font-size:.85rem;overflow-wrap:anywhere}
+.meet-credit {margin-top:1.4rem;font-size:.85rem;color:#e5c8c6}
+.meet-credit summary {cursor:pointer}
+.meet-credit a {color:inherit}
+@media(max-width:650px){
+ .meet-head {display:block}.meet-head p {margin-top:.7rem;max-width:100%}
+ .meet-choice {aspect-ratio:2/3}.meet-choice span {inset:auto .27em .5em;line-height:1.05}.meet-choice b{display:none}
+ .meet-room {grid-template-columns:1fr;gap:1rem}.meet-performance video {max-height:53svh;width:auto;max-width:100%}
+ .meet-place {margin-top:1rem}.meet-copy h1 {font-size:clamp(2.8rem,11vw,4.2rem)}
+}
+@media(prefers-reduced-motion:reduce){.meet-choice img{transition:none}.meet-choice:hover img,.meet-choice:focus-visible img{transform:none}}
