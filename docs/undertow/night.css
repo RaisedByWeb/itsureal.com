@@ -30,6 +30,7 @@
 .light-play i,.pair-beam{background:#ffb48c;box-shadow:0 0 14px #ff644b}
 .light-play i{width:32px;height:2px}
 .crew-call {grid-template-columns:.65fr 1.35fr;align-items:center;padding:30px 0;border-block:1px solid #634342;margin:35px 0}
+.crew-call audio{max-width:100%}
 .crew-call>img{width:100%;max-height:440px;object-fit:cover;object-position:center 35%}
 .crew-call h2 {font-size:clamp(2.7rem,5vw,5.3rem)}
 .pair-page{max-width:1190px;padding-block:28px 55px}
