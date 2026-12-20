@@ -70,7 +70,7 @@ function start() {
   function outbound(event) {
     if (!event.isTrusted || event.defaultPrevented || (event.type === "auxclick" && event.button !== 1)) return;
     const link = event.target.closest?.("a[href]");
-    if (!link) return;
+    if (!link || link.hasAttribute("data-guest-artist")) return;
     const url = new URL(link.href);
     const music = (url.hostname === "open.spotify.com" && /\/(track|album)\//.test(url.pathname)) ||
       (url.hostname === "music.apple.com" && /\/album\//.test(url.pathname)) ||
