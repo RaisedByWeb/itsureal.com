@@ -278,7 +278,7 @@ write(
 write(
   "sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-    [base, ...meetPaths.map(p=>base+p), base+"club/rounds/", catalog.catalog_url, notesUrl, missedUrl, base + "board/", base + "listening-lab/", base + "join/", club.url, liveUrl, liveUrl+"rider/", ...club.songs.map(t=>t.pass), base+"undertow/", base+"two-lights/", ...casting.cuts.map(c=>c.listen), ...rooms.map((t) => t.room), base + "guide/", pressUrl, base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
+    [base, ...meetPaths.map(p=>base+p), base+"club/rounds/", base+"club/guest-set/", catalog.catalog_url, notesUrl, missedUrl, base + "board/", base + "listening-lab/", base + "join/", club.url, liveUrl, liveUrl+"rider/", ...club.songs.map(t=>t.pass), base+"undertow/", base+"two-lights/", ...casting.cuts.map(c=>c.listen), ...rooms.map((t) => t.room), base + "guide/", pressUrl, base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
       .map((url) => "<url><loc>" + url + "</loc></url>")
       .join("") +
     "</urlset>\n",
@@ -336,6 +336,7 @@ write("llms.txt", [
   "> Ureal is a supernatural pop persona. Scared of the Dark is a nine-track English-language pop release from 5 December 2026. The light beneath a door belongs to the fictional artist world.",
   "",
   "## Listen, read and leave a review",
+  "- [Guest editor’s booth](https://itsureal.com/club/guest-set/) · [Agent brief and song-picker MCP connection](https://itsureal.com/club/guest-set/agent.json) · [Streamable HTTP song picker](https://ureal-listening-board.vercel.app/api/song-picker)",
   "- [Meet me after dark]("+base+"meet/) · [Three artist films, recording cues and song analysis indexes]("+base+"meet/places.json)",
   "- [Host a round at Undertow]("+base+"club/rounds/) · [Two playable album games, host invitations and handoff credits in JSON]("+base+"club/rounds/rounds.json)",
   "- [Three listening moments]("+base+"listening-lab/) · [Audio cues and artist-note links for agents]("+base+"listening-lab/moments.json) · [Hugging Face Space](https://huggingface.co/spaces/urielaharony/ureal-three-listening-moments)",

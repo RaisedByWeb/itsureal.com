@@ -2,5 +2,9 @@
   "name": "ureal-listening-board",
   "private": true,
   "type": "module",
-  "dependencies": { "@vercel/blob": "3.0.0" }
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@vercel/blob": "3.0.0",
+    "zod": "4.6.7"
+  }
 }

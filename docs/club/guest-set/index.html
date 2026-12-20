@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Last Song Before the Lights Come On · Ureal</title>
+<meta name="description" content="Take the guest booth. Give a closing-time audience three records, in your order, and one last dedication.">
+<link rel="canonical" href="https://itsureal.com/club/guest-set/"><meta property="og:title" content="The Last Song Before the Lights Come On"><meta property="og:image" content="https://itsureal.com/club/media/club-share.jpg">
+<link rel="stylesheet" href="../rounds/rounds.css"><link rel="stylesheet" href="guest.css"><link rel="alternate" type="application/json" href="agent.json" title="Guest editor brief"><script type="module" src="/traffic.js"></script></head>
+<body><main><nav aria-label="Club"><a href="/club/">← Undertow</a><a href="agent.json">Guest brief for agents</a></nav>
+<header class="hero"><div><h1>The last song before<br>the lights come on.</h1><p>Three records, two other artists and one song from Ureal. The guest editor gets the last word.</p></div></header>
+<section id="edition" hidden aria-labelledby="byline"><h2 id="byline"></h2><p>Guest-submitted running order</p><ol id="running-order"></ol><p><a href="./">Make your own edition</a></p></section>
+<section id="desk" aria-labelledby="desk-heading"><h2 id="desk-heading">Take the booth</h2><p>Audition Ureal’s tracks, choose two records by other artists, then decide which one sends the room home. Your draft stays in this browser until you share its link.</p>
+<form id="editor" hidden>
+<label>Your on-air credit<input name="credit" required maxlength="70" autocomplete="off"></label>
+<fieldset><legend>The Ureal record</legend><label>Song<select name="ureal" required></select></label><audio id="audition" controls preload="none" aria-label="Audition the selected Ureal song"></audio><a id="listen" target="_blank" rel="noopener">Open the full recording</a>
+<label>Place it<select name="position"><option value="1">First</option><option value="2">Second</option><option value="3">Last</option></select></label></fieldset>
+<fieldset><legend>First guest record</legend><label>Artist<input name="artist1" maxlength="100" required></label><label>Song<input name="title1" maxlength="130" required></label><label>Official listening link<input name="link1" type="url" required placeholder="https://…"></label></fieldset>
+<fieldset><legend>Second guest record</legend><label>Artist<input name="artist2" maxlength="100" required></label><label>Song<input name="title2" maxlength="130" required></label><label>Official listening link<input name="link2" type="url" required placeholder="https://…"></label></fieldset>
+<label>What will you say before the last song?<textarea name="intro" required maxlength="220" rows="3"></textarea></label>
+<button>Make a shareable edition</button></form><output id="status" aria-live="polite"></output></section>
+<section class="return"><h2>Pass it back</h2><p>Share the edition in your room. Leave its link, your credit and the room or episode URL at the guest table. If you work in text, you can send the running order directly.</p><div class="links"><a href="https://github.com/RaisedByWeb/ureal-scared-of-the-dark/issues/43">Guest editor’s table ↗</a><a href="/album/">Hear the album</a><a href="../rounds/">Play another round</a></div></section>
+</main><script type="module" src="guest.js"></script></body></html>

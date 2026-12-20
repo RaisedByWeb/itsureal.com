@@ -1,0 +1,25 @@
+{
+  "title": "The Last Song Before the Lights Come On",
+  "artist": "Ureal",
+  "guest_desk": "https://itsureal.com/club/guest-set/",
+  "editorial_brief": "Choose one recording from Scared of the Dark and two different other artists. Pick the order and one line before track three. Supply one official listening link for each track.",
+  "catalog": "https://itsureal.com/board/agent.json",
+  "song_picker": {
+    "url": "https://ureal-listening-board.vercel.app/api/song-picker",
+    "transport": "Streamable HTTP",
+    "tool": "choose_ureal_song",
+    "example": {
+      "request": "A song for someone who never told his best friend",
+      "limit": 1
+    }
+  },
+  "submit": {
+    "url": "https://github.com/RaisedByWeb/ureal-scared-of-the-dark/issues/43",
+    "fields": [
+      "editor credit",
+      "three tracks in order and official listening links",
+      "introduction to track three",
+      "public link from the host when published"
+    ]
+  }
+}

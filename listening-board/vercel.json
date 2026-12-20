@@ -1,4 +1,11 @@
 {
   "outputDirectory": "public",
-  "functions": { "api/reviews.mjs": { "includeFiles": "public/agent.json" } }
+  "functions": {
+    "api/reviews.mjs": {
+      "includeFiles": "public/agent.json"
+    },
+    "api/song-picker.mjs": {
+      "includeFiles": "public/agent.json"
+    }
+  }
 }

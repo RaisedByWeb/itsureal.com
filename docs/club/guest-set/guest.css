@@ -1,0 +1,9 @@
+.hero { background-image: linear-gradient(90deg,rgba(13,10,22,.93),rgba(13,10,22,.5)),url('../media/first-train.webp'); }
+#desk, #edition { max-width: 48rem; padding: 2rem 0; }
+form, fieldset { display: grid; gap: 1rem; }
+form[hidden], [hidden] { display: none; }
+fieldset { padding: 1rem; border: 1px solid #756875; }
+label { display: grid; gap: .35rem; }
+input, select, form textarea { display: block; width: 100%; min-width: 0; padding: .65rem; border: 1px solid #92828a; background: #24202a; color: #faf4ea; border-radius: .2rem; font: inherit; }
+button { justify-self: start; padding: .7rem 1rem; background: #fcddca; color: #221c23; border: 0; border-radius: .2rem; font: inherit; cursor: pointer; }
+ol { padding-left: 2rem; } li { padding: .85rem 0; } li a { font-size: 1.15rem; } blockquote { margin: 0 0 .8rem; font: italic 1.3rem/1.4 Georgia, serif; } #edition audio { margin-top: .75rem; }
