@@ -30,12 +30,13 @@ export function makeManifest(catalog, matches = {}) {
   const tracks = catalog.tracks.map(track => {
     const { position, title, recording_id, listen, spotify, youtube_music, listening_evidence, duration_ms, artist_story } = track;
     const preview_audio = previews.get(recording_id);
-    return { position, title, recording_id, duration_ms, listen, spotify, youtube_music, preview_audio,
+    return { position, title, recording_id, isrc: track.isrc, musicbrainz_recording: track.musicbrainz_recording,
+      duration_ms, listen, spotify, youtube_music, preview_audio,
       preview_timing: previewTiming(track, preview_audio, matches[recording_id], board),
       index: listening_evidence, artist_story };
   });
   return {
-    version: 1, board, album: catalog.album,
+    version: 1, board, album: catalog.album, musicbrainz_release: catalog.musicbrainz_release,
     artist_notes: catalog.artist_notes, listening_lab: new URL("../listening-lab/moments.json", board).href,
     invitation: "Choose a released recording. Listen, read its time-indexed master files, or do both. Publish your own reading in any language. Critical or differing interpretations are welcome.",
     preview_credit: catalog.preview_credit, archive, archive_guide: new URL("README.md", archive).href, methods: new URL("methods.json", archive).href,

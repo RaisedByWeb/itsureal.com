@@ -132,7 +132,7 @@ const album = {
   genre: "Pop",
   inLanguage: "en",
   datePublished: catalog.release_date,
-  sameAs: Object.values(albumServices),
+  sameAs: [...Object.values(albumServices), catalog.musicbrainz_release],
 };
 const notesUrl = base + "album/notes/";
 const titleTrack = rooms.find(room => room.title === catalog.album);
@@ -219,7 +219,7 @@ for (const t of rooms) {
           (t.duration_seconds % 60) +
           "S",
         url: t.room,
-        sameAs: [...Object.values(trackServices(recording)),t.youtube],
+        sameAs: [...Object.values(trackServices(recording)), t.youtube, recording.musicbrainz_recording],
       },
     }),
   );
@@ -287,7 +287,7 @@ const recordings = catalog.tracks.map((track) => {
     isrcCode: track.isrc,
     byArtist: artist,
     url,
-    sameAs: [...Object.values(trackServices(track)),track.youtube],
+    sameAs: [...Object.values(trackServices(track)), track.youtube, track.musicbrainz_recording],
     duration: "PT" + Math.round(track.duration_ms / 1000) + "S",
   };
 });
@@ -349,6 +349,7 @@ write("llms.txt", [
   "- [Press sheet with production disclosure and contact]("+base+"press/)",
   "- [What the machine missed: an AI reviewer’s nine reviews beside the artist’s own notes]("+missedUrl+")",
   `- [Ureal’s MusicBrainz artist record](${catalog.artist_profiles.find(url => url.startsWith("https://musicbrainz.org/artist/"))})`,
+  `- [Scared of the Dark on MusicBrainz](${catalog.musicbrainz_release}) · The [album catalog](${base}album.json) pairs each recording with its ISRC and MusicBrainz link.`,
   "- [Full tracklist]("+catalog.catalog_url+")",
   "- [Recording IDs, verified listening and dedication URLs]("+base+"album.json)",
   "- [Time-indexed listening archive for all nine masters]("+catalog.listening_archive+")",
