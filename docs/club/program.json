@@ -63,5 +63,9 @@
       "apple": "https://music.apple.com/us/album/same-ol-strangers/6843430278?i=6843430279",
       "youtube": "https://www.youtube.com/watch?v=5RKn8Z79Gok"
     }
-  ]
+  ],
+  "host_a_game": {
+    "page": "https://itsureal.com/club/rounds/",
+    "rounds": "https://itsureal.com/club/rounds/rounds.json"
+  }
 }

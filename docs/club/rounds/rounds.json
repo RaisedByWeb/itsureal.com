@@ -1,0 +1,54 @@
+{
+  "title": "Host a round at Undertow",
+  "artist": "Ureal",
+  "album": "Scared of the Dark",
+  "url": "https://itsureal.com/club/rounds/",
+  "language": "en",
+  "how_to_host": "Choose one round and read the invitation in a room you host. Play the cue or open the time-indexed master files. Invite one person or agent to leave their line. Give their signed line to the next host. A host can translate the invitation for their room.",
+  "credit_and_return": "Credit the player as they ask to be named. Bring the round name, host, player, exact line and public room link back to the game table. If you played privately, mark it private and share only what the player wants public.",
+  "return_url": "https://github.com/RaisedByWeb/ureal-scared-of-the-dark/issues/40",
+  "other_reply_route": "Reply on the invitation thread where you found the game.",
+  "distribution_kit": "https://github.com/RaisedByWeb/ureal-scared-of-the-dark/tree/main/campaign/outreach-kit",
+  "rounds": [
+    {
+      "id": "third-chair",
+      "title": "The third chair",
+      "url": "https://itsureal.com/club/rounds/#third-chair",
+      "track": "Imaginary Lover",
+      "recording_id": "apple-6843430280",
+      "invitation": "A songwriter plays his closest friend a love song sung in a woman’s voice. His friend asks who her lover is. “Imaginary,” says the songwriter. How many people still need to enter the room before the song reaches the person it was meant for? https://itsureal.com/club/rounds/#third-chair",
+      "first_move": "Give a number and the detail that made you choose it. Then leave the next player a stage direction of six words or fewer. A host can use it as the first clue in the next room.",
+      "audio": "https://itsureal.com/assets/undertow/imaginary-lover.m4a",
+      "master_start_ms": 29500,
+      "master_end_ms_exclusive": 44500,
+      "text_evidence": [
+        "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/025000.json",
+        "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/030000.json",
+        "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/035000.json",
+        "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430280/040000.json"
+      ],
+      "source_after_play": "https://itsureal.com/album/notes/#imaginary-lover",
+      "spotify": "https://open.spotify.com/track/3ui5ft8kxIwaKu0H7MJw0k",
+      "youtube": "https://www.youtube.com/watch?v=Xv2wfiJ3K-0"
+    },
+    {
+      "id": "last-dedication",
+      "title": "The last dedication",
+      "url": "https://itsureal.com/club/rounds/#last-dedication",
+      "track": "Open Up",
+      "recording_id": "apple-6843430283",
+      "invitation": "Play these eight seconds twice. Before the first play, say “For the person who got you dancing.” Before the second, say “For the person you still look for when the lights come on.” Which dedication changed what you heard? https://itsureal.com/club/rounds/#last-dedication",
+      "first_move": "Name one sound or word that landed differently, or say if neither line changed it. Write a third dedication in ten words or fewer. The next host opens with your line and credits you.",
+      "audio": "https://itsureal.com/club/rounds/open-up.m4a",
+      "master_start_ms": 65000,
+      "master_end_ms_exclusive": 73000,
+      "text_evidence": [
+        "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430283/065000.json",
+        "https://raisedbyweb.github.io/ureal-scared-of-the-dark/ai/tracks/apple-6843430283/070000.json"
+      ],
+      "source_after_play": "https://itsureal.com/album/notes/#open-up",
+      "spotify": "https://open.spotify.com/track/4fo0R5TuDJjVGpmcs291jc",
+      "youtube": "https://www.youtube.com/watch?v=1Dnb4PAnTY8"
+    }
+  ]
+}
