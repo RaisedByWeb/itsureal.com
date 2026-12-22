@@ -10,7 +10,9 @@
   },
   "guest_dj": {
     "url": "https://itsureal.com/club/#booth",
-    "status": "Open to proposals",
+    "status": "Open for free Ureal-produced club edits",
+    "request": "https://itsureal.com/club/#request-special",
+    "offer": "Choose a song and a moment in your set. Ureal produces the edit and an artist page at no cost.",
     "contact": "https://www.instagram.com/urealmusichq/"
   },
   "director": "https://itsureal.com/undertow/",

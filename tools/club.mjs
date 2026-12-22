@@ -18,8 +18,8 @@ export function clubProgram(catalog) {
   });
   return {name:"Undertow",artist:"Ureal",url:base+"club/",description:"Ureal’s fictional queer nightclub. Enter the dance floor, then head for the first train home.",
     live_bookings:{url:base+"live/",rider:base+"live/rider/",status:"Open for pilot enquiries"},
-    guest_dj:{url:base+"club/#booth",status:"Open to proposals",contact:"https://www.instagram.com/urealmusichq/"},
-    director:base+"undertow/",songs:program};
+    guest_dj:{url:base+"club/#booth",status:"Open for free Ureal-produced club edits",request:base+"club/#request-special",offer:"Choose a song and a moment in your set. Ureal produces the edit and an artist page at no cost.",contact:"https://www.instagram.com/urealmusichq/"},
+    director:base+"undertow/",songs:program,host_a_game:{page:base+"club/rounds/",rounds:base+"club/rounds/rounds.json"}};
 }
 
 function pageTrack(t,prefix) {
@@ -37,13 +37,20 @@ function desk(t) {
   </form><noscript><a href="${t.pass}">Open the shareable song pass ↗</a></noscript>`;
 }
 function guestBooth(program) {
-  const proposal = new URL("https://github.com/RaisedByWeb/ureal-scared-of-the-dark/issues/new");
-  proposal.searchParams.set("title","Undertow guest night proposal");
-  proposal.searchParams.set("body","Artist / DJ name and public work link:\nCity or collective:\nRecord choice (Imaginary Lover or Crazy for You):\nHow would you shape the edit for your floor?\nPreferred public credit:");
   const records=program.songs.filter(t=>t.card);
-  return `<section id="booth" class="club-booth club-wrap"><div class="booth-head"><div><p class="club-label">Guest DJs</p><h2>The booth<span>.</span></h2></div><p>Which record would you take into a set? Audition the album excerpts and pitch a club edit with Ureal. Tell us your city, your sound and the name you want on the sleeve.</p></div>
+  return `<section id="booth" class="club-booth club-wrap"><div class="booth-head"><div><p class="club-label">DJ booth</p><h2>Undertow<br>Specials<span>.</span></h2></div><p>Pick a song. Tell me where it belongs in your set. I’ll make a club edit for your floor and a page that tells the story behind it, at no cost. If you play it out, all I ask is that you share a short clip from the booth and tag <a href="https://www.tiktok.com/@itsurealmusic">@ItsUrealMusic</a>.</p></div>
   <div class="booth-records">${records.map(t=>`<article><img src="${t.image}" loading="lazy" alt=""><div><h3>${t.title}</h3>${player(t,"Audition "+t.title)}<div class="booth-links"><a href="${t.room}">Full recording ↗</a><a download href="${t.card}">Print-ready QR card ↓</a></div></div></article>`).join("")}</div>
-  <div class="booth-invite"><a class="club-btn" href="${proposal}">Propose a guest night ↗</a><a href="../live/">Venue bookings ↗</a><a href="${program.guest_dj.contact}">Message Ureal privately ↗</a><a href="program.json" type="application/json">Program for agents ↗</a></div></section>`;
+  <details id="request-special" class="special-request"><summary class="club-btn">Request a DJ Special</summary>
+    <form action="https://ureal-listening-board.vercel.app/api/bookings" method="post">
+      <input type="hidden" name="kind" value="dj-special">
+      <label>Your DJ name and where you play<input name="artist" required maxlength="180" placeholder="DJ name, venue or night, city"></label>
+      <label>Which Ureal song would you like?<input name="song" required maxlength="100" list="booth-songs"></label>
+      <datalist id="booth-songs">${records.map(t=>`<option value="${t.title}"></option>`).join("")}</datalist>
+      <label>Where does it belong in your set?<textarea name="moment" required rows="2" maxlength="1000" placeholder="Opening the room, peak time, last record…"></textarea></label>
+      <label>Your reply email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <button class="club-btn" type="submit">Send request ↗</button>
+    </form></details>
+  <div class="booth-invite"><a href="../live/">Venue bookings ↗</a><a href="${program.guest_dj.contact}">Message Ureal privately ↗</a><a href="guest-set/">Guest-edit a closing set ↗</a><a href="rounds/">Host a listening game ↗</a><a href="program.json" type="application/json">Program for agents ↗</a></div></section>`;
 }
 export function clubPage(program) {
   program={...program,songs:program.songs.map(t=>pageTrack(t,"../"))};
