@@ -41,7 +41,7 @@ export default async function handler(req, res) {
     }
     const asset = req.query.asset;
     if (asset !== undefined) {
-      if (!["preview","mix","pack","stems"].includes(asset) || !Object.hasOwn(grant.assets,asset)) return res.status(404).end();
+      if (typeof asset !== "string" || !Object.hasOwn(grant.assets,asset)) return res.status(404).end();
       const pathname = grant.assets[asset];
       const validUntil = Date.now() + 5 * 60_000;
       const operation = req.method === "HEAD" ? "head" : "get";
