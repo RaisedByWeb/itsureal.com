@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#180f13">
+<title>Midnight Kiss · Scared of the Dark by Ureal</title>
+<meta name="description" content="Ten seconds to midnight. Send the film to the guy you almost kissed, then hear the song behind it. A New Year’s Eve film by Ureal.">
+<link rel="canonical" href="https://itsureal.com/midnight/">
+<link rel="icon" href="mark.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://itsureal.com/midnight/">
+<meta property="og:title" content="Who’s your midnight kiss?">
+<meta property="og:description" content="You’ve had all year to ask him. A short film by Ureal, set to Scared of the Dark.">
+<meta property="og:image" content="https://itsureal.com/midnight/social.jpg">
+<meta property="og:image:alt" content="Two men turn towards each other on a red-lit dance floor.">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="midnight.css">
+<script defer src="midnight.js"></script>
+</head>
+<body>
+<header><a href="https://itsureal.com/" aria-label="Ureal home"><img src="mark.webp" alt="Ureal"></a><a href="#dj">DJ preview <span aria-hidden="true">↓</span></a></header>
+<main>
+<section class="hero" aria-labelledby="title">
+ <div class="type">
+  <div class="label"><b></b> New Year’s Eve <i></i> 2026 / 27</div>
+  <h1 id="title">Midnight<br><em>Kiss<span>.</span></em></h1>
+  <p class="intro">For the guy you almost kissed this year.</p>
+ </div>
+ <figure>
+  <video controls preload="none" poster="poster.jpg" playsinline width="828" height="1472" src="kiss.mp4" aria-label="Midnight Kiss, a short film with music by Ureal" aria-describedby="story"></video>
+  <button class="play" id="play" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg><span>Play film</span><small>0:18</small></button>
+  <figcaption class="sr" id="story">Two men dancing look at each other. A clock counts down from 23:59:50. You’ve had all year to ask him. Ask him. They kiss as the beat drops at midnight. He said yes. Ureal, Scared of the Dark, Na Na Midnight Edit.</figcaption>
+ </figure>
+ <div class="invite">
+  <div hidden id="clock" role="timer" aria-label="Time until New Year in your time zone">
+    <div><strong id="days">00</strong><small>Days</small></div><div><strong id="hours">00</strong><small>Hours</small></div><div><strong id="minutes">00</strong><small>Mins</small></div><div><strong id="seconds">00</strong><small>Secs</small></div>
+  </div>
+  <div class="share"><button id="send" hidden>Send it to him <span aria-hidden="true">↗</span></button><button id="copy" hidden>Copy link</button></div>
+  <div id="notice" role="status"></div><input hidden id="link" aria-label="Film link" readonly>
+ </div>
+</section>
+<section class="record" id="song">
+ <div><div class="label">The song behind the kiss</div><h2>Scared of the Dark</h2></div>
+ <div><p>The voice you hear at midnight comes from the very end of the original. Stay for the last few seconds.</p>
+ <nav aria-label="Play the album recording"><a href="https://open.spotify.com/track/0J1e6YK6FFqUARXdtH07ao">Spotify ↗</a><a href="https://music.apple.com/us/album/scared-of-the-dark/6843430278?i=6843430288">Apple Music ↗</a><a href="https://www.youtube.com/watch?v=YTKjVv0bt5Q">YouTube ↗</a></nav></div>
+</section>
+<section id="dj" class="record">
+ <div><div class="label">For DJs &nbsp; / &nbsp; 128 BPM</div><h2>Na Na <em>Midnight Edit</em></h2>
+ <p class="cue">Start the full WAV at <strong>23:59:30</strong> at its original tempo. The drop lands at midnight.</p></div>
+ <div class="hear"><label for="sample">30-second preview <span>Drop at 0:15</span></label>
+ <audio id="sample" controls preload="metadata" src="preview.mp3"></audio>
+ <details><summary>Request the full 3-minute WAV</summary>
+ <form action="https://ureal-listening-board.vercel.app/api/bookings" method="post">
+ <input type="hidden" name="kind" value="dj-special">
+ <input type="hidden" name="song" value="Scared of the Dark (Na Na Midnight Edit)">
+ <label>DJ name and venue<input name="artist" required maxlength="180" autocomplete="name"></label>
+ <label>Where would you play it?<input name="moment" required maxlength="1000" placeholder="City, party or club night"></label>
+ <label>Reply email<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+ <button type="submit">Send my request ↗</button></form></details></div>
+</section>
+</main>
+<footer><div>Written by Uriel Aharoni. Music made with AI assistance and synthesized vocals. The film uses AI-generated scenes.</div><a href="https://itsureal.com/album/">Hear the album ↗</a></footer>
+</body></html>

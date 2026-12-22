@@ -153,6 +153,7 @@ const artistSignup = `<section class="frame artist-updates" aria-labelledby="upd
 const albumDestinations = `<section class="frame platforms"><div><span class="kicker">Listen to the album</span><p>Scared of the Dark · Ureal</p></div><div class="services"><a href="${esc(catalog.spotify)}">Spotify</a><a href="${esc(catalog.apple_music)}">Apple Music</a><a href="${esc(albumServices["YouTube Music"])}">YouTube Music</a><a href="album/#listen">More services</a><a href="album/notes/">Behind the songs</a></div></section>`;
 const homeContent = `<main id="main">
   ${albumCover(fullPlayer(rooms[0], albumServices["YouTube Music"]), player(titleTrack, "Preview the title track"))}
+  <a class="midnight-entry" href="midnight/"><span>New Year’s Eve</span><em>Midnight Kiss</em><span>Watch the film ↗</span></a>
   ${albumDestinations}
   <div class="frame">${meetChoices("meet/")}</div>
   ${afterHours()}
@@ -281,7 +282,7 @@ write(
 write(
   "sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-    [base, ...meetPaths.map(p=>base+p), base+"club/rounds/", base+"club/guest-set/", catalog.catalog_url, notesUrl, missedUrl, base + "board/", base + "listening-lab/", base + "join/", club.url, liveUrl, liveUrl+"rider/", ...club.songs.map(t=>t.pass), base+"undertow/", base+"two-lights/", ...casting.cuts.map(c=>c.listen), ...rooms.map((t) => t.room), base + "guide/", pressUrl, base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
+    [base, ...meetPaths.map(p=>base+p), base+"midnight/", base+"club/rounds/", base+"club/guest-set/", catalog.catalog_url, notesUrl, missedUrl, base + "board/", base + "listening-lab/", base + "join/", club.url, liveUrl, liveUrl+"rider/", ...club.songs.map(t=>t.pass), base+"undertow/", base+"two-lights/", ...casting.cuts.map(c=>c.listen), ...rooms.map((t) => t.room), base + "guide/", pressUrl, base + "talk/", ...films.map(f=>base+"films/"+f.slug+"/")]
       .map((url) => "<url><loc>" + url + "</loc></url>")
       .join("") +
     "</urlset>\n",

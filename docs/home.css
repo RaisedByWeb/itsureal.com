@@ -154,3 +154,17 @@
 
 .hours-booking { margin: 16px 0 0; font-size: .95rem; }
 .hours-booking a { color: #ffc4a8; text-decoration: underline; text-underline-offset: .25em; }
+
+.midnight-entry {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.5rem var(--side); border-block: 1px solid var(--line);
+  color: var(--ink); background: #201017; text-decoration: none;
+}
+.midnight-entry span { font: 600 .73rem/1.35 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.midnight-entry em { font: italic clamp(2.1rem,4vw,4.2rem)/1 "Times New Roman",serif; letter-spacing: -.055em; }
+.midnight-entry:hover em { color: var(--gold); }
+@media (max-width: 670px) {
+  .midnight-entry { gap: .6rem; padding-block: 1.2rem; }
+  .midnight-entry span:first-child { display: none; }
+  .midnight-entry span:last-child { font-size: .65rem; max-width: 10ch; text-align: right; }
+}

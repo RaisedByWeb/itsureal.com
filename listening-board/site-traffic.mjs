@@ -3,7 +3,7 @@ import { sources, events } from "./traffic-config.mjs";
 
 // Catalog paths may be reported. Unknown pages are grouped without saving the supplied URL.
 const pages = new Set([
-  "/meet/", "/meet/lift/", "/meet/back-seat/", "/meet/bar/",
+  "/midnight/", "/meet/", "/meet/lift/", "/meet/back-seat/", "/meet/bar/",
   "/", "/album/", "/album/notes/", "/board/", "/club/", "/club/rounds/", "/club/guest-set/", "/club/first-train/",
   "/club/pass/crazy-for-you/", "/club/pass/imaginary-lover/", "/guide/", "/join/",
   "/listening-lab/", "/live/", "/live/rider/", "/missed/", "/press/", "/talk/",

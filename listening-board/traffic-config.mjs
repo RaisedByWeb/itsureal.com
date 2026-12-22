@@ -32,6 +32,6 @@ export const boardSources = [
 ];
 export const sources = [
   ...boardSources, "direct", "external", "google", "bing", "youtube", "tiktok", "instagram",
-  "pinterest", "poster", "facebook", "whatsapp", "github", "agent", "sea", "invite01", "crew01", "guest01", "guest02", "qa"
+  "pinterest", "poster", "facebook", "whatsapp", "github", "agent", "sea", "invite01", "crew01", "guest01", "guest02", "midnight-london", "midnight-ptown", "midnight-share", "qa"
 ];
 export const events = ["visit", "play", "continue", "player"];
